@@ -8,8 +8,9 @@
 
 ## State of the project
 
-- Planning kit + Next.js app at the repo root. Git `main`, one commit per task (`T-xx: …`); T-01–T-25 done (last: `f3bc1a9`). No Vercel project yet.
-- **Remote:** `origin` = github.com/PanavCodes/Nirmaan-2027 — it is **PUBLIC** and already holds history up to `4e216bb` (≈T-10), including `src/fonts/*.woff2`. On 22 Dec 2026 the user chose to push `main` (through T-25) to it while still public, accepting the font-licence risk (D-015); making it private remains advisable.
+- Planning kit + Next.js app at the repo root. Git `main`, one commit per task (`T-xx: …`); T-01–T-25 done. No Vercel project yet.
+- **Remote:** `origin` = github.com/PanavCodes/Nirmaan-2027 — it is **PUBLIC** and holds `main` through T-25, including `src/fonts/*.woff2` — pushed on the user's say-so despite the font-licence risk (D-015); making it private remains advisable.
+- **Attribution (user's rule, 22 Dec 2026):** PanavCodes must be the repo's only contributor. Commits are authored as `Panav Khungar <230622925+PanavCodes@users.noreply.github.com>` (repo-local git config) with **no `Co-Authored-By` trailer**. History was rewritten and force-pushed to apply this; the pre-rewrite history is in the local branch `backup/pre-author-rewrite` (never push it).
 - User authorised an autonomous run through the ROADMAP ("continue do everything and committing"); stop only for things needing them: Vercel account/domain (T-26c), Anthropic API key (Q12), organiser data (T-31–T-33).
 - Launch target: **28 Dec 2026**. Round 1 opens **1 Jan 2027, 12:00 PM IST**.
 
