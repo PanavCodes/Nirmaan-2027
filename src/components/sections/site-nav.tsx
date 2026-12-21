@@ -68,7 +68,9 @@ export function SiteNav() {
                     href={l.href}
                     className="flex items-center gap-3 rounded-node px-3 py-3 font-body text-body-l hover:bg-paper/5"
                   >
-                    <span className="font-mono text-mono-s text-muted">{String(i + 1).padStart(2, "0")}</span>
+                    <span aria-hidden="true" className="font-mono text-mono-s text-muted">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     {l.label}
                   </a>
                 </li>

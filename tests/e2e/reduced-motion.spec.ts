@@ -1,0 +1,34 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ reducedMotion: "reduce" });
+
+test("reduced motion selects the reduced tier", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-tier", "reduced");
+});
+
+test("all headings and node labels are visible in their final state", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(400); // longer than the 150ms reduced-motion fade budget
+  const hidden = await page.locator("h1, h2, h3, [data-node-label]").evaluateAll((els) =>
+    els
+      .filter((el) => {
+        const s = getComputedStyle(el);
+        return s.opacity !== "1" || s.visibility === "hidden" || (s.transform !== "none" && s.transform !== "matrix(1, 0, 0, 1, 0, 0)");
+      })
+      .map((el) => el.textContent?.trim().slice(0, 40)),
+  );
+  expect(hidden).toEqual([]);
+});
+
+test("nothing is still animating after load", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(400);
+  const running = await page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((a) => a.playState === "running")
+      .map((a) => (a.effect instanceof KeyframeEffect ? (a.effect.target as Element | null)?.tagName : "?")),
+  );
+  expect(running).toEqual([]);
+});

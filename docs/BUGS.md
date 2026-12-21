@@ -82,3 +82,17 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** `ButtonLink` takes a `size` prop instead of size overrides, adds `whitespace-nowrap`; responsive visibility is done on a wrapper element.
 **Guard:** comment in `button-link.tsx`; never pass display/size utilities to a component that sets its own.
 **Model:** Claude Opus 5.5
+
+### B-006 · 21 Dec 2026 · bug · status: fixed
+**Symptom:** axe `color-contrast` (serious) on the "ran in 0.42s" part of node labels on paper sections.
+**Cause:** `text-muted` plus `opacity-70` — muted-on-paper is 5.1:1, dimming it drops below 4.5:1.
+**Fix:** removed the opacity; muted is the floor for small text.
+**Guard:** `tests/e2e/a11y.spec.ts` (axe at both tiers, both viewports). Never stack opacity on `text-muted`.
+**Model:** Claude Opus 5.5
+
+### B-007 · 21 Dec 2026 · bug · status: fixed
+**Symptom:** console error "Failed to load resource: 404" on every page load.
+**Cause:** the scaffold's `favicon.ico` was removed in T-01 and nothing replaced it, so the browser's default `/favicon.ico` request 404s.
+**Fix:** `src/app/icon.svg` (Next emits `<link rel=icon>`); T-26 adds the full icon set.
+**Guard:** smoke spec "no console errors on load and full scroll".
+**Model:** Claude Opus 5.5

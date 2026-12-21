@@ -21,7 +21,8 @@ export function NodeLabel({ node, className }: { node: NodeKey; className?: stri
       <span>
         {n.index} · {n.kind} · <span className="normal-case">{n.name}</span>
       </span>
-      <span className="opacity-70">
+      {/* No opacity dimming: muted is already the floor for AA on paper (B-006). */}
+      <span>
         {content.copy.nodeRanIn} {n.ranIn}
       </span>
     </p>

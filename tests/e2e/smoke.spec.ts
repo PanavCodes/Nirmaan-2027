@@ -1,0 +1,108 @@
+import { expect, test, type Page } from "@playwright/test";
+import { content } from "@/content";
+
+const SECTION_IDS = [
+  "top",
+  "about",
+  "problems",
+  "timeline",
+  "prizes",
+  "eligibility",
+  "partners",
+  "venue",
+  "faq",
+  "register",
+];
+
+/** Collects console errors + uncaught exceptions for the life of the page. */
+function trackErrors(page: Page) {
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(e.message));
+  return errors;
+}
+
+test("loads with the event name as the only h1", async ({ page }) => {
+  const res = await page.goto("/");
+  expect(res?.status()).toBe(200);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("h1")).toContainText(content.copy.hero.titleWord);
+});
+
+test("every section is present in PRD order", async ({ page }) => {
+  await page.goto("/");
+  const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
+  expect(ids).toEqual(SECTION_IDS);
+});
+
+test("every in-page anchor points at an element", async ({ page }) => {
+  await page.goto("/");
+  const hrefs = await page
+    .locator('a[href^="#"]')
+    .evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href") ?? ""))]);
+  expect(hrefs.length).toBeGreaterThan(5);
+  for (const href of hrefs) {
+    await expect(page.locator(href), `${href} target`).toHaveCount(1);
+  }
+});
+
+test("nav link scrolls its section into view", async ({ page, isMobile }) => {
+  await page.goto("/");
+  if (isMobile) await page.locator("[data-mobile-menu] summary").click();
+  const nav = page.locator("[data-site-nav]");
+  await nav.getByRole("link", { name: "FAQ", exact: true }).click();
+  await expect(page).toHaveURL(/#faq$/);
+  await expect(page.locator("#faq-title")).toBeInViewport();
+});
+
+test("register CTAs open the Unstop page safely in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const ctas = page.locator("[data-register]");
+  expect(await ctas.count()).toBeGreaterThanOrEqual(4);
+  for (const cta of await ctas.all()) {
+    await expect(cta).toHaveAttribute("href", content.links.register);
+    await expect(cta).toHaveAttribute("target", "_blank");
+    await expect(cta).toHaveAttribute("rel", /noopener/);
+  }
+});
+
+test("no console errors on load and full scroll", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/");
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  });
+  await page.waitForLoadState("networkidle");
+  expect(errors).toEqual([]);
+});
+
+test("no horizontal overflow", async ({ page }) => {
+  await page.goto("/");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test.describe("with JavaScript disabled", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("all content is readable", async ({ page }) => {
+    await page.goto("/");
+    for (const id of SECTION_IDS) {
+      await expect(page.locator(`#${id}`)).toBeAttached();
+    }
+    await expect(page.locator("html")).toHaveClass(/no-js/);
+    const body = page.locator("body");
+    await expect(body).toContainText(content.event.tagline);
+    await expect(body).toContainText(content.prizes.special[0].title);
+    await expect(body).toContainText(content.links.email);
+    // FAQ answers live in <details>, so they open without JS.
+    const first = page.locator("[data-faq-item]").first();
+    await first.locator("summary").click();
+    await expect(first.locator("p")).toBeVisible();
+  });
+});

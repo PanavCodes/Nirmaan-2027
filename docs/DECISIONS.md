@@ -82,6 +82,12 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 
 ---
 
+### D-017 · 21 Dec 2026 · E2E runs on a production build, locally in installed Edge
+**Why:** tests should see what users get (`next build && next start`), not the dev server (different chunking, no HMR noise). Port 3100 so a running `pnpm dev` doesn't collide; `reuseExistingServer` locally for fast reruns. This Windows machine has Edge but no Chrome; `channel: "msedge"` drives it without downloading Playwright's Chromium. CI (no `PW_CHANNEL`, `CI` set) uses the bundled Chromium. Two projects: desktop 1440×900 and mobile 360×800 (isMobile + touch) — the CHECKLIST B extremes.
+**Rejected:** downloading browsers on every dev machine; testing only one viewport.
+**Revisit if:** Safari-specific bugs appear (add a webkit project) or the build makes the suite too slow (split build from test in CI).
+**Made by:** Claude Opus 5.5 (T-07, user-authorised autonomous run)
+
 ---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>

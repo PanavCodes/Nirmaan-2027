@@ -21,7 +21,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
   Done when: stageStatus returns correct status for 5 fixture dates.  Files: `src/lib/*`.
 - [x] **T-06 Static skeleton of all sections.** Every section from PRD §5 as a server component with real content, semantic HTML, anchors, correct order, dark/light backgrounds. **No animation yet.**
   Done when: whole page is readable with JS disabled; all anchors scroll; Lighthouse a11y ≥ 95.  Files: `components/sections/*`, `components/ui/*`, `page.tsx`.
-- [ ] **T-07 Playwright baseline.** smoke, a11y (axe), reduced-motion specs.
+- [x] **T-07 Playwright baseline.** smoke, a11y (axe), reduced-motion specs.
   Done when: `pnpm test:e2e` green.  Files: `tests/e2e/*`, `playwright.config.ts`.
 
 ## Phase 1 — Motion foundation (Day 3: 23 Dec)
