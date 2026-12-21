@@ -2,9 +2,9 @@
 
 > Rewritten (not appended) at the end of each session via `/handover`. Keep it under ~60 lines.
 
-**Last updated:** 21 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
-**Current phase:** Phase 1 — Motion foundation
-**Next task:** **T-10 NodeLabel + StatusBadge** (T-09 done: islands in `components/motion/`; counter/magnetic/tilt/marquee not yet applied — T-18/T-20/T-24) (see ROADMAP.md)
+**Last updated:** 22 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
+**Current phase:** Phase 2 — Signature moments
+**Next task:** **T-15 Page wire + packet** (see ROADMAP.md)
 
 ## State of the project
 
@@ -21,6 +21,13 @@
 - T-07: `pnpm test:e2e` — Playwright on a prod build at :3100, desktop 1440 + mobile 360, smoke + axe (0 violations) + reduced-motion. Locally uses installed Edge (D-017). `pnpm test:unit` — 13 node:test tests.
 - T-08: `components/motion/smooth-scroll-provider.tsx` — Lenis on full tier only, gsap.ticker-driven, own anchor handler (D-018), `useLenis()`.
 
+- T-09: motion islands in `components/motion/` (split-reveal on all h2s; counter/magnetic/tilt-card/marquee built, applied in T-18/T-20/T-24).
+- T-10: `StatusBadge` + live `NodeLabel` (queued → running → done on scroll; SSR = done). Labels passed as props — client islands must never import `@/content`.
+- T-11: nav islands — solid after 80px, hide/show, progress wire, active underline + aria-current, mobile overlay dialog (focus trap). `scrollToHash()` is the one way to scroll to an anchor.
+- T-12: hero canvas (`lib/node-graph.ts` engine, zero per-frame allocations proven by unit test; `pnpm test:perf` = 58fps @4× throttle).
+- T-13: title intro; head script sets `html[data-tier]` pre-paint via serialised `detectDeviceTier` (keep it self-contained, D-020). LCP trade-off to measure in T-26b.
+- T-14: countdown + DeadlineSwitch (shared `useNowSeconds` clock; tests use Playwright `page.clock`).
+
 ## What's in progress / half-done
 
 - (nothing)
@@ -29,7 +36,7 @@
 
 - See BUGS.md. **Repo must stay private** (ITF font licence, D-015).
 - This machine reports `prefers-reduced-motion` → always tier "reduced" here; test motion with `?tier=full` (B-004).
-- Mobile `<details>` menu doesn't close after a link click — T-11 replaces it with the overlay menu.
+- Local e2e runs 2 workers: more starves rAF in headless Edge (B-008). Perf numbers only via `pnpm test:perf`.
 
 ## Waiting on organisers (blocks some tasks, not the build)
 
