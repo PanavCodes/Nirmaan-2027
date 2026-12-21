@@ -110,3 +110,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** nothing entered the repo or `package.json`; the only effect was line-wrapping at 80 columns in `brief-section.tsx` / `brief-strike.tsx` (reviewed). Formatting is by hand + eslint only.
 **Guard:** never run `npx <tool>` for a tool not in `node_modules/.bin` (check first); DEPENDENCIES.md applies to tools run, not just packages installed.
 **Model:** Claude Opus 5.5
+
+### B-010 · 22 Dec 2026 · ui · status: fixed
+**Symptom:** (caught before commit) 1st-place podium card would lose its raised position as soon as GSAP animated it; separately, podium amounts sat at ₹0 inside cards already on screen.
+**Cause:** Tailwind v4 `translate-*` utilities use the CSS `translate` property; GSAP writes `translate: none` when it takes over an element's transform. And each Counter triggered on its own line (top 85%), below the card's entrance trigger.
+**Fix:** raise with margin (`md:mb-6`); Counter `scope` prop so podium counts share the podium's trigger.
+**Guard:** never use Tailwind translate/rotate/scale utilities on an element GSAP animates — put static offsets on a parent or use margin. e2e `prizes.spec.ts` checks 1st sits highest and counts with the podium just inside the viewport.
+**Model:** Claude Opus 5.5
