@@ -106,3 +106,25 @@ test.describe("with JavaScript disabled", () => {
     await expect(first.locator("p")).toBeVisible();
   });
 });
+
+test.describe("smooth scroll", () => {
+  test("full tier runs Lenis and anchor links still land + set the hash", async ({ page, isMobile }) => {
+    await page.goto("/?tier=full");
+    await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    if (isMobile) await page.locator("[data-mobile-menu] summary").click();
+    await page.locator("[data-site-nav]").getByRole("link", { name: "Prizes", exact: true }).click();
+    await expect(page).toHaveURL(/#prizes$/);
+    await expect(page.locator("#prizes-title")).toBeInViewport();
+    // Back to top returns to the hero.
+    await page.locator("[data-back-to-top]").click();
+    await expect(page.locator("#hero-title")).toBeInViewport();
+  });
+
+  for (const tier of ["lite", "reduced"] as const) {
+    test(`${tier} tier keeps native scroll`, async ({ page }) => {
+      await page.goto(`/?tier=${tier}`);
+      await expect(page.locator("html")).toHaveAttribute("data-tier", tier);
+      await expect(page.locator("html")).not.toHaveClass(/\blenis\b/);
+    });
+  }
+});

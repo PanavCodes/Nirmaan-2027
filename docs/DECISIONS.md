@@ -89,6 +89,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-07, user-authorised autonomous run)
 
 ---
+
+### D-018 · 21 Dec 2026 · Our own anchor-click handler instead of Lenis `anchors`
+**Why:** in lenis 1.3.32 the `anchors` option calls `scrollTo` from a click listener but never `preventDefault`s, so the browser also does its instant jump, and the URL hash never updates (breaks deep links, back button, and the T-23 FAQ deep links). The provider listens on `document`, skips modified/new-tab clicks, prevents default, calls `lenis.scrollTo(target, { offset: -80 })` (`#top` → 0), `history.pushState`es the hash, and focuses `tabIndex=-1` targets (skip link → `#main`) on complete. Only active while Lenis is (full tier); other tiers use native anchors + `scroll-mt-20`.
+**Rejected:** `anchors: { offset: -80 }` (double scroll, no hash); `scroll-behavior: smooth` for lite (ScrollTrigger warns it breaks refresh/restoration).
+**Revisit if:** Lenis adds preventDefault + hash support to `anchors`.
+**Made by:** Claude Opus 5.5 (T-08, user-authorised autonomous run)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

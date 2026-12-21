@@ -25,6 +25,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-05 Lib utilities | Claude Opus 5.5 · Claude Code (desktop) | ✅ | gsap 3.15.1 / @gsap/react 2.1.2 APIs checked in node_modules types |
 | 21 Dec 2026 | T-06 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Sections + UI primitives; caught a Tailwind class-order override bug on mobile nav (B-005) |
 | 21 Dec 2026 | T-07 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | E2E baseline; axe found contrast regression + favicon 404 |
+| 21 Dec 2026 | T-08 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Lenis provider; read lenis.mjs onClick to find the anchors/preventDefault gap |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

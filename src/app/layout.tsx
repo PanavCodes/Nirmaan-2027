@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
 import localFont from "next/font/local";
+import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
 import { DeviceTierProvider } from "@/components/providers/device-tier-provider";
 import "@/styles/globals.css";
 
@@ -56,7 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: noJsSwap }} />
       </head>
       <body className="grain">
-        <DeviceTierProvider>{children}</DeviceTierProvider>
+        <DeviceTierProvider>
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        </DeviceTierProvider>
       </body>
     </html>
   );

@@ -74,6 +74,19 @@
   }
 }
 
+/* Lenis (lenis/dist/lenis.css, only the rules we use): Lenis drives the
+   document scroll, so html/body must not be height-locked. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 @layer base {
   /* Ink is the default surface: the page opens (hero) and closes (footer) on it. */
   :root {
