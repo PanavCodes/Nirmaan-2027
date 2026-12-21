@@ -68,3 +68,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Cause:** corepack writes shims into the Node install folder, which needs admin.
 **Fix:** `npm i -g pnpm` (installed pnpm 12.30.1; `package.json` pins `packageManager: pnpm@12.30.1`).
 **Model:** Claude Opus 5.5
+
+### B-004 · 21 Dec 2026 · edge-case · status: wontfix (env)
+**Symptom:** On the dev machine the site always runs the `reduced` tier — no animations visible.
+**Cause:** Windows has animation effects off, so the browser reports `prefers-reduced-motion: reduce` (correct behaviour, not a bug in the site).
+**Fix:** when testing motion here, append `?tier=full` (or `lite`).
+**Guard:** reduced path is the default here, so it's exercised constantly; CHECKLIST B still requires checking `?tier=full`.
+**Model:** Claude Opus 5.5

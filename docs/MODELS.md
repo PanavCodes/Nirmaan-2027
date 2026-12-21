@@ -22,6 +22,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-02 Tailwind + tokens | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Contrast audit → AA text variants (D-014); Context7 not loaded, syntax checked against installed tailwindcss 4.3.3 |
 | 21 Dec 2026 | T-03 Fonts | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Switched to variable files after measuring (D-015); APIs checked in `node_modules/next/dist/docs` |
 | 21 Dec 2026 | T-04 Content layer | Claude Opus 5.5 · Claude Code (desktop) | ✅ | zod 4.6.7; schema extended per D-016 |
+| 21 Dec 2026 | T-05 Lib utilities | Claude Opus 5.5 · Claude Code (desktop) | ✅ | gsap 3.15.1 / @gsap/react 2.1.2 APIs checked in node_modules types |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

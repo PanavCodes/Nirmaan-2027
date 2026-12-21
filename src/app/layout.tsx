@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
 import localFont from "next/font/local";
+import { DeviceTierProvider } from "@/components/providers/device-tier-provider";
 import "@/styles/globals.css";
 
 // Variable names must match the var() references in src/styles/tokens.css.
@@ -54,7 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: noJsSwap }} />
       </head>
-      <body className="grain">{children}</body>
+      <body className="grain">
+        <DeviceTierProvider>{children}</DeviceTierProvider>
+      </body>
     </html>
   );
 }
