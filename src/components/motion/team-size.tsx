@@ -122,7 +122,7 @@ export function TeamSize({
             tabIndex={n === size ? 0 : -1}
             data-size={n}
             onClick={() => choose(n)}
-            className="relative z-10 rounded-full py-2 font-mono text-body font-medium transition-colors duration-200 aria-checked:text-paper"
+            className="relative z-10 rounded-full py-2 font-mono text-body font-medium aria-checked:text-paper"
           >
             {n}
           </button>

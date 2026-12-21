@@ -10,6 +10,8 @@ export const links = {
   whatsapp: "https://chat.whatsapp.com/JUhBayMIVYO00mb2YuXuA7",
   email: "sparc.mpstme@outlook.com",
   maps: "https://www.google.com/maps/search/?api=1&query=MPSTME+NMIMS+Vile+Parle+Mumbai",
+  // Same place query as `maps`, in Google's keyless embed form (loaded only on click, D-024).
+  mapsEmbed: "https://www.google.com/maps?q=MPSTME+NMIMS+Vile+Parle+Mumbai&output=embed",
   instagram: null, // Q11
   linkedin: null, // Q11
 } satisfies z.input<typeof Links>;

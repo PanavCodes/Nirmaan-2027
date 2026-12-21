@@ -137,6 +137,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-19, user-authorised autonomous run)
 
 ---
+
+### D-024 · 22 Dec 2026 · Google map is opt-in; brand colours only from tokens
+**Why:** an embedded Google map costs ~500 KB+ and third-party requests on load (and cookies) for a section most visitors skim. The venue shows a decorative SVG "blueprint" and a button that swaps in the iframe on click (tested: zero google.com requests before the click). The embed URL (`links.mapsEmbed`) uses Google's keyless `?q=…&output=embed` form with the same place query as `links.maps`, so the two can't point at different places. If a CSP is added later (T-26), it needs `frame-src https://www.google.com`.
+**Also:** partner tiles reveal a brand colour on hover only where the brand has a token (`--color-shebuilds`). We don't invent brand colours for Notion, Unstop, I-Foc or Dr. Rashel; real logos (Q7) will carry their own.
+**Rejected:** always-on iframe (perf/privacy); Maps JS API (needs a key and billing).
+**Made by:** Claude Opus 5.5 (T-22, user-authorised autonomous run)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

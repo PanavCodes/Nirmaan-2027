@@ -118,6 +118,7 @@ export const Links = z.object({
   whatsapp: z.url(),
   email: z.email(),
   maps: z.url(),
+  mapsEmbed: z.url(),
   /** null = not provided yet (Q11); UI hides them. */
   instagram: z.url().nullable(),
   linkedin: z.url().nullable(),
