@@ -1,0 +1,53 @@
+import type { z } from "zod";
+import { dates } from "./dates";
+import type { Stage } from "./schema";
+
+// Mirrors docs/CONTENT.md §3 and the five pipeline stages in DESIGN.md §5.6.
+export const rounds = [
+  {
+    id: "registration",
+    title: "Registrations open",
+    end: dates.registrationClose,
+    summary: "Register your team on Unstop.",
+    details: ["Solo or teams of up to 3.", "Cross-college teams allowed."],
+  },
+  {
+    id: "round1",
+    title: "Round 1 · Online Qualifier",
+    start: dates.round1Start,
+    end: dates.round1End,
+    summary: "Submit a presentation in the organisers' format + a video demo of your prototype.",
+    details: [
+      "Registered teams submit a presentation using the format shared by the organisers.",
+      "Teams must also demonstrate a prototype through video.",
+      "Submissions are assessed by the organising and evaluation panel.",
+    ],
+    mode: "online",
+  },
+  {
+    id: "regClose",
+    title: "Registration deadline",
+    start: dates.registrationClose,
+    summary: "Last day to register on Unstop.",
+    details: [],
+    unconfirmed: true,
+  },
+  {
+    id: "shortlist",
+    title: "Shortlist announced",
+    start: dates.shortlistAnnounce,
+    summary: "By email and phone.",
+    details: ["Shortlisted teams are notified by email and phone."],
+  },
+  {
+    id: "finale",
+    title: "Round 2 · Grand Finale (Offline)",
+    start: dates.finale,
+    summary: "Present to the jury in person. Attendance required.",
+    details: [
+      "Shortlisted teams present their solutions to the jury at MPSTME, Vile Parle, Mumbai 400056.",
+      "Attendance and in-person presentation are required for shortlisted teams.",
+    ],
+    mode: "offline",
+  },
+] satisfies z.input<typeof Stage>[];

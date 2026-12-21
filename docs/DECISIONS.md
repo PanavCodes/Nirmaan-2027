@@ -74,6 +74,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Revisit if:** the repo needs to be public.
 **Made by:** Claude Opus 5.5, approved by Ayaan (T-03 plan)
 
+### D-016 · 21 Dec 2026 · Content schema extensions + where DESIGN.md microcopy lives
+**Why:** ARCHITECTURE §3's schema can't represent some CONTENT.md facts without inventing data: "Registrations open — now" has no start date, the shortlist (24 Jan) and finale (30 Jan) have no announced time. Added a `Moment` type `{ at, precision: "datetime" | "date", unconfirmed, note? }` — `precision: "date"` stores midnight IST but the UI must never print a time; `Stage.start` is optional (absent = already running). Added schemas the doc omitted (Event, Dates, Links, Prizes with a podium-sum refinement). UI microcopy that exists only in DESIGN.md (nav labels, node labels, captions, status words, preloader lines) lives in `src/content/copy.ts`, each block tagged with its source section; facts inside UI strings (ticker prize/date, countdown target) are derived from structured content at render time so they can't drift. CONTENT.md stays human-owned and unedited.
+**Rejected:** inventing times/dates to fit the original schema; hard-coding DESIGN microcopy in components (violates the no-copy-in-components rule).
+**Revisit if:** organisers answer Q1/Q2 (set `precision: "datetime"`, drop `unconfirmed`).
+**Made by:** Claude Opus 5.5 (T-04, user-authorised autonomous run)
+
+---
+
 ---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>

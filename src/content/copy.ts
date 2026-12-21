@@ -1,0 +1,164 @@
+/*
+ * UI copy. Blocks marked [CONTENT §9] mirror docs/CONTENT.md verbatim.
+ * Blocks marked [DESIGN §x] are interface microcopy specified only in
+ * docs/DESIGN.md (labels, captions, decorative node metadata) — never event
+ * facts; facts are always derived from the structured content (D-016).
+ */
+
+export const copy = {
+  // [CONTENT §9]
+  hero: {
+    eyebrow: "SPARC × SheBuilds present",
+    title: "NIRMAAN '27",
+    titleWord: "NIRMAAN",
+    titleYear: "'27",
+    sub: "A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at MPSTME, Mumbai.",
+    ctaRegister: "Register ▶",
+    ctaBot: "Ask NirmaanBot",
+    countdownLabel: "Registrations close in",
+    closedLabel: "Registrations closed",
+    closedCta: "View timeline",
+    chips: ["₹20,000 prize pool", "Teams of 1–3", "Open to all colleges"],
+  },
+  brief: {
+    statement: "Find a task worth automating, and build a solution that actually delivers.",
+    manualSteps: [
+      "Open spreadsheet",
+      "Copy rows",
+      "Paste into email",
+      "Chase replies",
+      "Update tracker",
+      "Remind again",
+      "Export report",
+      "Rename files",
+      "Upload to drive",
+      "Repeat tomorrow",
+    ],
+    manualTitle: "manual_process.todo", // [DESIGN §5.4]
+    counterLabel: "Manual steps", // [DESIGN §5.4]
+    collapsedNode: "⚙ Your workflow — runs itself.",
+    paragraphExtra:
+      "Co-organised with SheBuilds. Starts online on 1 January, ends on our campus in Mumbai on 30 January.",
+  },
+  problems: {
+    title: "Problem statements", // [DESIGN §5.5]
+    locked: "Problem statements unlock when Round 1 opens.",
+    unlockingPrefix: "Unlocking", // [DESIGN §5.5] — date/time come from content
+    nudge: "Want a nudge? Join the WhatsApp community.", // [DESIGN §5.5]
+    lockedSlots: 5, // [DESIGN §5.5] "4–6 node cards" — decorative only
+    askBot: "Ask NirmaanBot about", // [DESIGN §5.5]
+    deliverablesTitle: "Expected deliverables",
+    close: "Close",
+  },
+  finalCta: {
+    line: "Don't just imagine solutions. Build them. Automate them. Make an impact.",
+    button: "▶ Run workflow",
+    running: "running…", // [DESIGN §5.12]
+    small: "One hackathon. Endless possibilities.",
+    graphNodes: ["trigger", "validate()", "team.build()", "submit()", "register()"], // [DESIGN §5.12]
+  },
+  footer: {
+    organisedBy:
+      "Nirmaan '27 is organised by SPARC, Department of Computer Engineering, MPSTME, NMIMS Mumbai, with SheBuilds.",
+    queriesLabel: "Queries:",
+    builtBy: "Built by SPARC with ⚙", // [DESIGN §5.13]
+    titleBlock: "PROJECT: NIRMAAN '27 · SHEET 01/01 · DRAWN BY: SPARC", // [REFERENCES §3]
+    backToTop: "Back to top",
+    wordmark: "NIRMAAN",
+  },
+
+  // [DESIGN §5.1]
+  nav: {
+    home: "Nirmaan '27 home",
+    links: [
+      { href: "#about", label: "About" },
+      { href: "#problems", label: "Problems" },
+      { href: "#timeline", label: "Timeline" },
+      { href: "#prizes", label: "Prizes" },
+      { href: "#faq", label: "FAQ" },
+    ],
+    menu: "Menu",
+    close: "Close menu",
+    skip: "Skip to content",
+  },
+
+  // [DESIGN §5.4–5.11] node labels: index · kind · name · ran-in (decorative)
+  nodes: {
+    brief: { index: "01", kind: "trigger", name: "find_task()", ranIn: "0.42s" },
+    problems: { index: "02", kind: "input", name: "problem_statements[]", ranIn: "0.18s" },
+    timeline: { index: "03", kind: "pipeline", name: "rounds.run()", ranIn: "1.07s" },
+    prizes: { index: "04", kind: "output", name: "prizes.json", ranIn: "0.09s" },
+    eligibility: { index: "05", kind: "condition", name: "if (you.canBuild)", ranIn: "0.03s" },
+    partners: { index: "06", kind: "integrations", name: "partners", ranIn: "0.21s" },
+    venue: { index: "07", kind: "deploy", name: "on_campus", ranIn: "0.64s" },
+    faq: { index: "08", kind: "debug", name: "faq", ranIn: "0.11s" },
+  },
+  status: { done: "done ✓", running: "running ●", queued: "queued ○" }, // [DESIGN §5.6]
+  unconfirmedHint: "to be confirmed",
+  tba: "TBA",
+
+  // Section headings [DESIGN §5.x]
+  timeline: { title: "The pipeline", logPrefix: "round" },
+  prizes: {
+    title: "Outputs",
+    totalCaption: "in cash prizes",
+    placeLabels: { 1: "1st", 2: "2nd", 3: "3rd" },
+    specialTitle: "Special outputs",
+  },
+  eligibility: {
+    title: "Who can join",
+    teamSizeLabel: "Team size",
+    captions: {
+      1: "Solo? Absolutely allowed.",
+      2: "Duo. Split the build and the pitch.",
+      3: "Full squad. Max team size.",
+    },
+    crossCollege: "Cross-college teams ✓",
+    anySkill: "Any skill level ✓",
+    conditionTrue: "true → Register ▶",
+    conditionFalse: "false → Ask NirmaanBot",
+  },
+  partners: { title: "Integrations", connected: "connected ✓", coOrganiserLabel: "Co-organiser" },
+  venue: {
+    title: "Grand Finale",
+    openMaps: "Open in Google Maps",
+    loadMap: "Load interactive map",
+    mapTitle: "Map of the finale venue",
+  },
+  faq: {
+    title: "FAQ",
+    categories: {
+      all: "All",
+      hackathon: "The Hackathon",
+      rounds: "Rounds & Judging",
+      teams: "Teams & Eligibility",
+      logistics: "Logistics",
+    },
+    stuckTitle: "Still stuck?",
+    stuckBot: "Ask NirmaanBot",
+    stuckEmail: "Email us",
+    stuckWhatsapp: "WhatsApp community",
+  },
+  ticker: {
+    // Facts in the ticker are built from content at render time (see ticker section).
+    fixed: ["NATIONAL-LEVEL", "AI & WORKFLOW AUTOMATION", "CROSS-COLLEGE TEAMS", "FINALE AT MPSTME MUMBAI"],
+  },
+  preloader: ["> nirmaan.init()", "> loading nodes ........ 12/12", "> connecting wires ..... ok", "> status: ready"], // [DESIGN §4.6]
+  pill: { left: "left", register: "Register ▶" }, // [DESIGN §5.15]
+
+  // [DESIGN §5.14] / [CHATBOT §6]
+  bot: {
+    name: "NirmaanBot",
+    online: "online",
+    launcher: "Ask about Nirmaan",
+    placeholder: "Ask about rules, dates, rounds…",
+    send: "Send",
+    close: "Close chat",
+    chips: ["Who can participate?", "What's in Round 1?", "Show problem statements", "Where is the finale?"],
+    disclaimer: "AI can make mistakes. Official info: Unstop & organisers.",
+    helpful: "Was this helpful?",
+    rateLimited: "You're asking fast! Try again in a minute.",
+    resting: "NirmaanBot is resting. Here are related FAQs:",
+    psPrefill: "Explain {id} in simple words",
+  },
+} as const;

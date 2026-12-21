@@ -15,7 +15,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
   Done when: a test div using `bg-ink text-paper font-display` renders right.  Files: `src/styles/*`, `layout.tsx`.
 - [x] **T-03 Fonts.** Self-host Clash Display + General Sans (woff2 in `public/fonts`), `next/font` for JetBrains Mono + Tiro Devanagari (subset). CSS vars `--font-display/body/mono/deva`.
   Done when: no layout shift on load (CLS 0 on hero text); fonts in Network tab are woff2 and preloaded only for display/body.  Files: `layout.tsx`, `public/fonts`.
-- [ ] **T-04 Content layer.** `src/content/schema.ts` + all content files mirroring CONTENT.md exactly (⚠️ items with `unconfirmed: true`); `index.ts` validates.
+- [x] **T-04 Content layer.** `src/content/schema.ts` + all content files mirroring CONTENT.md exactly (⚠️ items with `unconfirmed: true`); `index.ts` validates.
   Done when: build fails if you break a date format; `content` is fully typed.  Files: `src/content/*`.
 - [ ] **T-05 Lib utilities.** `lib/time.ts` (nowIST, stageStatus, formatINR, formatDateIN, countdownParts) with unit-like tests in a small script or Playwright `test()`; `lib/gsap.ts` (register plugins once); `lib/device-tier.ts` + provider.
   Done when: stageStatus returns correct status for 5 fixture dates.  Files: `src/lib/*`.
