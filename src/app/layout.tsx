@@ -3,6 +3,7 @@ import { JetBrains_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
 import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
 import { DeviceTierProvider } from "@/components/providers/device-tier-provider";
+import { tierScript } from "@/lib/device-tier";
 import "@/styles/globals.css";
 
 // Variable names must match the var() references in src/styles/tokens.css.
@@ -47,14 +48,16 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint so `js:` hidden states never flash visible-then-hidden.
-const noJsSwap = `document.documentElement.classList.replace("no-js","js")`;
+// Pre-paint: JS flag + device tier, so islands can hide their intro states
+// before first paint instead of flashing final → hidden → animated (D-020).
+const headScript = `document.documentElement.classList.replace("no-js","js");${tierScript()}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the head script changes this class before React hydrates.
     <html lang="en" className={`no-js ${fontVars}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: noJsSwap }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body className="grain">
         <DeviceTierProvider>

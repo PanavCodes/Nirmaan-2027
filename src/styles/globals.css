@@ -108,6 +108,27 @@ html.lenis body {
 }
 html[data-tier="reduced"] [data-pulse] { animation: none; }
 
+/* Hero title intro (D-020). The head script sets data-tier before first paint;
+   on the full tier the title waits for TitleMorph (data-intro), and a failsafe
+   reveals it after 3s if the island never runs (hydration error, blocked JS). */
+@theme {
+  --animate-caret: caret 0.8s steps(1) infinite;
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+html.js[data-tier="full"] [data-hero-title]:not([data-intro]) {
+  opacity: 0;
+  animation: hero-title-failsafe 0s linear 3s forwards;
+}
+@keyframes hero-title-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-pulse] { animation: none; }
   [data-marquee-track] { animation: none; }

@@ -11,7 +11,7 @@ export function DeviceTierProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const apply = () => {
-      const next = detectDeviceTier();
+      const next = detectDeviceTier(process.env.NEXT_PUBLIC_FORCE_TIER);
       setTier(next);
       // Lets CSS gate effects too (e.g. html[data-tier="reduced"] .cursor { display:none }).
       document.documentElement.dataset.tier = next;

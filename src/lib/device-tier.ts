@@ -5,29 +5,30 @@
 
 export type DeviceTier = "full" | "lite" | "reduced";
 
-const TIERS: readonly DeviceTier[] = ["full", "lite", "reduced"];
-
-const isTier = (v: unknown): v is DeviceTier =>
-  typeof v === "string" && (TIERS as readonly string[]).includes(v);
-
-type NavigatorHints = Navigator & {
-  deviceMemory?: number;
-  connection?: { saveData?: boolean };
-};
-
-/** Browser-only. `?tier=` (CHECKLIST B) or NEXT_PUBLIC_FORCE_TIER (dev) override. */
-export function detectDeviceTier(): DeviceTier {
-  const forced = new URLSearchParams(window.location.search).get("tier");
-  if (isTier(forced)) return forced;
-  const envForced = process.env.NEXT_PUBLIC_FORCE_TIER;
-  if (isTier(envForced)) return envForced;
+/**
+ * Browser-only. `?tier=` (CHECKLIST B) or NEXT_PUBLIC_FORCE_TIER (passed in)
+ * override. Deliberately self-contained — no imports, no outer variables — so
+ * `tierScript()` can serialise this exact function into the pre-paint <head>
+ * script (D-020) and the inline and React tiers can never disagree.
+ */
+export function detectDeviceTier(envForced?: string): DeviceTier {
+  // No inner functions: bundlers may wrap them in helpers (e.g. esbuild keepNames
+  // → __name) that don't exist inside the serialised script.
+  const query = new URLSearchParams(window.location.search).get("tier");
+  if (query === "full" || query === "lite" || query === "reduced") return query;
+  if (envForced === "full" || envForced === "lite" || envForced === "reduced") return envForced;
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "reduced";
 
-  const nav = navigator as NavigatorHints;
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   const lowCores = (nav.hardwareConcurrency ?? 8) <= 4;
   const saveData = nav.connection?.saveData === true;
   const lowMemory = nav.deviceMemory !== undefined && nav.deviceMemory <= 4;
   const narrow = window.innerWidth < 400;
   return lowCores || saveData || lowMemory || narrow ? "lite" : "full";
+}
+
+/** Pre-paint script body: sets `html[data-tier]` before first paint. */
+export function tierScript(envForced = process.env.NEXT_PUBLIC_FORCE_TIER ?? ""): string {
+  return `try{document.documentElement.dataset.tier=(${detectDeviceTier.toString()})(${JSON.stringify(envForced)})}catch(e){}`;
 }

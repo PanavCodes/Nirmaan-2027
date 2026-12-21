@@ -105,6 +105,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-12, user-authorised autonomous run)
 
 ---
+
+### D-020 · 22 Dec 2026 · Device tier decided pre-paint; hero title hidden until its intro
+**Why:** islands mount after hydration, so any intro that hides content flashes final → hidden → animated. The <head> script (already flipping no-js → js) now also sets `html[data-tier]` by running `detectDeviceTier` itself — serialised with `Function.prototype.toString` via `tierScript()`, so there is one implementation. That function must stay self-contained (no imports, no outer variables, no inner functions: esbuild's keepNames wraps them in `__name`, which doesn't exist in the page); `tests/unit/device-tier.test.ts` runs the serialised script in a fake browser. CSS hides the hero h1 only for `html.js[data-tier="full"]` until TitleMorph sets `data-intro`; a 3s CSS failsafe reveals it if the island never runs. Reduced/lite/no-JS never hide anything.
+**Trade-off:** on full-tier devices LCP waits for the intro (~hydration + ≤0.5s font + 2.2s). T-26b must measure this; if Lighthouse LCP suffers, options are a shorter first beat or letting LCP be the tagline.
+**Rejected:** hiding with `js:` alone (would hide on reduced/lite too until hydration); hard-coding a second copy of the tier logic inline.
+**Made by:** Claude Opus 5.5 (T-13, user-authorised autonomous run)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**
