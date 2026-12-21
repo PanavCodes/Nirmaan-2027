@@ -9,7 +9,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 
 ## Phase 0 — Foundation (Day 1–2: 21–22 Dec)
 
-- [ ] **T-01 Scaffold.** `create-next-app` (TS, App Router, ESLint, `src/`, `@/` alias, pnpm). Remove boilerplate. Add scripts `typecheck`, `test:e2e`. Commit.
+- [x] **T-01 Scaffold.** `create-next-app` (TS, App Router, ESLint, `src/`, `@/` alias, pnpm). Remove boilerplate. Add scripts `typecheck`, `test:e2e`. Commit.
   Done when: `pnpm build` passes; blank page renders "Nirmaan '27".  Files: project root.
 - [ ] **T-02 Tailwind v4 + tokens.** `tokens.css` from DESIGN.md §2; `@theme` mapping; blueprint grid + noise utilities; `.js/.no-js` base rules.
   Done when: a test div using `bg-ink text-paper font-display` renders right.  Files: `src/styles/*`, `layout.tsx`.

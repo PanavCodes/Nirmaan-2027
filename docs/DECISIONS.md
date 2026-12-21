@@ -55,6 +55,12 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 ### D-012 · 21 Dec 2026 · Device tiers (full / lite / reduced) decided once in a provider
 **Why:** Most visitors are on mid-range Android from WhatsApp links. A central tier avoids every component sniffing devices differently and makes "lite" testable.
 
+### D-013 · 21 Dec 2026 · Next 16.5 scaffold: Cache Components off, Tailwind via PostCSS
+**Why:** `create-next-app@16.5.3` defaults to `cacheComponents: true` + `partialPrefetching: true` and wires Tailwind through `@tailwindcss/turbopack`. The site is one fully static page whose time-based UI (countdown, stage status) is computed client-side; Cache Components would force `"use cache"`/`<Suspense>` around any `Date` use and adds a rendering model none of the docs plan for. `@tailwindcss/turbopack` isn't on the DEPENDENCIES allow-list; `@tailwindcss/postcss` is and works with Turbopack via `postcss.config.mjs`.
+**Rejected:** keeping the scaffold defaults (unplanned rendering semantics + unapproved package).
+**Revisit if:** we add dynamic routes, or want the turbopack Tailwind loader for build speed (propose it in DEPENDENCIES first).
+**Made by:** Claude Opus 5.5 (approved scope of T-01)
+
 ---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>

@@ -50,4 +50,21 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 
 ## Log
 
-(empty — first real entry goes here)
+### B-001 · 21 Dec 2026 · edge-case · status: fixed (T-01)
+**Symptom:** `pnpm typecheck` (plain `tsc --noEmit`) fails on a clean checkout: `Cannot find name 'LayoutProps'`.
+**Cause:** Next 16 route helper types (`LayoutProps`, `PageProps`) are generated into `.next/types` by build/dev, so they don't exist before the first build.
+**Fix:** `typecheck` script is `next typegen && tsc --noEmit`.
+**Guard:** CHECKLIST A runs `pnpm typecheck` (which now generates types first).
+**Model:** Claude Opus 5.5
+
+### B-002 · 21 Dec 2026 · edge-case · status: open (watch)
+**Symptom:** `create-next-app@16.5.3` installs `eslint@10`, but `eslint-config-next`'s plugins (`eslint-plugin-react`, `-jsx-a11y`, `-import`) declare peers up to eslint 9 → pnpm peer warning.
+**Cause:** upstream plugins lag eslint 10.
+**Fix:** none needed yet — `pnpm lint` runs clean. If lint crashes or rules silently stop firing, pin `eslint@^9` (already allow-listed).
+**Model:** Claude Opus 5.5
+
+### B-003 · 21 Dec 2026 · edge-case · status: wontfix (env)
+**Symptom:** `corepack enable pnpm` → `EPERM ... C:\Program Files\nodejs\pnpx` on this Windows machine.
+**Cause:** corepack writes shims into the Node install folder, which needs admin.
+**Fix:** `npm i -g pnpm` (installed pnpm 12.30.1; `package.json` pins `packageManager: pnpm@12.30.1`).
+**Model:** Claude Opus 5.5
