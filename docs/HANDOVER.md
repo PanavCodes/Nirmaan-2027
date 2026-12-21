@@ -3,22 +3,23 @@
 > Rewritten (not appended) at the end of each session via `/handover`. Keep it under ~60 lines.
 
 **Last updated:** 21 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
-**Current phase:** Phase 0 — Foundation
-**Next task:** **T-04 Content layer** (see ROADMAP.md)
+**Current phase:** Phase 1 — Motion foundation
+**Next task:** **T-09 Generic motion islands** (see ROADMAP.md)
 
 ## State of the project
 
-- Planning kit + Next.js app both live at the repo root (kit folder was flattened; root duplicates of DESIGN/PRD removed).
-- Local git repo (`main`), not pushed. No Vercel project yet.
+- Planning kit + Next.js app at the repo root. Local git repo (`main`), not pushed; one commit per task (`T-xx: …`). No Vercel project yet.
+- User authorised an autonomous run through the ROADMAP ("continue do everything and committing"); stop only for things needing them: Vercel account/domain (T-26c), Anthropic API key (Q12), organiser data (T-31–T-33).
 - Launch target: **28 Dec 2026**. Round 1 opens **1 Jan 2027, 12:00 PM IST**.
 
 ## What works
 
-- T-01: Next 16.5.3 + React 19.3 + TS strict, App Router, `src/`, `@/*`, pnpm 12. `pnpm typecheck|lint|build` green; `/` renders "Nirmaan '27" statically.
-- T-02: tokens in `src/styles/tokens.css` (`@theme`), base + utilities in `src/styles/globals.css`. Use `surface-ink|surface-ink-2|surface-paper` on sections and the contextual text colours (`text-text`, `text-muted`, `text-link`, `text-status-done`, `text-accent`, `text-award`) — never raw `text-done`/`text-signal` on paper (D-014). `js:` variant for hide-before-animate states. Fonts in tokens point at `--font-clash-display`, `--font-general-sans`, `--font-jetbrains-mono`, `--font-tiro-devanagari` — T-03 must define exactly these next/font variable names.
-- T-03: fonts wired in `layout.tsx` — Clash Display + General Sans variable woff2 in `src/fonts/` (preloaded), JetBrains Mono + Tiro Devanagari via next/font/google (not preloaded). CLS 0. Use `font-display` (600/700), `font-body` (400/500), `font-mono`, `font-deva`.
-- `src/app/page.tsx` is a temporary token/font test page.
-- `.claude/launch.json`: `next-dev` / `next-prod` for the browser pane.
+- T-01–T-03: Next 16.5.3 + React 19.3, TS strict, Tailwind 4 tokens (`src/styles/tokens.css`), surfaces `surface-ink|ink-2|paper` with contextual text colours (`text-text|muted|link|status-done|accent|award`, D-014), fonts via next/font (CLS 0).
+- T-04: `src/content/*` (zod-parsed at build; bad content fails the build). UI microcopy in `copy.ts` (D-016). Unconfirmed values → `unconfirmed: true`.
+- T-05: `lib/time.ts` (IST formatting, `stageStatus`, countdown — all take explicit `now`), `lib/gsap.ts` (only plugin registration point), `lib/device-tier.ts` + `DeviceTierProvider` (`html[data-tier]`, `?tier=` override).
+- T-06: all 13 sections as server components (`components/sections/*`), UI primitives in `components/ui/*` (`Section`, `NodeLabel`, `ButtonLink` with `size` prop, `Unconfirmed`, `StageStatusBadge` via `useClientValue`). JS-off works (native `<details>` for mobile menu + FAQ).
+- T-07: `pnpm test:e2e` — Playwright on a prod build at :3100, desktop 1440 + mobile 360, smoke + axe (0 violations) + reduced-motion. Locally uses installed Edge (D-017). `pnpm test:unit` — 13 node:test tests.
+- T-08: `components/motion/smooth-scroll-provider.tsx` — Lenis on full tier only, gsap.ticker-driven, own anchor handler (D-018), `useLenis()`.
 
 ## What's in progress / half-done
 
@@ -26,22 +27,23 @@
 
 ## Known problems
 
-- See BUGS.md (B-002 eslint 10 peer warning, watch).
-- **Repo must stay private**: the ITF font licence forbids redistributing the Fontshare files via public repositories (D-015).
+- See BUGS.md. **Repo must stay private** (ITF font licence, D-015).
+- This machine reports `prefers-reduced-motion` → always tier "reduced" here; test motion with `?tier=full` (B-004).
+- Mobile `<details>` menu doesn't close after a link click — T-11 replaces it with the overlay menu.
 
 ## Waiting on organisers (blocks some tasks, not the build)
 
-- Q1 registration close time · Q2 finale time · Q3 fee per team/person · Q4 problem statements · Q7 partner logos · Q9 domain · Q10 which Unstop link · Q12 chatbot API key/budget — full list in PRD.md §9.
+- Q1 registration close time · Q2 finale time · Q3 fee · Q4 problem statements · Q7 partner logos · Q9 domain · Q10 Unstop link · Q11 socials · Q12 chatbot API key/budget — PRD.md §9.
 
 ## Gotchas for the next session
 
-- Don't start animating before T-06 (static skeleton) is green — motion is progressive enhancement.
-- `src/lib/gsap.ts` is the only place plugins get registered.
-- Countdown/statuses must not use `Date.now()` during SSR render.
-- Cache Components is deliberately OFF (D-013). Don't re-enable.
-- `typecheck` runs `next typegen` first (B-001). ESLint 10 peer warning is known (B-002).
-- Plugins (Context7, frontend-design, Playwright, Vercel) were offered for install; CLAUDE.md rules 13–16 assume them. Context7 wasn't loaded in T-01–T-03; fallback: Next ships its docs at `node_modules/next/dist/docs/`.
-- `next dev` rewrites a managed block in `AGENTS.md` on every run — committed on purpose; don't strip it.
+- Context7 isn't loaded: check APIs in `node_modules/<pkg>/dist/*.d.ts`; Next docs in `node_modules/next/dist/docs/`.
+- Never pass display/size utilities to a component that sets its own (Tailwind order ≠ class order, B-005).
+- Never stack `opacity-*` on `text-muted` (fails AA on paper, B-006).
+- Status/countdown/time-dependent UI must render nothing time-based on the server (`useClientValue`).
+- `typecheck` runs `next typegen` first (B-001). `next dev` rewrites a block in `AGENTS.md` — committed on purpose.
+- Cache Components is deliberately OFF (D-013).
+- Scratch helper `log-task.mjs` (session scratchpad) ticks ROADMAP and writes DIFFS/MODELS/BUGS rows; it may be gone in a new session — edit the docs by hand if so.
 
 ## Ideas parked (don't do unless asked)
 
