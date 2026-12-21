@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Progressive enhancement (PRD FR-8): <html> ships as .no-js and an inline head
+ * script swaps it to .js before paint. Hide-before-animate states must use the
+ * js: variant so content stays visible when JS is off.
+ */
+@custom-variant js (&:where(.js, .js *));
+@custom-variant no-js (&:where(.no-js, .no-js *));
+
+/*
+ * Surfaces: each section sets one, and the contextual colours (text-text,
+ * text-muted, text-link, text-status-done, text-accent, text-award) follow it.
+ */
+@utility surface-ink {
+  --surface-text: var(--color-paper);
+  --surface-muted: var(--color-muted-on-ink);
+  --surface-link: var(--color-blueprint-on-ink);
+  --surface-done: var(--color-done);
+  --surface-accent: var(--color-signal);
+  --surface-award: var(--color-shebuilds);
+  background-color: var(--color-ink);
+  color: var(--surface-text);
+}
+
+@utility surface-ink-2 {
+  --surface-text: var(--color-paper);
+  --surface-muted: var(--color-muted-on-ink);
+  --surface-link: var(--color-blueprint-on-ink);
+  --surface-done: var(--color-done);
+  --surface-accent: var(--color-signal);
+  --surface-award: var(--color-shebuilds);
+  background-color: var(--color-ink-2);
+  color: var(--surface-text);
+}
+
+@utility surface-paper {
+  --surface-text: var(--color-ink);
+  --surface-muted: var(--color-muted-on-paper);
+  --surface-link: var(--color-blueprint-on-paper);
+  --surface-done: var(--color-done-on-paper);
+  --surface-accent: var(--color-signal-on-paper);
+  --surface-award: var(--color-shebuilds-on-paper);
+  background-color: var(--color-paper);
+  color: var(--surface-text);
+}
+
+/* One background-image, never DOM lines (DESIGN.md §2): 24px minor / 120px major. */
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size:
+    7.5rem 7.5rem,
+    7.5rem 7.5rem,
+    1.5rem 1.5rem,
+    1.5rem 1.5rem;
+}
+
+/* Film grain over the whole page; a fixed pseudo-element is one cheap layer. */
+@utility grain {
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("/textures/noise.png");
+    background-size: 4rem 4rem;
+  }
+}
+
+@layer base {
+  /* Ink is the default surface: the page opens (hero) and closes (footer) on it. */
+  :root {
+    --surface-text: var(--color-paper);
+    --surface-muted: var(--color-muted-on-ink);
+    --surface-link: var(--color-blueprint-on-ink);
+    --surface-done: var(--color-done);
+    --surface-accent: var(--color-signal);
+    --surface-award: var(--color-shebuilds);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--surface-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible focus everywhere (CONSTRAINTS: never remove focus outlines). */
+  :focus-visible {
+    outline: 2px solid var(--surface-link);
+    outline-offset: 2px;
+  }
+}

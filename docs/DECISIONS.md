@@ -61,6 +61,12 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Revisit if:** we add dynamic routes, or want the turbopack Tailwind loader for build speed (propose it in DEPENDENCIES first).
 **Made by:** Claude Opus 5.5 (approved scope of T-01)
 
+### D-014 · 21 Dec 2026 · Surface-aware text colours (WCAG AA fixes to the DESIGN palette)
+**Why:** Measured against WCAG AA (4.5:1 normal text), several DESIGN §2 pairs fail as *text*: blueprint on ink 3.75 / ink-2 3.42, done-green on paper **1.75**, signal on paper 2.74, shebuilds on paper 2.81, blueprint on paper-2 4.04. The palette is kept exactly for fills, glows, wires and canvas; text uses variants instead — `blueprint-on-ink #6B8BFF`, `blueprint-on-paper #2449CC`, `done-on-paper #0F6A42`, `signal-on-paper #A93408`, `shebuilds-on-paper #A62A6A` (all ≥ 5.1:1 on both paper and paper-2, ≥ 5.7:1 on both inks). Sections set `surface-ink | surface-ink-2 | surface-paper`, and contextual utilities (`text-text`, `text-muted`, `text-link`, `text-status-done`, `text-accent`, `text-award`) resolve to the right variant automatically. Tailwind's default palette is reset (`--color-*: initial`) so only tokens exist.
+**Rejected:** changing the base palette (loses the brand colours in fills); per-component manual variant picks (easy to get wrong on the next section).
+**Revisit if:** organisers supply brand colours (Q8).
+**Made by:** Claude Opus 5.5, approved by Ayaan (T-02 plan)
+
 ---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>

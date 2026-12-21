@@ -4,7 +4,7 @@
 
 **Last updated:** 21 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
 **Current phase:** Phase 0 — Foundation
-**Next task:** **T-02 Tailwind v4 + tokens** (see ROADMAP.md)
+**Next task:** **T-03 Fonts** (see ROADMAP.md) — needs Clash Display + General Sans woff2 from fontshare.com (manual download by Ayaan)
 
 ## State of the project
 
@@ -15,7 +15,8 @@
 ## What works
 
 - T-01: Next 16.5.3 + React 19.3 + TS strict, App Router, `src/`, `@/*`, pnpm 12. `pnpm typecheck|lint|build` green; `/` renders "Nirmaan '27" statically.
-- Tailwind v4 installed via `@tailwindcss/postcss` (`postcss.config.mjs`); `src/app/globals.css` only has `@import "tailwindcss"` — T-02 moves it to `src/styles/`.
+- T-02: tokens in `src/styles/tokens.css` (`@theme`), base + utilities in `src/styles/globals.css`. Use `surface-ink|surface-ink-2|surface-paper` on sections and the contextual text colours (`text-text`, `text-muted`, `text-link`, `text-status-done`, `text-accent`, `text-award`) — never raw `text-done`/`text-signal` on paper (D-014). `js:` variant for hide-before-animate states. Fonts in tokens point at `--font-clash-display`, `--font-general-sans`, `--font-jetbrains-mono`, `--font-tiro-devanagari` — T-03 must define exactly these next/font variable names.
+- `src/app/page.tsx` is a temporary token test page.
 - `.claude/launch.json`: `next-dev` / `next-prod` for the browser pane.
 
 ## What's in progress / half-done
