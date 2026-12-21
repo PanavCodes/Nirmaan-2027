@@ -43,3 +43,10 @@ test("hover lifts the card and brightens its wire", async ({ page, isMobile }) =
   await page.locator(card(2)).hover();
   await expect(page.locator(wire(2))).toHaveCSS("opacity", "1");
 });
+
+test("production never renders statements before release (or the dev fixture)", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).not.toContain("Fixture");
+  expect(html).not.toContain("data-ps-dialog");
+  expect(html).toContain("data-locked-cards");
+});

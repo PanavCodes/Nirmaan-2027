@@ -128,6 +128,15 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-17, user-authorised autonomous run)
 
 ---
+
+### D-023 · 22 Dec 2026 · Problem statements are gated by build time, verified with a dev-only fixture
+**Why:** FR-4 locks statements until the release time. A client-side switch would mean the text sits in the HTML (and the RSC payload) before release — anyone could read it in view-source. And CONSTRAINTS forbid time in SSR output. So the server includes statements only when the page is *built* after the release time (`problemsUnlocked(release, count, new Date())` at module scope — a gate, never rendered). Consequence: someone must redeploy at 1 Jan 2027 12:00 PM IST (PRD Q16); until then the locked state shows, which is the intended fallback.
+**Fixture:** the released cards/drawers can't be seen without real statements, and inventing statements is forbidden. `src/content/fixtures/problem-statements.fixture.ts` is loaded only when `NODE_ENV === "development"` and `NIRMAAN_FIXTURE_PS=1` (launch config `next-dev-fixtures`); every string says "fixture". Production builds replace NODE_ENV, so the branch is dead code — an e2e guard asserts the built HTML has no fixture text.
+**Drawer:** native `<dialog>` + `showModal()` (focus containment, Esc, focus return from the browser); GSAP only animates.
+**Rejected:** client-side unlock after hydration (leaks early, and no-JS would never unlock); ISR with a server clock (time in SSR).
+**Made by:** Claude Opus 5.5 (T-19, user-authorised autonomous run)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

@@ -145,3 +145,4 @@ Order is fixed. Full interaction spec per section is in `docs/DESIGN.md`.
 | Q13 | Is accommodation/food/travel provided for outstation finalists? | FAQ (very common question) | "Contact organisers" |
 | Q14 | Prize distribution: "within 14 days after the event" — keep on site? | FAQ | Yes |
 | Q15 | Can teams change members after registering? Can one person be in two teams? | FAQ | Not shown |
+| Q16 | Who triggers a site rebuild at the problem-statement release (1 Jan 2027, 12:00 PM IST)? Statements are only included in a build made after that time (D-023), so the statements must be in `src/content/problem-statements.ts` *and* a redeploy must run at release (Vercel deploy hook on a schedule, or a person). | Problems section | Locked until someone redeploys |

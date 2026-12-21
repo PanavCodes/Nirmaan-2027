@@ -44,7 +44,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 
 ## Phase 3 — Remaining sections (Day 6–7: 26–27 Dec)
 
-- [ ] **T-19 Problems section.** Locked state with scramble text + release time; released state cards with tilt + drawer/bottom sheet; "Ask NirmaanBot about PS-0X" hook (no-op until T-27).
+- [x] **T-19 Problems section.** Locked state with scramble text + release time; released state cards with tilt + drawer/bottom sheet; "Ask NirmaanBot about PS-0X" hook (no-op until T-27).
 - [ ] **T-20 Prizes.** Total counter, podium entrance order 3→2→1, spark burst, special awards row.
 - [ ] **T-21 Eligibility widget.** Segmented 1–3 control with avatar nodes + captions; chips; condition diamond branches.
 - [ ] **T-22 Partners + Venue.** Integration-style tiles; blueprint map SVG with pin; "Load interactive map" swap.

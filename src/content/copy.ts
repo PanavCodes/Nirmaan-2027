@@ -50,6 +50,7 @@ export const copy = {
     askBot: "Ask NirmaanBot about", // [DESIGN §5.5]
     deliverablesTitle: "Expected deliverables",
     close: "Close",
+    open: "Read the full statement", // [DESIGN §5.5]
   },
   finalCta: {
     line: "Don't just imagine solutions. Build them. Automate them. Make an impact.",
