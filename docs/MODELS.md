@@ -41,6 +41,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-20 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Prizes; found counter-vs-entrance trigger gap and GSAP translate clobbering |
 | 21 Dec 2026 | T-21 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Eligibility widget; radio-group semantics + drag |
 | 21 Dec 2026 | T-22 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Partners/venue; opt-in third-party map verified by request log |
+| 21 Dec 2026 | T-23 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | FAQ board; single markup for JS/no-JS; React 19 lint rule on setState-in-effect |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

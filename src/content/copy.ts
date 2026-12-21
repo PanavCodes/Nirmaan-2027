@@ -139,6 +139,7 @@ export const copy = {
       teams: "Teams & Eligibility",
       logistics: "Logistics",
     },
+    filterLabel: "Filter questions by topic",
     stuckTitle: "Still stuck?",
     stuckBot: "Ask NirmaanBot",
     stuckEmail: "Email us",

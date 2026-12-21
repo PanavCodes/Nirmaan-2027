@@ -100,10 +100,9 @@ test.describe("with JavaScript disabled", () => {
     await expect(body).toContainText(content.event.tagline);
     await expect(body).toContainText(content.prizes.special[0].title);
     await expect(body).toContainText(content.links.email);
-    // FAQ answers live in <details>, so they open without JS.
-    const first = page.locator("[data-faq-item]").first();
-    await first.locator("summary").click();
-    await expect(first.locator("p")).toBeVisible();
+    // Without JS every FAQ answer is shown (CSS no-js), nothing to open.
+    await expect(page.locator("[data-faq-item] [role=region] p").first()).toBeVisible();
+    await expect(page.locator("[data-faq-item] [role=region] p").last()).toBeVisible();
   });
 });
 
