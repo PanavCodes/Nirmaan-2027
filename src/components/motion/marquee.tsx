@@ -19,11 +19,14 @@ export function Marquee({
   separator,
   reverse = false,
   className,
+  ...data
 }: {
   items: readonly string[];
   separator: string;
   reverse?: boolean;
   className?: string;
+  /** Pass-through data attributes (e.g. data-ticker-row) for CSS hooks. */
+  [data: `data-${string}`]: string | undefined;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const tier = useDeviceTier();
@@ -81,7 +84,7 @@ export function Marquee({
   );
 
   return (
-    <div ref={ref} className={clsx("overflow-hidden", className)} data-marquee>
+    <div ref={ref} className={clsx("overflow-hidden", className)} data-marquee {...data}>
       <div
         data-marquee-track
         className={clsx("flex w-max animate-marquee hover:[animation-play-state:paused]", reverse && "[animation-direction:reverse]")}

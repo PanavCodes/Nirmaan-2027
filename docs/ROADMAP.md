@@ -40,7 +40,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 - [x] **T-15 Page wire + packet.** SVG path through section anchors, DrawSVG + MotionPath scrub, node status flips, resize-safe. Desktop only; mobile uses nav progress wire.
 - [x] **T-16 Brief strike-list.** Pinned scrub on desktop; per-item on mobile; collapse into single node (Flip); counter 10 → 0.
 - [x] **T-17 Pipeline.** Horizontal pinned scrub (desktop) / vertical (mobile); live statuses; packet; node expansion; run-log lines.
-- [ ] **T-18 Ticker.** Two rows, velocity-reactive speed + skew, hover pause.
+- [x] **T-18 Ticker.** Two rows, velocity-reactive speed + skew, hover pause.
 
 ## Phase 3 — Remaining sections (Day 6–7: 26–27 Dec)
 

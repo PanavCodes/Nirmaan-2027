@@ -36,6 +36,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-15 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Wire rerouted after first try crossed text; found nav/page attribute collision via test |
 | 21 Dec 2026 | T-16 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Brief strike-list; caught counter race on simultaneous strikes before running |
 | 21 Dec 2026 | T-17 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Pipeline run; found offsetParent mismatch in distance maths and gutter overlap before testing |
+| 21 Dec 2026 | T-18 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Ticker rows; fixed two latent clock-test flakes |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

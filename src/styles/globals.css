@@ -135,9 +135,12 @@ html.js[data-tier="full"] [data-hero-title]:not([data-intro]) {
   [data-pulse] { animation: none; }
   [data-marquee-track] { animation: none; }
   [data-marquee-copy="1"] { display: none; }
+  [data-ticker-row="2"] { display: none; }
 }
 html[data-tier="reduced"] [data-marquee-track] { animation: none; }
 html[data-tier="reduced"] [data-marquee-copy="1"] { display: none; }
+/* DESIGN §5.3: reduced = one static row. */
+html[data-tier="reduced"] [data-ticker-row="2"] { display: none; }
 
 @layer base {
   /* Ink is the default surface: the page opens (hero) and closes (footer) on it. */
