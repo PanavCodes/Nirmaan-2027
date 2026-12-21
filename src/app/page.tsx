@@ -1,25 +1,36 @@
-import { content } from "@/content";
+import { BriefSection } from "@/components/sections/brief-section";
+import { EligibilitySection } from "@/components/sections/eligibility-section";
+import { FaqSection } from "@/components/sections/faq-section";
+import { FinalCtaSection } from "@/components/sections/final-cta-section";
+import { Footer } from "@/components/sections/footer";
+import { HeroSection } from "@/components/sections/hero-section";
+import { PartnersSection } from "@/components/sections/partners-section";
+import { PipelineSection } from "@/components/sections/pipeline-section";
+import { PrizesSection } from "@/components/sections/prizes-section";
+import { ProblemsSection } from "@/components/sections/problems-section";
+import { SiteNav } from "@/components/sections/site-nav";
+import { TickerSection } from "@/components/sections/ticker-section";
+import { VenueSection } from "@/components/sections/venue-section";
 
-// Temporary T-02/T-03 token + font check; T-06 replaces this page.
+// Section order is fixed by PRD §5.
 export default function Home() {
   return (
-    <main>
-      <div className="blueprint-grid bg-ink text-paper font-display p-gutter-mobile md:p-gutter">
-        <h1 className="text-display-l font-semibold">{content.event.name}</h1>
-        <p className="font-body text-body-l font-medium">The quick brown fox jumps over the lazy dog.</p>
-        <p className="font-deva text-h2" lang="hi">
-          निर्माण
-        </p>
-      </div>
-      <div className="surface-paper blueprint-grid p-gutter-mobile md:p-gutter">
-        <p className="font-mono text-mono-s uppercase">
-          <span className="text-muted">01 · trigger</span>{" "}
-          <span className="text-status-done">done</span>{" "}
-          <a className="text-link underline" href="#top">
-            link
-          </a>
-        </p>
-      </div>
-    </main>
+    <>
+      <SiteNav />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <HeroSection />
+        <TickerSection />
+        <BriefSection />
+        <ProblemsSection />
+        <PipelineSection />
+        <PrizesSection />
+        <EligibilitySection />
+        <PartnersSection />
+        <VenueSection />
+        <FaqSection />
+        <FinalCtaSection />
+      </main>
+      <Footer />
+    </>
   );
 }

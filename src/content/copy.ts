@@ -65,6 +65,8 @@ export const copy = {
     titleBlock: "PROJECT: NIRMAAN '27 · SHEET 01/01 · DRAWN BY: SPARC", // [REFERENCES §3]
     backToTop: "Back to top",
     wordmark: "NIRMAAN",
+    instagram: "Instagram",
+    linkedin: "LinkedIn",
   },
 
   // [DESIGN §5.1]
@@ -77,6 +79,7 @@ export const copy = {
       { href: "#prizes", label: "Prizes" },
       { href: "#faq", label: "FAQ" },
     ],
+    register: "Register ▶",
     menu: "Menu",
     close: "Close menu",
     skip: "Skip to content",
@@ -140,8 +143,26 @@ export const copy = {
     stuckWhatsapp: "WhatsApp community",
   },
   ticker: {
-    // Facts in the ticker are built from content at render time (see ticker section).
-    fixed: ["NATIONAL-LEVEL", "AI & WORKFLOW AUTOMATION", "CROSS-COLLEGE TEAMS", "FINALE AT MPSTME MUMBAI"],
+    // Facts (₹ total, team max, finale date) are filled from content at render time.
+    nationalLevel: "NATIONAL-LEVEL",
+    theme: "AI & WORKFLOW AUTOMATION",
+    prizePoolSuffix: "PRIZE POOL",
+    teamsPrefix: "SOLO OR TEAMS OF",
+    crossCollege: "CROSS-COLLEGE TEAMS",
+    finale: "FINALE AT MPSTME MUMBAI",
+    separator: "✦",
+  },
+  a11y: {
+    newTab: "(opens in a new tab)",
+    decorative: "",
+  },
+  nodeRanIn: "ran in",
+  meta: {
+    deadlineLabel: "Registration closes",
+    feeLabel: "registration fee",
+    teamsLabel: "Teams of",
+    soloAllowed: "Solo allowed",
+    stepsLeft: "Manual steps:",
   },
   preloader: ["> nirmaan.init()", "> loading nodes ........ 12/12", "> connecting wires ..... ok", "> status: ready"], // [DESIGN §4.6]
   pill: { left: "left", register: "Register ▶" }, // [DESIGN §5.15]

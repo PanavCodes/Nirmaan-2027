@@ -19,7 +19,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
   Done when: build fails if you break a date format; `content` is fully typed.  Files: `src/content/*`.
 - [x] **T-05 Lib utilities.** `lib/time.ts` (nowIST, stageStatus, formatINR, formatDateIN, countdownParts) with unit-like tests in a small script or Playwright `test()`; `lib/gsap.ts` (register plugins once); `lib/device-tier.ts` + provider.
   Done when: stageStatus returns correct status for 5 fixture dates.  Files: `src/lib/*`.
-- [ ] **T-06 Static skeleton of all sections.** Every section from PRD §5 as a server component with real content, semantic HTML, anchors, correct order, dark/light backgrounds. **No animation yet.**
+- [x] **T-06 Static skeleton of all sections.** Every section from PRD §5 as a server component with real content, semantic HTML, anchors, correct order, dark/light backgrounds. **No animation yet.**
   Done when: whole page is readable with JS disabled; all anchors scroll; Lighthouse a11y ≥ 95.  Files: `components/sections/*`, `components/ui/*`, `page.tsx`.
 - [ ] **T-07 Playwright baseline.** smoke, a11y (axe), reduced-motion specs.
   Done when: `pnpm test:e2e` green.  Files: `tests/e2e/*`, `playwright.config.ts`.

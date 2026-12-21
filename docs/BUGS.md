@@ -75,3 +75,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** when testing motion here, append `?tier=full` (or `lite`).
 **Guard:** reduced path is the default here, so it's exercised constantly; CHECKLIST B still requires checking `?tier=full`.
 **Model:** Claude Opus 5.5
+
+### B-005 · 21 Dec 2026 · bug · status: fixed
+**Symptom:** At 360px the nav's "Ask NirmaanBot" button still showed and the Register button wrapped, despite `className="hidden lg:inline-flex"` passed to `ButtonLink`.
+**Cause:** `ButtonLink`'s base classes include `inline-flex`; Tailwind utilities of equal specificity resolve by stylesheet order, not by order in `class`, so a caller's `hidden` can't reliably beat the base `inline-flex`.
+**Fix:** `ButtonLink` takes a `size` prop instead of size overrides, adds `whitespace-nowrap`; responsive visibility is done on a wrapper element.
+**Guard:** comment in `button-link.tsx`; never pass display/size utilities to a component that sets its own.
+**Model:** Claude Opus 5.5

@@ -1,0 +1,82 @@
+import { Menu } from "lucide-react";
+import { content } from "@/content";
+import { ButtonLink } from "@/components/ui/button-link";
+
+const { copy, links } = content;
+
+/**
+ * Static nav (DESIGN §5.1). The mobile menu is a <details> so it works with JS
+ * off; T-11 upgrades it to the animated overlay with focus trap.
+ */
+export function SiteNav() {
+  return (
+    <header
+      data-site-nav
+      className="surface-ink fixed inset-x-0 top-0 z-50 border-b border-paper/10 bg-ink/80 backdrop-blur-md"
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:rounded-pill focus:bg-signal focus:px-4 focus:py-2 focus:text-ink"
+      >
+        {copy.nav.skip}
+      </a>
+      <nav className="mx-auto flex h-16 w-full max-w-site items-center justify-between gap-4 px-gutter-mobile md:px-gutter">
+        <a
+          href="#top"
+          aria-label={copy.nav.home}
+          className="whitespace-nowrap font-display text-body-l font-semibold tracking-tight md:text-h3"
+        >
+          {copy.hero.titleWord}
+          <span className="text-accent"> {copy.hero.titleYear}</span>
+        </a>
+
+        <ul className="hidden items-center gap-8 md:flex">
+          {copy.nav.links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                data-nav-link={l.href}
+                className="font-body text-body text-muted transition-colors hover:text-text motion-reduce:transition-none"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <span className="hidden lg:inline-flex">
+            <ButtonLink href="#faq" variant="ghost" size="sm" data-open-bot="">
+              {copy.hero.ctaBot}
+            </ButtonLink>
+          </span>
+          <ButtonLink href={links.register} external size="sm" data-register="nav">
+            {copy.nav.register}
+          </ButtonLink>
+
+          <details className="group relative md:hidden" data-mobile-menu>
+            <summary
+              aria-label={copy.nav.menu}
+              className="flex size-11 cursor-pointer list-none items-center justify-center rounded-pill border border-paper/20 [&::-webkit-details-marker]:hidden"
+            >
+              <Menu aria-hidden="true" className="size-5" strokeWidth={1.5} />
+            </summary>
+            <ul className="absolute right-0 top-14 w-56 rounded-card border border-paper/15 bg-ink-2 p-2 shadow-2xl">
+              {copy.nav.links.map((l, i) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="flex items-center gap-3 rounded-node px-3 py-3 font-body text-body-l hover:bg-paper/5"
+                  >
+                    <span className="font-mono text-mono-s text-muted">{String(i + 1).padStart(2, "0")}</span>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </header>
+  );
+}
