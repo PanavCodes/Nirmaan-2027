@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { useRef, useState } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { alreadyInView } from "@/lib/motion";
+import { alreadyInView, NODE_DONE_LINE, PACKET_LINE } from "@/lib/motion";
 import type { StageStatus } from "@/lib/time";
 
 const dot: Record<StageStatus, string> = {
@@ -16,8 +16,9 @@ const dot: Record<StageStatus, string> = {
 /**
  * Node label (DESIGN §4.3): `01 · TRIGGER · find_task()  ran in 0.42s` + status
  * dot. The server/no-JS/reduced state is the final one ("done"). On full/lite
- * the section's node runs as it scrolls in: queued → running (top hits 85%)
- * → done (top reaches 40%, i.e. ~60% through the viewport). Full tier also
+ * the node runs as it scrolls in: queued → running when the label reaches the
+ * packet line (55% — the page-wire packet arrives there, T-15) → done at 25%,
+ * once the section is well into view. Full tier also
  * types the function name in with ScrambleText (400ms). Decorative: the h2
  * carries the meaning, so the whole label is aria-hidden.
  */
@@ -44,13 +45,12 @@ export function NodeLabelLive({
   useGSAP(
     () => {
       const el = ref.current;
-      const section = el?.closest("section");
-      if (!el || !section || (tier !== "full" && tier !== "lite") || alreadyInView(el)) return;
+      if (!el || (tier !== "full" && tier !== "lite") || alreadyInView(el)) return;
 
       setStatus("queued");
       ScrollTrigger.create({
-        trigger: section,
-        start: "top 85%",
+        trigger: el,
+        start: `top ${PACKET_LINE * 100}%`,
         once: true,
         onEnter: () => {
           setStatus("running");
@@ -60,8 +60,8 @@ export function NodeLabelLive({
         },
       });
       ScrollTrigger.create({
-        trigger: section,
-        start: "top 40%",
+        trigger: el,
+        start: `top ${NODE_DONE_LINE * 100}%`,
         once: true,
         onEnter: () => setStatus("done"),
       });

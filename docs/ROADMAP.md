@@ -37,7 +37,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
   Done when: 60fps on desktop, ≥ 50fps with 4× CPU throttle in DevTools; 0 allocations per frame in the hot loop (reuse arrays).
 - [x] **T-13 Title morph.** निर्माण stroke draw → NIRMAAN line rise → '27 typed + caret. ≤ 2.2s total; skipped to final in reduced.
 - [x] **T-14 Countdown.** Rolling digits, IST target from content, SSR-safe, "closed" state switch.
-- [ ] **T-15 Page wire + packet.** SVG path through section anchors, DrawSVG + MotionPath scrub, node status flips, resize-safe. Desktop only; mobile uses nav progress wire.
+- [x] **T-15 Page wire + packet.** SVG path through section anchors, DrawSVG + MotionPath scrub, node status flips, resize-safe. Desktop only; mobile uses nav progress wire.
 - [ ] **T-16 Brief strike-list.** Pinned scrub on desktop; per-item on mobile; collapse into single node (Flip); counter 10 → 0.
 - [ ] **T-17 Pipeline.** Horizontal pinned scrub (desktop) / vertical (mobile); live statuses; packet; node expansion; run-log lines.
 - [ ] **T-18 Ticker.** Two rows, velocity-reactive speed + skew, hover pause.

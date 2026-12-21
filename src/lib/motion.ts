@@ -21,3 +21,11 @@ export function alreadyInView(el: Element): boolean {
 export function hasFinePointer(): boolean {
   return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
+
+/**
+ * Where the page-wire packet rides, as a fraction of viewport height (DESIGN
+ * §4.2). Node labels flip to "running" when their dot reaches this line —
+ * i.e. when the packet arrives — and to "done" at NODE_DONE_LINE.
+ */
+export const PACKET_LINE = 0.55;
+export const NODE_DONE_LINE = 0.25;

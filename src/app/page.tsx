@@ -1,3 +1,4 @@
+import { PageWire } from "@/components/motion/page-wire";
 import { BriefSection } from "@/components/sections/brief-section";
 import { EligibilitySection } from "@/components/sections/eligibility-section";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -17,7 +18,7 @@ export default function Home() {
   return (
     <>
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
         <HeroSection />
         <TickerSection />
         <BriefSection />
@@ -29,6 +30,7 @@ export default function Home() {
         <VenueSection />
         <FaqSection />
         <FinalCtaSection />
+        <PageWire />
       </main>
       <Footer />
     </>

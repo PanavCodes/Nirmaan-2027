@@ -33,6 +33,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-12 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Hero canvas engine; measured allocations + throttled fps instead of eyeballing |
 | 21 Dec 2026 | T-13 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Title morph + pre-paint tier; caught esbuild __name in serialised fn |
 | 21 Dec 2026 | T-14 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Countdown with clock-controlled e2e; caught stale ghost digit + title wrap |
+| 21 Dec 2026 | T-15 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Wire rerouted after first try crossed text; found nav/page attribute collision via test |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 
