@@ -1,5 +1,6 @@
 import { Lock } from "lucide-react";
 import { content } from "@/content";
+import { ProblemsLocked } from "@/components/motion/problems-locked";
 import { Section } from "@/components/ui/section";
 import { Unconfirmed } from "@/components/ui/unconfirmed";
 import { formatDateIN, formatTimeIN } from "@/lib/time";
@@ -28,20 +29,37 @@ export function ProblemsSection() {
             <Unconfirmed show={release.unconfirmed} />
           </p>
 
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true" data-locked-cards>
-            {LOCKED_BARS.slice(0, copy.problems.lockedSlots).map((len, i) => (
-              <li
-                key={i}
-                data-locked-card
-                className="flex min-h-36 flex-col justify-between rounded-node border border-blueprint/25 bg-ink-2 p-5"
-              >
-                <Lock className="size-5 text-queued" strokeWidth={1.5} />
-                <span className="font-mono text-body tracking-widest text-queued" data-scramble>
-                  {"█".repeat(len)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12" aria-hidden="true">
+            <ProblemsLocked>
+              {/* Wires between the cards; paths are laid out client-side. */}
+              <svg data-ps-wires className="pointer-events-none absolute inset-0 size-full overflow-visible">
+                {LOCKED_BARS.slice(0, copy.problems.lockedSlots).map((_, i) => (
+                  <path
+                    key={i}
+                    data-ps-wire={i}
+                    fill="none"
+                    stroke="var(--color-blueprint)"
+                    strokeWidth="1.5"
+                    className="opacity-40 transition-opacity duration-200"
+                  />
+                ))}
+              </svg>
+              <ul className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" data-locked-cards>
+                {LOCKED_BARS.slice(0, copy.problems.lockedSlots).map((len, i) => (
+                  <li
+                    key={i}
+                    data-locked-card={i}
+                    className="flex min-h-36 flex-col justify-between rounded-node border border-blueprint/25 bg-ink-2 p-5 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1"
+                  >
+                    <Lock className="size-5 text-queued" strokeWidth={1.5} />
+                    <span className="font-mono text-body tracking-widest text-queued" data-scramble>
+                      {"█".repeat(len)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </ProblemsLocked>
+          </div>
 
           <p className="mt-10 font-body text-body">
             <a

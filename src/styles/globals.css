@@ -169,3 +169,13 @@ html[data-tier="reduced"] [data-ticker-row="2"] { display: none; }
     outline-offset: 2px;
   }
 }
+
+/* DESIGN §5.5: hovering a locked problem card brightens the wire into it. */
+[data-ps-graph]:has([data-locked-card="0"]:hover) [data-ps-wire="0"],
+[data-ps-graph]:has([data-locked-card="1"]:hover) [data-ps-wire="1"],
+[data-ps-graph]:has([data-locked-card="2"]:hover) [data-ps-wire="2"],
+[data-ps-graph]:has([data-locked-card="3"]:hover) [data-ps-wire="3"],
+[data-ps-graph]:has([data-locked-card="4"]:hover) [data-ps-wire="4"],
+[data-ps-graph]:has([data-locked-card="5"]:hover) [data-ps-wire="5"] {
+  opacity: 1;
+}
