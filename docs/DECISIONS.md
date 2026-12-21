@@ -113,6 +113,13 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-13, user-authorised autonomous run)
 
 ---
+
+### D-021 · 22 Dec 2026 · Brief collapse uses computed transforms, not Flip.from
+**Why:** the collapse sits inside a scrubbed, reversible timeline. `Flip.from` applies the end layout to the DOM when it is created and animates from the old one; scrubbing back would leave the end layout in place. Here nothing changes layout: steps translate (y from offsetTop/offsetHeight, so transforms from a half-played timeline can't skew the maths) and fade into the middle of the list + node block, and the node scales in there. Same First-Last-Invert-Play idea, transform/opacity only, with `invalidateOnRefresh` re-measuring on resize. Flip stays registered for a non-scrubbed use (e.g. T-17 node expansion).
+**Rejected:** `Flip.fit` per step (10 extra tweens, same result); changing layout (list → display:none) at the end of the pin (layout shift under a pinned section).
+**Made by:** Claude Opus 5.5 (T-16, user-authorised autonomous run)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

@@ -103,3 +103,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** `workers: 2` locally (CI unchanged), `expect.timeout` 10 s, and nav tests wait for `html.lenis` (islands hydrated) before interacting.
 **Guard:** comment in `playwright.config.ts`. If flakes return, measure rAF before touching site code.
 **Model:** Claude Opus 5.5
+
+### B-009 · 22 Dec 2026 · process · status: noted
+**Symptom:** during T-16 `npx prettier --write` was run on two files. Prettier is not a project dependency, so npx fetched it into the global npx cache and ran it.
+**Cause:** assumed a formatter was installed without checking `package.json`.
+**Fix:** nothing entered the repo or `package.json`; the only effect was line-wrapping at 80 columns in `brief-section.tsx` / `brief-strike.tsx` (reviewed). Formatting is by hand + eslint only.
+**Guard:** never run `npx <tool>` for a tool not in `node_modules/.bin` (check first); DEPENDENCIES.md applies to tools run, not just packages installed.
+**Model:** Claude Opus 5.5
