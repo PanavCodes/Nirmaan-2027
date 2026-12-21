@@ -1,0 +1,65 @@
+# DECISIONS.md — Why we chose what we chose
+
+Format: **ID · Date · Decision · Why · Alternatives rejected · Revisit if…**
+Append new decisions at the bottom. Never edit an old one — supersede it with a new ID.
+
+---
+
+### D-001 · 21 Dec 2026 · Next.js App Router + TypeScript
+**Why:** Server Components give us full static HTML (SEO, no-JS, fast LCP) with small client islands for animation. One framework covers the site, the OG image (`next/og`) and the chatbot API route. Most AI coding tools know it best, which reduces hallucinated APIs.
+**Rejected:** Astro (great for static, but React islands + API + streaming chat is smoother in Next for this team); Vite SPA (no SSR → worse SEO/LCP, no-JS fails).
+**Revisit if:** we drop the chatbot and want a pure static export.
+
+### D-002 · 21 Dec 2026 · Tailwind CSS v4 + CSS variable tokens
+**Why:** Fast to write, tokens in one CSS file, no runtime cost. v4's `@theme` maps tokens directly.
+**Rejected:** CSS Modules only (slower iteration), styled-components (runtime cost, RSC friction).
+
+### D-003 · 21 Dec 2026 · GSAP (+ScrollTrigger, SplitText, DrawSVG, MotionPath) as the only animation library
+**Why:** The site is scroll-choreographed (pins, scrubs, path-following packet, text splitting). GSAP is the most capable and reliable tool for exactly this, all its plugins are free, and `@gsap/react`'s `useGSAP` handles React cleanup. One library = one mental model, no fights over the same element.
+**Rejected:** Motion/Framer Motion (great for component presence/layout, weaker for long scroll timelines and path motion; having both invites conflicts); CSS scroll-driven animations alone (Safari support and control are not enough yet for pins/scrubs).
+**Note:** Small ambient loops (pulses, carets, blinks) are plain CSS keyframes — cheaper than GSAP (lesson from the Wispr site).
+
+### D-004 · 21 Dec 2026 · Canvas 2D for the hero node graph, not Three.js/WebGL
+**Why:** The effect is 2D (nodes, bezier wires, glowing dots). Canvas 2D does it in < 6 KB of our own code, works on every phone, no shader compile hitch, no 150 KB+ library. Pre-rendered glow sprites avoid `shadowBlur` cost.
+**Rejected:** Three.js/R3F (bundle size, overkill), OGL (still WebGL complexity), SVG with 100+ animated elements (DOM cost).
+**Revisit if:** the design changes to genuine 3D.
+
+### D-005 · 21 Dec 2026 · Lenis smooth scroll, driven by GSAP ticker
+**Why:** Gives the premium "weighted" scroll the reference sites have, and keeps ScrollTrigger in sync. Disabled for reduced motion and lite tier; touch uses native scroll.
+**Rejected:** Locomotive Scroll (heavier, transforms the whole page), GSAP ScrollSmoother (requires wrapper restructuring; Lenis is lighter and keeps native scroll semantics).
+
+### D-006 · 21 Dec 2026 · Content as typed TS files, zod-validated at build; no CMS, no DB
+**Why:** ~1 month site lifetime, a handful of editors who can use GitHub. Build-time validation catches content mistakes. The same content object feeds UI and chatbot (single source of truth).
+**Rejected:** Sanity/Contentful (setup time, accounts, cost), Google Sheet fetch (runtime failure modes).
+**Revisit if:** non-technical organisers need to edit daily.
+
+### D-007 · 21 Dec 2026 · NirmaanBot on Anthropic `claude-haiku-5-5`, context-stuffed, streamed via direct SDK
+**Why:** Knowledge base is tiny → no RAG needed; whole content in the system prompt with prompt caching is cheap and avoids retrieval misses. Haiku-tier is fast and inexpensive and is good at following "only answer from this JSON" rules. Direct SDK keeps dependencies minimal and the stream code is ~30 lines.
+**Rejected:** Vector DB + embeddings (needless complexity), Vercel AI SDK (extra abstraction/dependency for one endpoint), a no-code widget (can't control tone/rules/design).
+**Open:** Q12 — budget and key owner. If no Anthropic key is available, alternatives are OpenAI or Google Gemini small models; would require a new decision ID and swapping `lib/chat/provider.ts` only.
+
+### D-008 · 21 Dec 2026 · Upstash Ratelimit for the chat endpoint
+**Why:** Serverless functions don't share memory; a hosted Redis counter is the simplest correct limiter on Vercel, with a free tier.
+**Fallback:** in-memory limiter in dev / if Upstash env vars are missing (logs a warning).
+
+### D-009 · 21 Dec 2026 · Registration stays on Unstop
+**Why:** Unstop already has the listing, fee collection and team management. Building our own would duplicate payments and data protection work.
+
+### D-010 · 21 Dec 2026 · Concept: "The site is the workflow"
+**Why:** Learned from the Wispr site — a page that *performs* the theme is far more memorable than a generic "hackathon template". Automation's grammar (nodes, wires, triggers, runs, statuses) gives every section a natural visual language and a reason for each animation.
+**Rejected:** Generic neon/cyberpunk hackathon look; 3D globe hero.
+
+### D-011 · 21 Dec 2026 · Fonts: Clash Display + General Sans (Fontshare), JetBrains Mono, Tiro Devanagari Hindi
+**Why:** Distinctive display face without licence cost; mono supports the "system log" language; Devanagari reflects the event's name. All self-hosted for performance and privacy.
+
+### D-012 · 21 Dec 2026 · Device tiers (full / lite / reduced) decided once in a provider
+**Why:** Most visitors are on mid-range Android from WhatsApp links. A central tier avoids every component sniffing devices differently and makes "lite" testable.
+
+---
+<!-- Template for new entries
+### D-0XX · DD Mon YYYY · <decision>
+**Why:**
+**Rejected:**
+**Revisit if:**
+**Made by:** (human / model name — also log in MODELS.md)
+-->

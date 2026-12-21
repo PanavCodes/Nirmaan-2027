@@ -1,0 +1,137 @@
+# CONTENT.md — Single source of truth for every fact and line of copy
+
+> Compiled 21 Dec 2026 from (a) the official WhatsApp poster text and (b) the Unstop listing (updated 17 Dec 2026).
+> Mirror this file into `src/content/*.ts` (typed, zod-validated). Components and NirmaanBot read **only** from there.
+> ⚠️ = conflict or unconfirmed — see `PRD.md` → Open Questions. Do not resolve these yourself.
+
+## 1. Event identity
+
+| Field | Value |
+|---|---|
+| Name | Nirmaan '27 |
+| Devanagari | निर्माण (meaning: construction / creation) |
+| Tagline | Build beyond boundaries. |
+| Type | National-level AI & Workflow Automation Hackathon |
+| Organiser | SPARC — Smart Process Automation and Research Club, Department of Computer Engineering, MPSTME, NMIMS, Mumbai |
+| Co-organiser | SheBuilds |
+| Partners | SheBuilds · Notion · Unstop · I-Foc · Dr. Rashel |
+| Format | Online qualifier + on-campus Grand Finale |
+| Theme | AI / Workflow Automation |
+| Core idea (quote) | "Find a task worth automating, and build a solution that actually delivers." |
+| Description | Nirmaan is the flagship hackathon of SPARC. It brings together developers, problem-solvers and builders to tackle real-world problems through AI and workflow automation, starting with an online qualifier and ending in an on-campus finale. |
+
+## 2. Dates (all IST, `Asia/Kolkata`)
+
+| Key | Date/time | Source | Note |
+|---|---|---|---|
+| `registrationOpen` | Open now | Poster | |
+| `round1Start` | 1 Jan 2027, 12:00 PM | Unstop | |
+| `registrationClose` | 21 Jan 2027 ⚠️ time TBC (placeholder 11:59 PM) | Poster | Q1 |
+| `round1End` | 23 Jan 2027, 11:59 PM | Unstop | |
+| `shortlistAnnounce` | 24 Jan 2027 | Both | Email + phone |
+| `finale` | 30 Jan 2027 ⚠️ "8:00 AM – 6:00 PM" (Unstop) vs "10:00 AM onwards" (poster) | Both | Q2 |
+| `problemStatementsRelease` | ⚠️ unknown (placeholder 1 Jan 2027, 12:00 PM) | — | Q4 |
+| `prizesReleasedWithin` | 14 days after the event | Unstop | |
+
+## 3. Rounds
+
+**Round 1 — Online Qualifier** (1 Jan 12:00 PM → 23 Jan 11:59 PM IST)
+- Registered teams submit a presentation using the format shared by the organisers.
+- Teams must also demonstrate a prototype through video.
+- Submissions are assessed by the organising and evaluation panel.
+- Shortlisted teams announced on 24 Jan 2027, notified by email and phone.
+
+**Round 2 — Grand Finale (Offline)** (30 Jan 2027)
+- Shortlisted teams present their solutions to the jury at MPSTME, Vile Parle, Mumbai 400056.
+- Attendance and in-person presentation are required for shortlisted teams.
+
+## 4. Teams & eligibility
+
+- Team size: 1–3 members. Solo participation allowed.
+- Cross-college teams allowed.
+- Open to students from colleges across India. All skill levels welcome.
+- Eligible: Undergraduate, Postgraduate — Engineering, Management, Arts/Commerce/Sciences & others, Law, Medical.
+- Registration fee: ₹300 ⚠️ (per team? — Q3). Registration on Unstop.
+
+## 5. Prizes
+
+| Place | Amount | Plus |
+|---|---|---|
+| 1st | ₹11,000 | Certificate + goodies from Unstop/Notion |
+| 2nd | ₹6,000 | Certificate + goodies from Unstop/Notion |
+| 3rd | ₹3,000 | Certificate + goodies from Unstop/Notion |
+| **Total cash** | **₹20,000** | |
+
+Special:
+- **Best All-Girls Team** — in-kind prize from SheBuilds for the best project built by an all-girls team. Certificate.
+- **Industry Connect** — businesses that find a team's automation useful can reach out directly for interview or internship opportunities (Pre-Placement Interviews), including I-Foc.
+- **Participation certificate** for all participants.
+- All prizes and certificates released within 14 days after the event.
+
+Poster summary line (fix typo "prices" → "prizes"): "Cash prizes, in-kind prizes and internship opportunities. Swag from Notion and Unstop for top performers."
+
+## 6. Venue
+
+Mukesh Patel School of Technology Management & Engineering (MPSTME), SVKM's NMIMS, Vile Parle (West), Mumbai 400056.
+Google Maps search link: `https://www.google.com/maps/search/?api=1&query=MPSTME+NMIMS+Vile+Parle+Mumbai`
+
+## 7. Links
+
+| Key | URL | Note |
+|---|---|---|
+| `register` | `https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-technology-management-and-engineering-nmims-mumbai-1844726?utm_source=website&utm_medium=cta&utm_campaign=nirmaan27` | ⚠️ Q10: poster link carries a personal referral code `lb=L6XnlXkV`; using clean URL + UTM until told otherwise |
+| `whatsapp` | `https://chat.whatsapp.com/JUhBayMIVYO00mb2YuXuA7` | Updates community |
+| `email` | `mailto:sparc.mpstme@outlook.com` | Queries |
+| `instagram`, `linkedin` | TBA | Q11 |
+
+## 8. Problem statements
+
+**TBA.** Do not write placeholders that look like real statements. Schema in `ARCHITECTURE.md` (`ProblemStatement`). Until filled, the section uses the locked state and the bot says: "Problem statements haven't been released yet — they drop when Round 1 opens. Join the WhatsApp community to get notified."
+
+## 9. Copy blocks
+
+**Hero**
+- Eyebrow: `SPARC × SheBuilds present`
+- Title: `NIRMAAN '27` (intro from `निर्माण`)
+- Tagline: `Build beyond boundaries.`
+- Sub: `A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at MPSTME, Mumbai.`
+- CTAs: `Register ▶` · `Ask NirmaanBot`
+- Countdown label: `Registrations close in`
+- Chips: `₹20,000 prize pool` · `Teams of 1–3` · `Open to all colleges`
+
+**The Brief**
+- Statement: "Find a task worth automating, and build a solution that actually delivers."
+- Manual steps (struck through on scroll): Open spreadsheet · Copy rows · Paste into email · Chase replies · Update tracker · Remind again · Export report · Rename files · Upload to drive · Repeat tomorrow
+- Collapsed node: `⚙ Your workflow — runs itself.`
+- Paragraph: use §1 Description + "Co-organised with SheBuilds. Starts online on 1 January, ends on our campus in Mumbai on 30 January."
+
+**Problems (locked)**: `Problem statements unlock when Round 1 opens.` · `Unlocking 1 Jan 2027 · 12:00 PM IST` ⚠️
+
+**Final CTA**: "Don't just imagine solutions. Build them. Automate them. Make an impact." · Button `▶ Run workflow` · Small: `One hackathon. Endless possibilities.`
+
+**Footer**: `Nirmaan '27 is organised by SPARC, Department of Computer Engineering, MPSTME, NMIMS Mumbai, with SheBuilds.` · `Queries: sparc.mpstme@outlook.com`
+
+## 10. FAQ (draft — answers only from facts above)
+
+**The Hackathon**
+1. *What is Nirmaan '27?* — A national-level AI & workflow automation hackathon by SPARC, MPSTME NMIMS Mumbai, co-organised with SheBuilds. Online qualifier, then an on-campus finale.
+2. *What kind of projects should we build?* — Find a task worth automating and build a solution that actually delivers. Problem statements across automation domains are released when Round 1 opens.
+3. *Do I need AI/ML experience?* — No. All skill levels are welcome.
+4. *Is there a registration fee?* — ⚠️ Unstop lists ₹300. (Confirm per team/per person — Q3.)
+
+**Rounds & Judging**
+5. *What do we submit in Round 1?* — A presentation in the format shared by the organisers, plus a video demonstrating your prototype.
+6. *When is Round 1?* — 1 Jan 2027, 12:00 PM to 23 Jan 2027, 11:59 PM IST.
+7. *When are results out?* — 24 Jan 2027. Shortlisted teams are notified by email and phone.
+8. *What happens at the finale?* — Shortlisted teams present to the jury in person at MPSTME, Mumbai, on 30 Jan 2027. Attendance is required.
+
+**Teams & Eligibility**
+9. *How big can a team be?* — 1 to 3 members. Solo is allowed.
+10. *Can my teammates be from other colleges?* — Yes, cross-college teams are allowed.
+11. *Who can participate?* — UG and PG students from any college in India, across engineering, management, arts/commerce/sciences, law and medical streams.
+
+**Logistics**
+12. *Where is the finale?* — MPSTME, NMIMS, Vile Parle (W), Mumbai 400056.
+13. *When do winners get prizes?* — Within 14 days after the event.
+14. *Is travel/stay provided?* — ⚠️ Not confirmed (Q13). Bot/FAQ: "Please email sparc.mpstme@outlook.com."
+15. *How do I get updates?* — Join the WhatsApp community, and watch your email/phone.

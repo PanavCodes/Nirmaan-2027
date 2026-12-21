@@ -1,0 +1,28 @@
+# MODELS.md — Which model built (or should build) what
+
+Different models have different strengths and different blind spots. Tracking this tells you whom to blame — and whom to re-ask — when a subsystem breaks.
+
+## 1. Recommended assignment
+
+| Work | Recommended | Why |
+|---|---|---|
+| Planning, architecture, tricky refactors, debugging pins/scroll sync | Claude Opus 5.5 (in Claude Code) | Deepest reasoning; best at holding the whole doc set in mind |
+| Day-to-day component building (T-06, T-09, T-19–T-24) | Claude Sonnet 5.5 | Fast, strong at React/Tailwind, cheaper per task |
+| Hero canvas math, pipeline scroll choreography (T-12, T-15–T-17) | Claude Opus 5.5 | Geometry + performance + GSAP edge cases |
+| Copy tweaks, content mirroring (T-04, T-31, T-32) | Claude Haiku 5.5 or Sonnet 5.5 | Mechanical; low risk |
+| **NirmaanBot runtime** (production) | `claude-haiku-5-5` via env `CHAT_MODEL` | Cheap, fast, follows closed-book rules well |
+| Second-opinion code review before launch | A different model/tool than the one that wrote the code (e.g. Codex or a fresh Claude session with no build context) | Avoids a model grading its own work |
+
+## 2. Ledger
+
+| Date | Subsystem / Task | Model + tool | Outcome | Notes |
+|---|---|---|---|---|
+| 21 Dec 2026 | Planning kit (all docs) | Claude Opus 5.5 · Claude app | ✅ | Reference sites studied live |
+
+<!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
+
+## 3. Rules
+
+- Every DIFFS.md row names the model.
+- If a model introduced a bug, note it in BUGS.md with the model name.
+- If you switch tools mid-task, start the new tool with `/next` so it reads HANDOVER first.
