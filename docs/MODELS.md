@@ -42,6 +42,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-21 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Eligibility widget; radio-group semantics + drag |
 | 21 Dec 2026 | T-22 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Partners/venue; opt-in third-party map verified by request log |
 | 21 Dec 2026 | T-23 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | FAQ board; single markup for JS/no-JS; React 19 lint rule on setState-in-effect |
+| 21 Dec 2026 | T-24 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Final CTA run + footer; React 19 refs lint on contextSafe during render |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

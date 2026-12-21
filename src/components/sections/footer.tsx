@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { content } from "@/content";
+import { WordmarkReveal } from "@/components/motion/wordmark-reveal";
 import { Container } from "@/components/ui/container";
 
 const { copy, links } = content;
@@ -64,13 +65,10 @@ export function Footer() {
         </div>
       </Container>
 
-      <p
-        aria-hidden="true"
-        data-footer-wordmark
+      <WordmarkReveal
+        text={copy.footer.wordmark}
         className="select-none text-center font-display text-[22vw] font-bold leading-[0.8] text-transparent [-webkit-text-stroke:1px_var(--color-blueprint-on-ink)]"
-      >
-        {copy.footer.wordmark}
-      </p>
+      />
     </footer>
   );
 }

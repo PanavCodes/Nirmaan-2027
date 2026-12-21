@@ -1,4 +1,6 @@
 import { content } from "@/content";
+import { Magnetic } from "@/components/motion/magnetic";
+import { RunWorkflow } from "@/components/motion/run-workflow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Unconfirmed } from "@/components/ui/unconfirmed";
@@ -6,7 +8,11 @@ import { formatINR, formatMoment } from "@/lib/time";
 
 const { copy, links, dates, event } = content;
 
-/** Final CTA (DESIGN §5.12). T-24 adds the run-workflow animation (open first, then animate). */
+/**
+ * Final CTA (DESIGN §5.12). The button is a plain target=_blank link (works
+ * without JS; opens synchronously on click); RunWorkflow animates beside it.
+ * Both labels are rendered and the island's data-run state picks one.
+ */
 export function FinalCtaSection() {
   return (
     <section
@@ -19,14 +25,14 @@ export function FinalCtaSection() {
         <h2 id="register-title" className="max-w-5xl font-display text-display-l font-semibold text-balance">
           {copy.finalCta.line}
         </h2>
-        <ButtonLink
-          href={links.register}
-          external
-          size="lg"
-          data-register="final"
-        >
-          {copy.finalCta.button}
-        </ButtonLink>
+        <RunWorkflow nodes={copy.finalCta.graphNodes} doneLabel={copy.status.done}>
+          <Magnetic>
+            <ButtonLink href={links.register} external size="lg" data-register="final">
+              <span className="group-data-[run=running]:hidden">{copy.finalCta.button}</span>
+              <span className="hidden group-data-[run=running]:inline">{copy.finalCta.running}</span>
+            </ButtonLink>
+          </Magnetic>
+        </RunWorkflow>
         <div className="space-y-2 font-mono text-mono-s uppercase text-muted">
           <p>
             {copy.meta.deadlineLabel}: {formatMoment(dates.registrationClose)}
