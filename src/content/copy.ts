@@ -18,6 +18,7 @@ export const copy = {
     countdownLabel: "Registrations close in",
     closedLabel: "Registrations closed",
     closedCta: "View timeline",
+    countdownUnits: { days: "Days", hours: "Hrs", minutes: "Min", seconds: "Sec" }, // [DESIGN §5.2]
     chips: ["₹20,000 prize pool", "Teams of 1–3", "Open to all colleges"],
   },
   brief: {

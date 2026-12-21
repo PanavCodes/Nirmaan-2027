@@ -1,4 +1,5 @@
 import { content } from "@/content";
+import { Countdown, DeadlineSwitch } from "@/components/motion/countdown";
 import { HeroCanvasLoader } from "@/components/motion/hero-canvas-loader";
 import { TitleMorph } from "@/components/motion/title-morph";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -33,16 +34,29 @@ export function HeroSection() {
         <p className="mt-4 max-w-2xl font-body text-body-l text-muted text-pretty">{copy.hero.sub}</p>
 
         <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <ButtonLink href={links.register} external data-register="hero">
-            {copy.hero.ctaRegister}
-          </ButtonLink>
+          <DeadlineSwitch
+            target={dates.registrationClose.at}
+            before={
+              <ButtonLink href={links.register} external data-register="hero">
+                {copy.hero.ctaRegister}
+              </ButtonLink>
+            }
+            after={<ButtonLink href="#timeline">{copy.hero.closedCta}</ButtonLink>}
+          />
           <ButtonLink href="#faq" variant="ghost" data-open-bot="">
             {copy.hero.ctaBot}
           </ButtonLink>
         </div>
 
-        {/* Static fallback; T-14 replaces it with the live countdown. */}
-        <p className="mt-10 font-mono text-mono-s uppercase text-muted" data-countdown-fallback>
+        <Countdown
+          className="mt-10"
+          target={dates.registrationClose.at}
+          label={copy.hero.countdownLabel}
+          closedLabel={copy.hero.closedLabel}
+          units={copy.hero.countdownUnits}
+        />
+        {/* The deadline as text: what screen readers and no-JS visitors get. */}
+        <p className="mt-4 font-mono text-mono-s uppercase text-muted" data-countdown-fallback>
           {copy.meta.deadlineLabel}: {formatMoment(dates.registrationClose)}
           <Unconfirmed show={dates.registrationClose.unconfirmed} />
         </p>

@@ -61,7 +61,16 @@ export function TitleMorph({
       gsap.set(text, { attr: { "stroke-dasharray": dash, "stroke-dashoffset": dash } });
       h1.setAttribute("data-intro", "playing"); // CSS stops hiding; GSAP states now rule
 
-      const tl = gsap.timeline({ paused: true, onComplete: finish });
+      // Revert the splits once played: char wrappers add line-break points
+      // (stranded apostrophe on mobile) and clutter the DOM text.
+      const tl = gsap.timeline({
+        paused: true,
+        onComplete: () => {
+          letters.revert();
+          digits.revert();
+          finish();
+        },
+      });
       tl.to(text, { attr: { "stroke-dashoffset": 0 }, duration: 0.8, ease: "nirmaan.inOut" }, 0)
         .to(svg, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.5, ease: "nirmaan.inOut" }, 0.75)
         .to(letters.chars, { yPercent: 0, duration: 0.6, ease: "nirmaan.out", stagger: 0.04 }, 0.8)
@@ -128,7 +137,7 @@ export function TitleMorph({
           </text>
         </svg>
       </span>{" "}
-      <span data-title-year className="relative font-mono font-medium text-accent">
+      <span data-title-year className="relative whitespace-nowrap font-mono font-medium text-accent">
         {year}
         {/* Absolute so it never shifts the centred title. */}
         <span

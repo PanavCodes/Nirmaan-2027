@@ -31,3 +31,11 @@ test.describe("without JavaScript", () => {
     await expect(page.locator(title)).toContainText("NIRMAAN");
   });
 });
+
+test("after the intro the title is plain text again (splits reverted)", async ({ page }) => {
+  await page.goto("/?tier=full");
+  const h1 = page.locator("[data-hero-title]");
+  await expect(h1).toHaveAttribute("data-intro", "done", { timeout: 8_000 });
+  const wrappers = await h1.evaluate((el) => el.querySelectorAll("[data-title-word] *, [data-title-year] > :not([data-caret])").length);
+  expect(wrappers).toBe(0);
+});
