@@ -4,7 +4,7 @@
 
 **Last updated:** 21 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
 **Current phase:** Phase 1 — Motion foundation
-**Next task:** **T-09 Generic motion islands** (see ROADMAP.md)
+**Next task:** **T-10 NodeLabel + StatusBadge** (T-09 done: islands in `components/motion/`; counter/magnetic/tilt/marquee not yet applied — T-18/T-20/T-24) (see ROADMAP.md)
 
 ## State of the project
 
