@@ -3,12 +3,13 @@
 > Rewritten (not appended) at the end of each session via `/handover`. Keep it under ~60 lines.
 
 **Last updated:** 22 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
-**Current phase:** Phase 3 — Sections
-**Next task:** **T-21 Eligibility widget** (see ROADMAP.md)
+**Current phase:** Phase 4 — Launch readiness
+**Next task:** **T-26 SEO & share** (see ROADMAP.md), then T-26b perf pass
 
 ## State of the project
 
-- Planning kit + Next.js app at the repo root. Local git repo (`main`), not pushed; one commit per task (`T-xx: …`). No Vercel project yet.
+- Planning kit + Next.js app at the repo root. Git `main`, one commit per task (`T-xx: …`); T-01–T-25 done (last: `f3bc1a9`). No Vercel project yet.
+- **Remote:** `origin` = github.com/PanavCodes/Nirmaan-2027 — it is **PUBLIC** and already holds history up to `4e216bb` (≈T-10), including `src/fonts/*.woff2`. Not pushed since: the font licence forbids public redistribution (D-015). Push only after the user makes it private or says otherwise.
 - User authorised an autonomous run through the ROADMAP ("continue do everything and committing"); stop only for things needing them: Vercel account/domain (T-26c), Anthropic API key (Q12), organiser data (T-31–T-33).
 - Launch target: **28 Dec 2026**. Round 1 opens **1 Jan 2027, 12:00 PM IST**.
 
@@ -30,7 +31,11 @@
 - T-15: desktop page wire + packet (`page-wire.tsx`), built from node-label positions; labels run at the packet line (`PACKET_LINE` in `lib/motion.ts`).
 - T-16: brief strike-list (pinned scrub desktop, per-item mobile; D-021). T-17: pipeline (horizontal pinned track on full desktop chosen **pre-paint in CSS** via the `tier-full:` variant, D-022). Pins use `centredPinStart()` + `ScrollTrigger.sort()`.
 - T-18: two-row velocity ticker. T-19: problems — locked graph with scramble; released cards + native `<dialog>` drawers, gated by **build time** (D-023), checked with a dev-only fixture (`next-dev-fixtures` launch config). T-20: prizes counters, podium entrance, spark.
-- `lib/bot-events.ts`: `openBot({prefill})` dispatches `nirmaanbot:open` — the chat widget (T-27) must listen for it. Until then "Ask NirmaanBot" buttons are no-ops.
+- T-21: team-size radiogroup + chip stagger + condition node. T-22: partner tiles, venue blueprint map with opt-in Google iframe (D-024; CSP needs `frame-src https://www.google.com`).
+- T-23: FAQ — one markup for JS/no-JS (`faq-board.tsx`): filters with counts, single-open accordion (grid-rows trick, `inert` when closed), `#faq-<id>` deep links, FAQPage JSON-LD.
+- T-24: final CTA — the button is a plain `target=_blank` link (opens synchronously); `RunWorkflow` animates the 5-node graph on click. Footer wordmark reveal.
+- T-25: preloader = CSS keyframes gated pre-paint by `html[data-boot]` (`lib/boot.ts`, D-025), hero intro waits for `whenBooted()`; custom cursor (native pointer kept); ink↔paper `SectionSeams` (sections must be `position: relative`); mobile `RegisterPill`.
+- `lib/bot-events.ts`: `openBot({prefill})` dispatches `nirmaanbot:open` — the chat widget (T-27) must listen for it and for `[data-open-bot]` links, and set `html[data-chat-open]` while open (hides the register pill). Until then "Ask NirmaanBot" buttons are no-ops.
 
 ## What's in progress / half-done
 
@@ -40,7 +45,8 @@
 
 - See BUGS.md. **Repo must stay private** (ITF font licence, D-015).
 - This machine reports `prefers-reduced-motion` → always tier "reduced" here; test motion with `?tier=full` (B-004).
-- Local e2e runs 2 workers: more starves rAF in headless Edge (B-008). Perf numbers only via `pnpm test:perf`. Full suite ≈ 110 tests, ~4–5 min.
+- Local e2e runs 2 workers: more starves rAF in headless Edge (B-008). Perf numbers only via `pnpm test:perf`. Full suite 157 passed / 21 skipped (viewport-specific), ~4–5 min. Tests that don't test the preloader set `sessionStorage.nirmaanBooted` via `addInitScript`.
+- T-26b to check: LCP with the pre-paint tier + preloader (D-020/D-025).
 - Cosmetic: during the brief/pipeline pins the page wire's spur into that section's node label scrolls away from the (pinned) label. Revisit in T-26b if it reads as a bug.
 - **Problem statements need a redeploy at release** (1 Jan 2027 12:00 PM IST) — PRD Q16.
 
