@@ -128,3 +128,18 @@ test.describe("smooth scroll", () => {
     });
   }
 });
+
+test("full tier: node labels run queued → done as their section scrolls in", async ({ page }) => {
+  await page.goto("/?tier=full");
+  const faqLabel = page.locator('[data-node-label="faq"]');
+  await expect(faqLabel).toHaveAttribute("data-node-status", "queued");
+  await page.locator("#faq").scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollBy(0, 200));
+  await expect(faqLabel).toHaveAttribute("data-node-status", "done");
+});
+
+test("server HTML renders node labels in their final state", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).not.toContain('data-node-status="queued"');
+  expect(html.match(/data-node-status="done"/g)?.length).toBe(8);
+});

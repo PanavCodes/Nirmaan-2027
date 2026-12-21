@@ -36,7 +36,7 @@ export function PipelineSection() {
                 <p className="font-mono text-mono-s uppercase text-muted" aria-hidden="true">
                   [{String(i + 1).padStart(2, "0")}] {copy.timeline.logPrefix}.{stage.id}()
                 </p>
-                <StageStatusBadge stage={stage} />
+                <StageStatusBadge stage={stage} labels={copy.status} />
               </div>
               <h3 className="mt-3 font-display text-h3 font-semibold">{stage.title}</h3>
               <div className="mt-2">

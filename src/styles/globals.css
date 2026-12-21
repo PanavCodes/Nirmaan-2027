@@ -96,7 +96,20 @@ html.lenis body {
     }
   }
 }
+/* Status pulse (DESIGN §5.6): only the "running ●" glyph/dot breathes. */
+@theme {
+  --animate-node-pulse: node-pulse 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  @keyframes node-pulse {
+    50% {
+      opacity: 0.35;
+      transform: scale(0.7);
+    }
+  }
+}
+html[data-tier="reduced"] [data-pulse] { animation: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  [data-pulse] { animation: none; }
   [data-marquee-track] { animation: none; }
   [data-marquee-copy="1"] { display: none; }
 }

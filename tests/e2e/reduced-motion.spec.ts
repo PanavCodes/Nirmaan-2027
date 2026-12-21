@@ -32,3 +32,12 @@ test("nothing is still animating after load", async ({ page }) => {
   );
   expect(running).toEqual([]);
 });
+
+test("every node label shows its final status", async ({ page }) => {
+  await page.goto("/");
+  const statuses = await page.locator("[data-node-label]").evaluateAll((els) =>
+    els.map((e) => (e as HTMLElement).dataset.nodeStatus),
+  );
+  expect(statuses.length).toBe(8);
+  expect(new Set(statuses)).toEqual(new Set(["done"]));
+});

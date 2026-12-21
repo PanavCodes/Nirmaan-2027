@@ -96,3 +96,9 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** `src/app/icon.svg` (Next emits `<link rel=icon>`); T-26 adds the full icon set.
 **Guard:** smoke spec "no console errors on load and full scroll".
 **Model:** Claude Opus 5.5
+
+### B-008 · 21 Dec 2026 · flaky · status: open (watch)
+**Symptom:** one e2e run failed `browserContext.newPage: Target page, context or browser has been closed` on an axe test after ~34s; passed on rerun and on `--repeat-each=2`.
+**Cause:** likely local Edge under load (4 workers, production build + axe scans in parallel).
+**Fix:** none yet. If it recurs, set `workers: 2` locally in `playwright.config.ts`.
+**Model:** Claude Opus 5.5
