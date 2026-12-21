@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { whenBooted } from "@/lib/boot";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 
 const FONT_WAIT_MS = 500; // Tiro Devanagari isn't preloaded (T-03); don't wait longer
@@ -79,11 +80,15 @@ export function TitleMorph({
         .to(caret, { autoAlpha: 0, duration: 0.15 }, 2.05)
         .set(svg, { autoAlpha: 0 });
 
-      // Start once the Devanagari face is ready (or after 500ms, outline in fallback).
+      // Start once the Devanagari face is ready (or after 500ms, outline in
+      // fallback) and the preloader, if playing, has begun revealing the hero.
       const family = getComputedStyle(text).fontFamily;
-      Promise.race([
-        document.fonts.load(`1em ${family}`, deva),
-        new Promise((resolve) => setTimeout(resolve, FONT_WAIT_MS)),
+      Promise.all([
+        Promise.race([
+          document.fonts.load(`1em ${family}`, deva).catch(() => undefined),
+          new Promise((resolve) => setTimeout(resolve, FONT_WAIT_MS)),
+        ]),
+        whenBooted(),
       ]).finally(() => tl.play());
 
       // Scroll-out: scrubbed, full tier only.

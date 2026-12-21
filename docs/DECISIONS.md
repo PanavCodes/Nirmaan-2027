@@ -145,6 +145,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-22, user-authorised autonomous run)
 
 ---
+
+### D-025 · 22 Dec 2026 · Preloader runs on CSS keyframes; the custom cursor keeps the native pointer
+**Context:** T-25. A GSAP preloader starts only at hydration: on a slow phone the overlay would cover the painted hero until JS ran, and the 3s CSS failsafe could cut it off mid-wipe.
+**Decision:** The boot animation (log typing + clip-path wipe) is CSS keyframes gated by the pre-paint `html[data-boot]`, so it ends ~1.15s after first paint whatever JS does; the island only hands over (sessionStorage + `nirmaan:booted`, which the hero intro awaits, capped at 2.5s). The custom cursor is an addition: the native pointer is never hidden.
+**Why:** Bounded LCP cost with no dependency on hydration time; keeping the native pointer leaves text inputs, focus and assistive tech untouched (CONSTRAINTS).
+**Made by:** Claude Opus 5.5 (T-25)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

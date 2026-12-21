@@ -19,7 +19,7 @@ export function FinalCtaSection() {
       id="register"
       aria-labelledby="register-title"
       data-section="register"
-      className="surface-ink blueprint-grid py-section"
+      className="surface-ink blueprint-grid relative py-section"
     >
       <Container className="flex flex-col items-start gap-10">
         <h2 id="register-title" className="max-w-5xl font-display text-display-l font-semibold text-balance">

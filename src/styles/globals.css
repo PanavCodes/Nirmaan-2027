@@ -179,3 +179,41 @@ html[data-tier="reduced"] [data-ticker-row="2"] { display: none; }
 [data-ps-graph]:has([data-locked-card="5"]:hover) [data-ps-wire="5"] {
   opacity: 1;
 }
+
+/* Preloader (DESIGN §4.6): pure CSS from first paint, only when the head
+   script opted in (data-boot). Lines type in 0.16s each, the wipe starts at
+   0.75s (WIPE_START_MS in preloader.tsx) and ends hidden at 1.15s. */
+html.js[data-boot] [data-preloader] {
+  display: flex;
+  animation: boot-wipe 0.4s var(--ease-in-out) 0.75s both;
+}
+html.js[data-boot] [data-boot-line] {
+  animation: boot-type 0.16s steps(var(--n, 24)) calc(var(--i, 0) * 0.16s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js[data-boot] [data-preloader] {
+    display: none;
+  }
+}
+@keyframes boot-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes boot-wipe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+    visibility: hidden;
+  }
+}
+
+/* T-28 sets this while the chat panel is open (DESIGN §5.15). */
+html[data-chat-open] [data-register-pill] {
+  display: none;
+}

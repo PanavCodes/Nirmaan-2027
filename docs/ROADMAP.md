@@ -50,7 +50,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 - [x] **T-22 Partners + Venue.** Integration-style tiles; blueprint map SVG with pin; "Load interactive map" swap.
 - [x] **T-23 FAQ.** Tabs with counts + Flip filtering; accessible accordion (button/aria-expanded/region); deep links `#faq-<id>`; FAQPage JSON-LD.
 - [x] **T-24 Final CTA + footer.** Run-workflow button (open first, then animate); footer wordmark reveal; back-to-top.
-- [ ] **T-25 Global extras.** Custom cursor (fine pointer only), preloader (once per session), section clip-path transitions, sticky mobile register pill.
+- [x] **T-25 Global extras.** Custom cursor (fine pointer only), preloader (once per session), section clip-path transitions, sticky mobile register pill.
 
 ## Phase 4 — Launch readiness (Day 7–8: 27–28 Dec) 🚀
 

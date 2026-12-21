@@ -3,6 +3,10 @@ import { JetBrains_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
 import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
 import { DeviceTierProvider } from "@/components/providers/device-tier-provider";
+import { CustomCursor } from "@/components/motion/custom-cursor";
+import { Preloader } from "@/components/motion/preloader";
+import { content } from "@/content";
+import { bootScript } from "@/lib/boot";
 import { tierScript } from "@/lib/device-tier";
 import "@/styles/globals.css";
 
@@ -50,7 +54,8 @@ export const metadata: Metadata = {
 // Runs before first paint so `js:` hidden states never flash visible-then-hidden.
 // Pre-paint: JS flag + device tier, so islands can hide their intro states
 // before first paint instead of flashing final → hidden → animated (D-020).
-const headScript = `document.documentElement.classList.replace("no-js","js");${tierScript()}`;
+// Then the preloader gate, which reads the tier (DESIGN §4.6).
+const headScript = `document.documentElement.classList.replace("no-js","js");${tierScript()}${bootScript()}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -62,6 +67,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="grain">
         <DeviceTierProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <CustomCursor />
+          <Preloader lines={content.copy.preloader} />
         </DeviceTierProvider>
       </body>
     </html>

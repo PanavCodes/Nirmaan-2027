@@ -1,4 +1,6 @@
 import { PageWire } from "@/components/motion/page-wire";
+import { RegisterPill } from "@/components/motion/register-pill";
+import { SectionSeams } from "@/components/motion/section-seams";
 import { BriefSection } from "@/components/sections/brief-section";
 import { EligibilitySection } from "@/components/sections/eligibility-section";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -12,6 +14,9 @@ import { ProblemsSection } from "@/components/sections/problems-section";
 import { SiteNav } from "@/components/sections/site-nav";
 import { TickerSection } from "@/components/sections/ticker-section";
 import { VenueSection } from "@/components/sections/venue-section";
+import { content } from "@/content";
+
+const { copy, dates, links } = content;
 
 // Section order is fixed by PRD §5.
 export default function Home() {
@@ -31,8 +36,16 @@ export default function Home() {
         <FaqSection />
         <FinalCtaSection />
         <PageWire />
+        <SectionSeams />
       </main>
       <Footer />
+      <RegisterPill
+        href={links.register}
+        target={dates.registrationClose.at}
+        leftLabel={copy.pill.left}
+        registerLabel={copy.pill.register}
+        newTab={copy.a11y.newTab}
+      />
     </>
   );
 }
