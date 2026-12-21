@@ -4,7 +4,7 @@
 
 **Last updated:** 21 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
 **Current phase:** Phase 0 — Foundation
-**Next task:** **T-03 Fonts** (see ROADMAP.md) — needs Clash Display + General Sans woff2 from fontshare.com (manual download by Ayaan)
+**Next task:** **T-04 Content layer** (see ROADMAP.md)
 
 ## State of the project
 
@@ -16,7 +16,8 @@
 
 - T-01: Next 16.5.3 + React 19.3 + TS strict, App Router, `src/`, `@/*`, pnpm 12. `pnpm typecheck|lint|build` green; `/` renders "Nirmaan '27" statically.
 - T-02: tokens in `src/styles/tokens.css` (`@theme`), base + utilities in `src/styles/globals.css`. Use `surface-ink|surface-ink-2|surface-paper` on sections and the contextual text colours (`text-text`, `text-muted`, `text-link`, `text-status-done`, `text-accent`, `text-award`) — never raw `text-done`/`text-signal` on paper (D-014). `js:` variant for hide-before-animate states. Fonts in tokens point at `--font-clash-display`, `--font-general-sans`, `--font-jetbrains-mono`, `--font-tiro-devanagari` — T-03 must define exactly these next/font variable names.
-- `src/app/page.tsx` is a temporary token test page.
+- T-03: fonts wired in `layout.tsx` — Clash Display + General Sans variable woff2 in `src/fonts/` (preloaded), JetBrains Mono + Tiro Devanagari via next/font/google (not preloaded). CLS 0. Use `font-display` (600/700), `font-body` (400/500), `font-mono`, `font-deva`.
+- `src/app/page.tsx` is a temporary token/font test page.
 - `.claude/launch.json`: `next-dev` / `next-prod` for the browser pane.
 
 ## What's in progress / half-done
@@ -25,7 +26,8 @@
 
 ## Known problems
 
-- See BUGS.md (empty).
+- See BUGS.md (B-002 eslint 10 peer warning, watch).
+- **Repo must stay private**: the ITF font licence forbids redistributing the Fontshare files via public repositories (D-015).
 
 ## Waiting on organisers (blocks some tasks, not the build)
 
@@ -38,7 +40,8 @@
 - Countdown/statuses must not use `Date.now()` during SSR render.
 - Cache Components is deliberately OFF (D-013). Don't re-enable.
 - `typecheck` runs `next typegen` first (B-001). ESLint 10 peer warning is known (B-002).
-- Plugins (Context7, frontend-design, Playwright, Vercel) were offered for install; CLAUDE.md rules 13–16 assume them. Context7 wasn't loaded in the T-01 session.
+- Plugins (Context7, frontend-design, Playwright, Vercel) were offered for install; CLAUDE.md rules 13–16 assume them. Context7 wasn't loaded in T-01–T-03; fallback: Next ships its docs at `node_modules/next/dist/docs/`.
+- `next dev` rewrites a managed block in `AGENTS.md` on every run — committed on purpose; don't strip it.
 
 ## Ideas parked (don't do unless asked)
 

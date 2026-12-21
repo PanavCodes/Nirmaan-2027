@@ -13,7 +13,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
   Done when: `pnpm build` passes; blank page renders "Nirmaan '27".  Files: project root.
 - [x] **T-02 Tailwind v4 + tokens.** `tokens.css` from DESIGN.md §2; `@theme` mapping; blueprint grid + noise utilities; `.js/.no-js` base rules.
   Done when: a test div using `bg-ink text-paper font-display` renders right.  Files: `src/styles/*`, `layout.tsx`.
-- [ ] **T-03 Fonts.** Self-host Clash Display + General Sans (woff2 in `public/fonts`), `next/font` for JetBrains Mono + Tiro Devanagari (subset). CSS vars `--font-display/body/mono/deva`.
+- [x] **T-03 Fonts.** Self-host Clash Display + General Sans (woff2 in `public/fonts`), `next/font` for JetBrains Mono + Tiro Devanagari (subset). CSS vars `--font-display/body/mono/deva`.
   Done when: no layout shift on load (CLS 0 on hero text); fonts in Network tab are woff2 and preloaded only for display/body.  Files: `layout.tsx`, `public/fonts`.
 - [ ] **T-04 Content layer.** `src/content/schema.ts` + all content files mirroring CONTENT.md exactly (⚠️ items with `unconfirmed: true`); `index.ts` validates.
   Done when: build fails if you break a date format; `content` is fully typed.  Files: `src/content/*`.

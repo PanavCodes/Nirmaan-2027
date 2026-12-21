@@ -67,6 +67,13 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Revisit if:** organisers supply brand colours (Q8).
 **Made by:** Claude Opus 5.5, approved by Ayaan (T-02 plan)
 
+### D-015 · 21 Dec 2026 · Fontshare fonts as variable woff2 in `src/fonts/` via `next/font/local` (not `public/fonts`)
+**Why:** `next/font/local` bundles the file itself into `/_next/static/media` (hashed, immutable cache, auto size-adjusted fallback); a copy in `public/` would also be served at `/fonts/*` and never used. Variable files beat the two static weights we need: Clash Display 29.4 KB vs 32.0 KB (600+700), General Sans 38.1 KB vs 47.7 KB (400+500) — and it's 2 preloads instead of 4 (PRD cap ≤ 4). Both cover weights 200–700. JetBrains Mono (latin) and Tiro Devanagari Hindi (devanagari) come from `next/font/google`, self-hosted at build time, `preload: false`.
+**Licence (ITF FFL, kept at `src/fonts/ITF-FFL.txt`):** self-hosting on our own site is allowed; modifying/subsetting and redistributing via "repository … publicly accessible servers" are not. **⇒ The GitHub repo must stay private** (or the fonts must be removed before it goes public).
+**Rejected:** static weights (bigger, 4 preloads); Fontshare API/CDN (third-party request, privacy, no size-adjusted fallback).
+**Revisit if:** the repo needs to be public.
+**Made by:** Claude Opus 5.5, approved by Ayaan (T-03 plan)
+
 ---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>

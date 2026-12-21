@@ -20,6 +20,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | Planning kit (all docs) | Claude Opus 5.5 · Claude app | ✅ | Reference sites studied live |
 | 21 Dec 2026 | T-01 Scaffold | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Overrode 2 scaffold defaults (D-013); see B-001–B-003 |
 | 21 Dec 2026 | T-02 Tailwind + tokens | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Contrast audit → AA text variants (D-014); Context7 not loaded, syntax checked against installed tailwindcss 4.3.3 |
+| 21 Dec 2026 | T-03 Fonts | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Switched to variable files after measuring (D-015); APIs checked in `node_modules/next/dist/docs` |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

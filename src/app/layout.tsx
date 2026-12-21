@@ -1,5 +1,43 @@
 import type { Metadata } from "next";
+import { JetBrains_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
+
+// Variable names must match the var() references in src/styles/tokens.css.
+// Fontshare variable files: one request per family, smaller than two static weights (D-015).
+const clashDisplay = localFont({
+  src: "../fonts/ClashDisplay-Variable.woff2",
+  weight: "200 700",
+  display: "swap",
+  variable: "--font-clash-display",
+});
+
+const generalSans = localFont({
+  src: "../fonts/GeneralSans-Variable.woff2",
+  weight: "200 700",
+  display: "swap",
+  variable: "--font-general-sans",
+});
+
+// Not preloaded (PRD: preload display + body only); fetched on first use.
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-jetbrains-mono",
+});
+
+const tiroDevanagari = Tiro_Devanagari_Hindi({
+  weight: "400",
+  subsets: ["devanagari"],
+  display: "swap",
+  preload: false,
+  variable: "--font-tiro-devanagari",
+});
+
+const fontVars = [clashDisplay, generalSans, jetbrainsMono, tiroDevanagari]
+  .map((font) => font.variable)
+  .join(" ");
 
 // Placeholder until T-26 builds metadata from @/content.
 export const metadata: Metadata = {
@@ -12,7 +50,7 @@ const noJsSwap = `document.documentElement.classList.replace("no-js","js")`;
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the head script changes this class before React hydrates.
-    <html lang="en" className="no-js" suppressHydrationWarning>
+    <html lang="en" className={`no-js ${fontVars}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: noJsSwap }} />
       </head>
