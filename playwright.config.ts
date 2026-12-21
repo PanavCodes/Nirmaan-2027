@@ -13,6 +13,10 @@ const channel = process.env.PW_CHANNEL ?? (isCI ? undefined : "msedge");
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
+  // Locally, 4 headless Edge workers starve each other: rAF drops to ~1 fps for
+  // the first seconds after load and scroll-driven tests time out (B-008).
+  workers: isCI ? undefined : 2,
+  expect: { timeout: 10_000 },
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   reporter: isCI ? [["github"], ["html", { open: "never" }]] : "list",

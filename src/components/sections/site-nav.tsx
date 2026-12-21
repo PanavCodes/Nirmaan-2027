@@ -1,18 +1,22 @@
 import { Menu } from "lucide-react";
 import { content } from "@/content";
+import { MobileMenu } from "@/components/motion/mobile-menu";
+import { NavBehaviour } from "@/components/motion/nav-behaviour";
+import { NavLinks } from "@/components/motion/nav-links";
 import { ButtonLink } from "@/components/ui/button-link";
 
 const { copy, links } = content;
 
 /**
- * Static nav (DESIGN §5.1). The mobile menu is a <details> so it works with JS
- * off; T-11 upgrades it to the animated overlay with focus trap.
+ * Nav (DESIGN §5.1). Server shell + islands: NavBehaviour (solid-after-80px,
+ * hide/show, progress wire), NavLinks (active underline), MobileMenu (overlay).
+ * No-JS: solid bar and the <details> menu fallback.
  */
 export function SiteNav() {
   return (
     <header
       data-site-nav
-      className="surface-ink fixed inset-x-0 top-0 z-50 border-b border-paper/10 bg-ink/80 backdrop-blur-md"
+      className="surface-ink fixed inset-x-0 top-0 z-50 border-b border-paper/10 bg-ink/80 backdrop-blur-md js:not-data-scrolled:border-transparent js:not-data-scrolled:bg-transparent js:not-data-scrolled:backdrop-blur-none"
     >
       <a
         href="#main"
@@ -30,19 +34,7 @@ export function SiteNav() {
           <span className="text-accent"> {copy.hero.titleYear}</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
-          {copy.nav.links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                data-nav-link={l.href}
-                className="font-body text-body text-muted transition-colors hover:text-text motion-reduce:transition-none"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <NavLinks links={copy.nav.links} />
 
         <div className="flex items-center gap-2">
           <span className="hidden lg:inline-flex">
@@ -54,7 +46,8 @@ export function SiteNav() {
             {copy.nav.register}
           </ButtonLink>
 
-          <details className="group relative md:hidden" data-mobile-menu>
+          <MobileMenu links={copy.nav.links} menuLabel={copy.nav.menu} closeLabel={copy.nav.close} />
+          <details className="group relative md:hidden js:hidden" data-mobile-menu>
             <summary
               aria-label={copy.nav.menu}
               className="flex size-11 cursor-pointer list-none items-center justify-center rounded-pill border border-paper/20 [&::-webkit-details-marker]:hidden"
@@ -79,6 +72,7 @@ export function SiteNav() {
           </details>
         </div>
       </nav>
+      <NavBehaviour />
     </header>
   );
 }

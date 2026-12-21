@@ -48,8 +48,8 @@ test("every in-page anchor points at an element", async ({ page }) => {
 
 test("nav link scrolls its section into view", async ({ page, isMobile }) => {
   await page.goto("/");
-  if (isMobile) await page.locator("[data-mobile-menu] summary").click();
-  const nav = page.locator("[data-site-nav]");
+  if (isMobile) await page.locator("[data-mobile-menu-trigger]").click();
+  const nav = page.locator(isMobile ? "#mobile-menu" : "[data-site-nav]");
   await nav.getByRole("link", { name: "FAQ", exact: true }).click();
   await expect(page).toHaveURL(/#faq$/);
   await expect(page.locator("#faq-title")).toBeInViewport();
@@ -111,8 +111,11 @@ test.describe("smooth scroll", () => {
   test("full tier runs Lenis and anchor links still land + set the hash", async ({ page, isMobile }) => {
     await page.goto("/?tier=full");
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
-    if (isMobile) await page.locator("[data-mobile-menu] summary").click();
-    await page.locator("[data-site-nav]").getByRole("link", { name: "Prizes", exact: true }).click();
+    if (isMobile) await page.locator("[data-mobile-menu-trigger]").click();
+    await page
+      .locator(isMobile ? "#mobile-menu" : "[data-site-nav]")
+      .getByRole("link", { name: "Prizes", exact: true })
+      .click();
     await expect(page).toHaveURL(/#prizes$/);
     await expect(page.locator("#prizes-title")).toBeInViewport();
     // Back to top returns to the hero.

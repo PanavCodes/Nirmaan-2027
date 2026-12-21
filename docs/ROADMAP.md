@@ -29,7 +29,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 - [x] **T-08 Smooth scroll provider.** Lenis + GSAP ticker + ScrollTrigger sync; disabled in reduced/lite; anchor links via `lenis.scrollTo`.
 - [x] **T-09 Generic motion islands.** `split-reveal`, `counter`, `magnetic`, `tilt-card`, `marquee` — each with reduced-motion path. Apply split-reveal to all section headings.
 - [x] **T-10 NodeLabel + StatusBadge components** (with CSS keyframe pulse) on every section.
-- [ ] **T-11 Nav behaviours.** Hide/show on scroll, active-section sliding underline (Flip), progress wire, mobile overlay menu with focus trap.
+- [x] **T-11 Nav behaviours.** Hide/show on scroll, active-section sliding underline (Flip), progress wire, mobile overlay menu with focus trap.
 
 ## Phase 2 — Signature moments (Day 4–6: 24–26 Dec)
 

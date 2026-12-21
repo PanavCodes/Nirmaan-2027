@@ -22,8 +22,10 @@ for (const tier of ["reduced", "full"] as const) {
   });
 }
 
+// Reduced tier = final states: scanning mid-entrance (text at partial opacity)
+// reports transient contrast failures that no reader ever sees settle.
 test("FAQ with an item open has no violations", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?tier=reduced");
   await page.locator("[data-faq-item] summary").first().click();
   expect(await scan(page)).toEqual([]);
 });

@@ -15,6 +15,29 @@ export function useLenis() {
   return useContext(LenisContext);
 }
 
+/**
+ * Scroll to a same-page `#hash` the way the whole site does: Lenis when it's
+ * running, native otherwise; pushes the hash; focuses tabIndex=-1 targets
+ * (skip link) like a native jump. Returns false if the target doesn't exist.
+ */
+export function scrollToHash(hash: string, lenis: Lenis | null): boolean {
+  const target = hash === "#top" ? 0 : document.querySelector<HTMLElement>(hash);
+  if (target === null) return false;
+  const focus = () => {
+    if (target instanceof HTMLElement && target.tabIndex === -1) target.focus({ preventScroll: true });
+  };
+  if (lenis) {
+    lenis.scrollTo(target, { offset: target === 0 ? 0 : ANCHOR_OFFSET, onComplete: focus });
+  } else if (target === 0) {
+    window.scrollTo(0, 0);
+  } else {
+    target.scrollIntoView();
+    focus();
+  }
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  return true;
+}
+
 /** Same-page `#hash` link from a click, ignoring modified clicks and new-tab links. */
 function hashLinkFrom(event: MouseEvent): { el: HTMLAnchorElement; hash: string } | null {
   if (event.defaultPrevented || event.button !== 0) return null;
@@ -52,18 +75,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       // wouldn't update (deep links + back button rely on it).
       const onClick = (event: MouseEvent) => {
         const link = hashLinkFrom(event);
-        if (!link) return;
-        const target = link.hash === "#top" ? 0 : document.querySelector<HTMLElement>(link.hash);
-        if (target === null) return;
-        event.preventDefault();
-        instance.scrollTo(target, {
-          offset: target === 0 ? 0 : ANCHOR_OFFSET,
-          onComplete: () => {
-            // Skip link: move keyboard focus like the native jump would.
-            if (target instanceof HTMLElement && target.tabIndex === -1) target.focus({ preventScroll: true });
-          },
-        });
-        if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+        if (link && scrollToHash(link.hash, instance)) event.preventDefault();
       };
       document.addEventListener("click", onClick);
 
