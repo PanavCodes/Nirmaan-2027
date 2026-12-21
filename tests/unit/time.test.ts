@@ -6,6 +6,7 @@ import {
   formatDateIN,
   formatINR,
   formatMoment,
+  formatLogClock,
   formatTimeIN,
   problemsUnlocked,
   stageStatus,
@@ -95,6 +96,12 @@ describe("formatting (Indian locale, IST)", () => {
     assert.equal(formatDateIN(content.dates.finale), "30 Jan 2027");
     // 00:30 IST on 1 Jan is still 31 Dec in UTC — must print the IST date.
     assert.equal(formatDateIN("2027-01-01T00:30:00+05:30"), "1 Jan 2027");
+  });
+
+  test("formatLogClock: 24h IST stamp, never a time for date-only moments", () => {
+    assert.equal(formatLogClock(content.dates.round1Start), "12:00:00");
+    assert.equal(formatLogClock(content.dates.round1End), "23:59:00");
+    assert.equal(formatLogClock(content.dates.shortlistAnnounce), "--:--:--");
   });
 
   test("formatTimeIN shows 12-hour time with IST", () => {

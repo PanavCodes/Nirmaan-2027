@@ -50,6 +50,19 @@ export function formatTimeIN(m: MomentT | string | Date): string {
   return `${p.hour}:${p.minute} ${p.period} IST`;
 }
 
+const clock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: IST,
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+
+/** Run-log stamp "12:00:00" (24h IST); "--:--:--" for date-only moments — no invented time. */
+export function formatLogClock(m: MomentT): string {
+  return m.precision === "date" ? "--:--:--" : clock.format(toDate(m));
+}
+
 /** Date-only moments never print a time (D-016). */
 export function formatMoment(m: MomentT): string {
   return m.precision === "date" ? formatDateIN(m) : `${formatDateIN(m)}, ${formatTimeIN(m)}`;

@@ -102,7 +102,7 @@ export const copy = {
   tba: "TBA",
 
   // Section headings [DESIGN §5.x]
-  timeline: { title: "The pipeline", logPrefix: "round" },
+  timeline: { title: "The pipeline", logPrefix: "round", logStart: "start", logEnd: "end" }, // [DESIGN §5.6]
   prizes: {
     title: "Outputs",
     totalCaption: "in cash prizes",

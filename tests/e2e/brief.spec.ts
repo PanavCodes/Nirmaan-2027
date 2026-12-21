@@ -52,12 +52,24 @@ test("full desktop: pinned scrub strikes the list, then collapses into the node"
   // The pin starts between spacer top and spacer top + (section − viewport),
   // and lasts 150vh, so both of these points are inside it.
   const inPin = m.top + Math.max(0, m.section - m.vh) + 20;
+  // Pin state lands a few frames after the jump (later under load): read the
+  // section's position once it has settled, then check it holds.
+  const settled = async () => {
+    let prev = NaN;
+    await expect
+      .poll(async () => {
+        const now = await sectionTop();
+        const same = now === prev;
+        prev = now;
+        return same;
+      }, { intervals: [100] })
+      .toBe(true);
+    return prev;
+  };
   await scrollTo(inPin);
-  await page.waitForTimeout(300); // pin state is applied on the next tick
-  const pinnedAt = await sectionTop();
+  const pinnedAt = await settled();
   await scrollTo(inPin + m.vh * 0.5);
-  await page.waitForTimeout(300);
-  expect(await sectionTop()).toBe(pinnedAt);
+  expect(await settled()).toBe(pinnedAt);
 
   await scrollTo(m.top + m.height); // past the pin
   await expect(page.locator(count)).toHaveText("0");

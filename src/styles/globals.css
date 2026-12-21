@@ -8,6 +8,8 @@
  */
 @custom-variant js (&:where(.js, .js *));
 @custom-variant no-js (&:where(.no-js, .no-js *));
+/* Pre-paint tier from the head script (D-020): layout that only the full tier uses. */
+@custom-variant tier-full (&:where([data-tier="full"], [data-tier="full"] *));
 
 /*
  * Surfaces: each section sets one, and the contextual colours (text-text,

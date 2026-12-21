@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { alreadyInView, EASE_OUT } from "@/lib/motion";
+import { alreadyInView, centredPinStart, EASE_OUT } from "@/lib/motion";
 
 const PINNED = "(min-width: 1024px)";
 
@@ -117,30 +117,8 @@ export function BriefStrike({ children }: { children: ReactNode }) {
                 pin: true,
                 anticipatePin: 1,
                 scrub: 0.6,
-                // Centre the card, but never let the section's bottom edge rise
-                // above the viewport's (the pin spacer behind it is bare page).
-                start: () => {
-                  const top =
-                    section.getBoundingClientRect().top + window.scrollY;
-                  const c = card.getBoundingClientRect();
-                  const toCard =
-                    c.top +
-                    c.height / 2 +
-                    window.scrollY -
-                    top -
-                    window.innerHeight / 2;
-                  return (
-                    top +
-                    Math.max(
-                      0,
-                      Math.min(
-                        toCard,
-                        section.offsetHeight - window.innerHeight,
-                      ),
-                    )
-                  );
-                },
-                end: "+=150%",
+                start: centredPinStart(section, card),
+              end: "+=150%",
                 invalidateOnRefresh: true,
               },
             });

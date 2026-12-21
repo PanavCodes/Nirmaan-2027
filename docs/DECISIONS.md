@@ -120,6 +120,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-16, user-authorised autonomous run)
 
 ---
+
+### D-022 · 22 Dec 2026 · Layout that depends on the tier is chosen in CSS, pre-paint
+**Why:** the pipeline is vertical everywhere except the full tier on desktop, where it is a horizontal pinned track. Switching layout from JS after hydration would reflow the page under the reader (and shift every ScrollTrigger below it). The head script already sets `html[data-tier]` before first paint (D-020), so a Tailwind variant `tier-full:` (`[data-tier="full"]` ancestor) picks the layout in CSS; JS only animates. No-JS has no data-tier, so it gets the vertical default.
+**Also:** pinned sections use one helper, `centredPinStart(section, focus)` in `lib/motion.ts`: centre the focus element, never pin above the section's top, never let its bottom rise above the viewport's. Every island that pins calls `ScrollTrigger.sort()` + `refresh()` so triggers created earlier (nav, labels) account for the spacer.
+**Rejected:** a JS-toggled `data-mode` on the list (reflow at hydration); `matchMedia` only (would make lite/reduced desktops horizontal too).
+**Made by:** Claude Opus 5.5 (T-17, user-authorised autonomous run)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

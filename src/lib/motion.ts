@@ -29,3 +29,18 @@ export function hasFinePointer(): boolean {
  */
 export const PACKET_LINE = 0.55;
 export const NODE_DONE_LINE = 0.25;
+
+/**
+ * ScrollTrigger `start` for pinning a section taller (or nearly) than the
+ * viewport: the scroll position that centres `focus`, clamped so the section
+ * never pins above its own top and its bottom edge never rises above the
+ * viewport's (the pin spacer behind it is bare page). Re-evaluated on refresh.
+ */
+export function centredPinStart(section: HTMLElement, focus: HTMLElement): () => number {
+  return () => {
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const f = focus.getBoundingClientRect();
+    const toFocus = f.top + f.height / 2 + window.scrollY - top - window.innerHeight / 2;
+    return top + Math.max(0, Math.min(toFocus, section.offsetHeight - window.innerHeight));
+  };
+}
