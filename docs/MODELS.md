@@ -39,6 +39,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-18 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Ticker rows; fixed two latent clock-test flakes |
 | 21 Dec 2026 | T-19 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Problems locked graph + released drawers; leak-safe release gate |
 | 21 Dec 2026 | T-20 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Prizes; found counter-vs-entrance trigger gap and GSAP translate clobbering |
+| 21 Dec 2026 | T-21 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Eligibility widget; radio-group semantics + drag |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

@@ -46,7 +46,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 
 - [x] **T-19 Problems section.** Locked state with scramble text + release time; released state cards with tilt + drawer/bottom sheet; "Ask NirmaanBot about PS-0X" hook (no-op until T-27).
 - [x] **T-20 Prizes.** Total counter, podium entrance order 3→2→1, spark burst, special awards row.
-- [ ] **T-21 Eligibility widget.** Segmented 1–3 control with avatar nodes + captions; chips; condition diamond branches.
+- [x] **T-21 Eligibility widget.** Segmented 1–3 control with avatar nodes + captions; chips; condition diamond branches.
 - [ ] **T-22 Partners + Venue.** Integration-style tiles; blueprint map SVG with pin; "Load interactive map" swap.
 - [ ] **T-23 FAQ.** Tabs with counts + Flip filtering; accessible accordion (button/aria-expanded/region); deep links `#faq-<id>`; FAQPage JSON-LD.
 - [ ] **T-24 Final CTA + footer.** Run-workflow button (open first, then animate); footer wordmark reveal; back-to-top.
