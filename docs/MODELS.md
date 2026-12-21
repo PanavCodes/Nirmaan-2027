@@ -30,6 +30,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | Update README + push to GitHub | Gemini Helium (Medium) · Antigravity | ✅ | Updated README.md to reflect the built Next.js app, kept existing .gitignore, added origin and pushed main |
 | 21 Dec 2026 | T-10 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | StatusBadge + live node labels; kept content out of client bundles |
 | 21 Dec 2026 | T-11 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Nav islands; measured rAF starvation behind e2e flakes |
+| 21 Dec 2026 | T-12 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Hero canvas engine; measured allocations + throttled fps instead of eyeballing |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

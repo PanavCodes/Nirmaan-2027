@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:e2e": "playwright test",
-    "test:unit": "tsx --test tests/unit/*.test.ts"
+    "test:e2e": "playwright test --grep-invert @perf",
+    "test:unit": "node --expose-gc --import tsx --test --test-isolation=none \"tests/unit/*.test.ts\"",
+    "test:perf": "playwright test --grep @perf --project=desktop --workers=1"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

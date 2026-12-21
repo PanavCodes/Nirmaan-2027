@@ -97,6 +97,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.5 (T-08, user-authorised autonomous run)
 
 ---
+
+### D-019 · 21 Dec 2026 · How perf budgets are tested
+**Why:** T-12's done-when ("≥50fps with 4× CPU throttle", "0 allocations per frame") needs evidence, not eyeballing. Allocation: `tests/unit/node-graph.test.ts` runs 20k step+draw frames against a no-op context and asserts heap growth < 8 B/frame — any per-frame object/array/closure/string (≥16 B) fails it (verified by mutation: one array/frame → 60 B/frame). Needs `--expose-gc`, which `node --test` child processes don't inherit, so `test:unit` runs `node --expose-gc --import tsx --test --test-isolation=none`. FPS: tagged `@perf` and run alone via `pnpm test:perf` (desktop, 1 worker, CDP `Emulation.setCPUThrottlingRate 4`); `test:e2e` excludes it because parallel workers starve rAF (B-008) and the number becomes meaningless.
+**Rejected:** Chrome heap snapshots in e2e (slow, noisy with Lenis/GSAP running); asserting fps inside the parallel suite.
+**Revisit if:** CI runners are much slower than a dev laptop — then compare against a baseline rather than a fixed 50.
+**Made by:** Claude Opus 5.5 (T-12, user-authorised autonomous run)
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

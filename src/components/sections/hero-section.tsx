@@ -1,4 +1,5 @@
 import { content } from "@/content";
+import { HeroCanvasLoader } from "@/components/motion/hero-canvas-loader";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Unconfirmed } from "@/components/ui/unconfirmed";
@@ -6,7 +7,7 @@ import { formatMoment } from "@/lib/time";
 
 const { copy, links, dates } = content;
 
-/** Hero (DESIGN §5.2). Canvas, title intro and countdown islands arrive in T-12–T-14. */
+/** Hero (DESIGN §5.2). Canvas (T-12); title intro and countdown arrive in T-13–T-14. */
 export function HeroSection() {
   return (
     <section
@@ -15,6 +16,7 @@ export function HeroSection() {
       data-section="top"
       className="surface-ink blueprint-grid relative flex min-h-svh items-center pb-16 pt-28"
     >
+      <HeroCanvasLoader />
       <Container className="relative z-10 flex flex-col items-center text-center">
         <p className="font-mono text-mono-s uppercase text-muted">{copy.hero.eyebrow}</p>
 
