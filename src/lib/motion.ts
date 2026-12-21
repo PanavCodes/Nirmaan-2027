@@ -1,0 +1,23 @@
+"use client";
+
+/** Shared motion constants (DESIGN §3) so islands stay one family. */
+export const EASE_OUT = "nirmaan.out";
+export const EASE_IN_OUT = "nirmaan.inOut";
+export const LINE_STAGGER = 0.07;
+export const ENTRANCE_DURATION = 0.8;
+
+/** Plays once when the element's top reaches 85% of the viewport (DESIGN §3.5). */
+export const ONCE_ON_ENTER = { start: "top 85%", once: true } as const;
+
+/**
+ * Already on screen when the island set up (reload mid-page, deep link)?
+ * Then skip the entrance: hiding visible text to replay it is a flash, not motion.
+ */
+export function alreadyInView(el: Element): boolean {
+  return el.getBoundingClientRect().top < window.innerHeight * 0.85;
+}
+
+/** Fine pointer = mouse/trackpad; hover effects never run on touch. */
+export function hasFinePointer(): boolean {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}

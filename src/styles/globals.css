@@ -87,6 +87,22 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
+/* Marquee loop (DESIGN §5.3): CSS owns the loop, GSAP only modulates rate/skew. */
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-marquee-track] { animation: none; }
+  [data-marquee-copy="1"] { display: none; }
+}
+html[data-tier="reduced"] [data-marquee-track] { animation: none; }
+html[data-tier="reduced"] [data-marquee-copy="1"] { display: none; }
+
 @layer base {
   /* Ink is the default surface: the page opens (hero) and closes (footer) on it. */
   :root {

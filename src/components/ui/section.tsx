@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import { content } from "@/content";
+import { SplitReveal } from "@/components/motion/split-reveal";
 import { Container } from "./container";
 import { NodeLabel } from "./node-label";
 
@@ -42,12 +43,13 @@ export function Section({
     >
       <Container>
         {node && <NodeLabel node={node} className="mb-4" />}
-        <h2
+        <SplitReveal
+          as="h2"
           id={headingId}
           className={clsx("font-display text-h2 font-semibold text-balance", titleClassName)}
         >
           {title}
-        </h2>
+        </SplitReveal>
         {children}
       </Container>
     </section>

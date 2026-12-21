@@ -45,7 +45,9 @@ export function ButtonLink({
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...data}
     >
-      {children}
+      <span data-magnetic-label className="inline-flex items-center gap-2">
+        {children}
+      </span>
       {external && <span className="sr-only"> {content.copy.a11y.newTab}</span>}
     </a>
   );
