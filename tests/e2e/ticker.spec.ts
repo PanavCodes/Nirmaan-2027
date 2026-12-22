@@ -22,6 +22,7 @@ test("full: a fast scroll skews the rows, then they settle", async ({ page, isMo
   test.skip(isMobile, "wheel input");
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   const skew = () =>
     page.locator(row(1)).evaluate((el) => Math.abs(new DOMMatrix(getComputedStyle(el).transform).c));
   await page.mouse.move(700, 400);

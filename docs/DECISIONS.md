@@ -161,6 +161,18 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6 (T-26, user-authorised autonomous run)
 
 ---
+
+### D-027 · 22 Dec 2026 · Sections below the fold set up their animations in stages
+**Context:** T-26b. When the device tier is detected, every section's `useGSAP` ran in one React commit: a 380–500 ms main-thread task on a 4×-throttled phone profile, when visitors first try to tap.
+**Decision:** `<StagedTier>` hands the tier to one section per idle slot (`lib/stage-queue.ts`), in page order. Any scroll, tap or key runs the rest at once; deep links and the reduced tier aren't staged. The brief and pipeline are **not** staged: their pins add page height, so a nav click before they exist would scroll to the wrong place (B-012).
+**Result:** 5 interleaved loads each way on one build: median blocking time 672 → 518 ms, longest task 382 → 275 ms. LCP 1.4–1.7 s and CLS 0.01 are unchanged.
+**Not met:** initial JS is about 235 KB gzip against the PRD's 180 KB. React + Next take 122 KB and GSAP, its plugins, Lenis and the islands 78 KB. The remaining lever is loading DrawSVG/MorphSVG/SplitText on demand, which means editing the protected plugin registration in `lib/gsap.ts`, so it needs the user's OK.
+**Rejected:** `content-visibility: auto` (breaks ScrollTrigger measurements); loading each island with its own dynamic import (more requests on 4G, same setup work).
+**Made by:** Claude Opus 5.6 (T-26b, user-authorised autonomous run)
+
+---
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

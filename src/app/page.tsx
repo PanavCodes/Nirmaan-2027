@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageWire } from "@/components/motion/page-wire";
 import { RegisterPill } from "@/components/motion/register-pill";
 import { SectionSeams } from "@/components/motion/section-seams";
+import { StagedTier } from "@/components/providers/device-tier-provider";
 import { BriefSection } from "@/components/sections/brief-section";
 import { EligibilitySection } from "@/components/sections/eligibility-section";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -33,7 +34,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Section order is fixed by PRD §5.
+// Section order is fixed by PRD §5. Sections below the ticker set up their
+// animations in stages (D-027), except the two that pin: pins add page height,
+// so a nav click before they exist would land in the wrong place. PageWire and
+// SectionSeams measure the sections, so they stay last.
 export default function Home() {
   return (
     <>
@@ -43,18 +47,38 @@ export default function Home() {
         <HeroSection />
         <TickerSection />
         <BriefSection />
-        <ProblemsSection />
+        <StagedTier>
+          <ProblemsSection />
+        </StagedTier>
         <PipelineSection />
-        <PrizesSection />
-        <EligibilitySection />
-        <PartnersSection />
-        <VenueSection />
-        <FaqSection />
-        <FinalCtaSection />
-        <PageWire />
-        <SectionSeams />
+        <StagedTier>
+          <PrizesSection />
+        </StagedTier>
+        <StagedTier>
+          <EligibilitySection />
+        </StagedTier>
+        <StagedTier>
+          <PartnersSection />
+        </StagedTier>
+        <StagedTier>
+          <VenueSection />
+        </StagedTier>
+        <StagedTier>
+          <FaqSection />
+        </StagedTier>
+        <StagedTier>
+          <FinalCtaSection />
+        </StagedTier>
+        <StagedTier>
+          <PageWire />
+        </StagedTier>
+        <StagedTier>
+          <SectionSeams />
+        </StagedTier>
       </main>
-      <Footer />
+      <StagedTier>
+        <Footer />
+      </StagedTier>
       <RegisterPill
         href={links.register}
         target={dates.registrationClose.at}

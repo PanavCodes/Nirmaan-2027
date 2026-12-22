@@ -45,6 +45,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 21 Dec 2026 | T-24 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Final CTA run + footer; React 19 refs lint on contextSafe during render |
 | 21 Dec 2026 | T-25 | Claude Opus 5.5 · Claude Code (desktop) | ✅ | Global extras; moved preloader from GSAP to CSS keyframes after timing it on a slow hydration |
 | 21 Dec 2026 | T-26 | Claude Opus 5.6 · Claude Code (desktop) | ✅ | SEO + share image; next/og can't read WOFF2, so wordmark outlined and a static mono TTF added (D-026) |
+| 22 Dec 2026 | T-26b performance pass | Claude Opus 5.6 · Claude Code (desktop) | ✅ | First version staged the pinned sections too; the full suite caught a nav click landing in the wrong place (B-012). |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

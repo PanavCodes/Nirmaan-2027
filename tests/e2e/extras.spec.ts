@@ -33,6 +33,7 @@ test.describe("custom cursor", () => {
     await page.addInitScript(() => sessionStorage.setItem("nirmaanBooted", "1"));
     await page.goto("/?tier=full");
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-staged");
     const cursor = page.locator("[data-cursor]");
     // Empty canvas area right of the hero copy.
     await page.mouse.move(1280, 440);
@@ -67,6 +68,7 @@ test.describe("section seams", () => {
     await page.addInitScript(() => sessionStorage.setItem("nirmaanBooted", "1"));
     await page.goto("/?tier=full");
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-staged");
     const seams = page.locator("main section > [data-seam]");
     // ticker→brief, brief→problems, pipeline→prizes, eligibility→partners, venue→faq, faq→register.
     await expect(seams).toHaveCount(6);
@@ -100,6 +102,7 @@ test.describe("mobile register pill", () => {
       return;
     }
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-staged");
     await expect(pill).toBeHidden();
     await expect(pill).toContainText(/\d+d \d{2}h left/);
     await page.locator("#problems").scrollIntoViewIfNeeded();

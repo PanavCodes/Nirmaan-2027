@@ -4,6 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 async function gotoFullTier(page: Page) {
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
 }
 
 test.describe("mobile menu", () => {

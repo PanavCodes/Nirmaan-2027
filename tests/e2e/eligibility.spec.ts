@@ -41,6 +41,7 @@ test("radio group: click and keyboard change size, caption and avatars", async (
 test("dragging the thumb snaps to the nearest size", async ({ page, isMobile }) => {
   test.skip(isMobile, "mouse drag");
   await page.goto("/?tier=full");
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   const group = page.getByRole("radiogroup", { name: "Team size" });
   await group.scrollIntoViewIfNeeded();
   const box = await group.boundingBox();

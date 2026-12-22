@@ -24,6 +24,7 @@ test.describe("without JavaScript", () => {
 test("full: total counts up, podium rises 3 → 2 → 1, sparks fire and clear", async ({ page }) => {
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   await expect(page.locator(total)).toHaveText("₹0");
   await expect(page.locator(podium(1))).toHaveCSS("opacity", "0");
   await page.locator(total).scrollIntoViewIfNeeded();

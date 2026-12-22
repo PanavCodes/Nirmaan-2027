@@ -26,6 +26,7 @@ test("reduced: static cards, wires laid out, no scramble", async ({ page }) => {
 test("full: cards connect in sequence, titles re-scramble", async ({ page }) => {
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   await expect(page.locator(card(4))).toHaveCSS("opacity", "0");
   await page.locator("#problems [data-locked-cards]").scrollIntoViewIfNeeded();
   await expect(page.locator(card(4))).toHaveCSS("opacity", "1");

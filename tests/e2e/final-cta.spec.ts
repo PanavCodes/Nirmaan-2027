@@ -12,6 +12,7 @@ test.beforeEach(async ({ context }) => {
 test("run workflow: opens register in a new tab on the click, then runs the graph", async ({ page }) => {
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   await page.locator(cta).scrollIntoViewIfNeeded();
   await expect(page.locator(run)).toHaveAttribute("data-run", "idle");
   const [popup] = await Promise.all([page.waitForEvent("popup"), page.locator(cta).click()]);
@@ -44,6 +45,7 @@ test.describe("without JavaScript", () => {
 test("footer wordmark reveals and ends as plain text", async ({ page }) => {
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   const mark = page.locator("[data-footer-wordmark]");
   await expect(mark).toBeInViewport();
@@ -54,6 +56,7 @@ test("footer wordmark reveals and ends as plain text", async ({ page }) => {
 test("back to top returns to the top through Lenis", async ({ page }) => {
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.locator("[data-back-to-top]").click();
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 8000 }).toBe(0);

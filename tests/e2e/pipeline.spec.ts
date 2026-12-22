@@ -32,6 +32,7 @@ test("full desktop: horizontal pinned run expands each stage as the packet arriv
   test.skip(isMobile, "desktop only");
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   await expect(page.locator(track)).toHaveCSS("display", "flex");
   const spacer = page.locator(".pin-spacer:has(> #timeline)");
   await expect(spacer).toHaveCount(1);

@@ -35,6 +35,7 @@ test("full desktop: pinned scrub strikes the list, then collapses into the node"
   test.skip(isMobile, "pinned variant is desktop only");
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
   await expect(page.locator(count)).toHaveText("10");
   await expect(page.locator(node)).toBeHidden();
 

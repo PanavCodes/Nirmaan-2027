@@ -124,3 +124,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** the test turns on `gc()` itself (`v8.setFlagsFromString` + `vm`), and each file runs in its own process. No skip condition remains.
 **Guard:** `test:unit` must report `skipped 0`.
 **Model:** Claude Opus 5.6
+
+### B-012 · 22 Dec 2026 · ui · status: fixed
+**Symptom:** (caught before commit) with staged setup, clicking "FAQ" in the nav within about a second of load scrolled to the wrong place; three other specs failed the same way.
+**Cause:** the brief and pipeline pins were set up late. Pins add page height, so the scroll target moved while the page was already scrolling to it.
+**Fix:** sections that pin are never staged (D-027). Tests that use an island straight after load wait for `html[data-staged]`.
+**Guard:** smoke spec "nav link scrolls its section into view", which deliberately doesn't wait. A new pinned section must not be wrapped in `<StagedTier>`.
+**Model:** Claude Opus 5.6

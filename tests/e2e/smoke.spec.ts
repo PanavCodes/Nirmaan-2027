@@ -110,6 +110,7 @@ test.describe("smooth scroll", () => {
   test("full tier runs Lenis and anchor links still land + set the hash", async ({ page, isMobile }) => {
     await page.goto("/?tier=full");
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-staged");
     if (isMobile) await page.locator("[data-mobile-menu-trigger]").click();
     await page
       .locator(isMobile ? "#mobile-menu" : "[data-site-nav]")

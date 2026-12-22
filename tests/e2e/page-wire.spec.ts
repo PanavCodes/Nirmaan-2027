@@ -16,6 +16,7 @@ test.describe("page wire (desktop)", () => {
   test("draws further and carries the packet as you scroll", async ({ page }) => {
     await page.goto("/?tier=full");
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    await expect(page.locator("html")).toHaveAttribute("data-staged");
     await expect(page.locator("[data-page-wire-path]")).toHaveAttribute("d", /^M /);
     await page.locator("#about").scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
