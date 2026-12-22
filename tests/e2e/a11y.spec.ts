@@ -30,4 +30,16 @@ test("FAQ with an item open has no violations", async ({ page }) => {
   expect(await scan(page)).toEqual([]);
 });
 
-// T-28 adds: "chat panel open has no violations" (ARCHITECTURE §2).
+test("chat panel open has no violations, empty and with a reply", async ({ page }) => {
+  await page.route("**/api/chat", (route) =>
+    route.fulfill({ contentType: "text/plain", body: "On **30 Jan 2027**.\n\n- [Unstop](https://unstop.com)" }),
+  );
+  await page.goto("/?tier=reduced");
+  await page.locator("[data-chat-launcher]").click();
+  const panel = page.locator("[data-chat-panel]");
+  await expect(panel).toBeVisible();
+  expect(await scan(page)).toEqual([]);
+  await panel.getByRole("button", { name: "Where is the finale?" }).click();
+  await expect(panel.locator('[data-chat-role="assistant"]')).toBeVisible();
+  expect(await scan(page)).toEqual([]);
+});

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { PageWire } from "@/components/motion/page-wire";
 import { RegisterPill } from "@/components/motion/register-pill";
 import { SectionSeams } from "@/components/motion/section-seams";
@@ -85,6 +86,28 @@ export default function Home() {
         leftLabel={copy.pill.left}
         registerLabel={copy.pill.register}
         newTab={copy.a11y.newTab}
+      />
+      <ChatLauncher
+        label={copy.bot.launcher}
+        copy={{
+          name: copy.bot.name,
+          online: copy.bot.online,
+          greeting: copy.bot.greeting,
+          placeholder: copy.bot.placeholder,
+          send: copy.bot.send,
+          close: copy.bot.close,
+          typing: copy.bot.typing,
+          chips: copy.bot.chips,
+          disclaimer: copy.bot.disclaimer,
+          rateLimited: copy.bot.rateLimited,
+          resting: copy.bot.resting,
+          you: copy.bot.you,
+          bot: copy.bot.name,
+          helpful: copy.bot.helpful,
+          yes: copy.bot.helpfulYes,
+          no: copy.bot.helpfulNo,
+          newTab: copy.a11y.newTab,
+        }}
       />
     </>
   );

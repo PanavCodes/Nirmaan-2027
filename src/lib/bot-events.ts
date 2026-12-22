@@ -1,7 +1,6 @@
 /**
  * The page-wide way to open NirmaanBot (FLOW: CTA → chat). Anything can ask;
- * the chat widget (T-27) listens. Until it exists the event has no listener,
- * so asking is a harmless no-op.
+ * the chat launcher (T-28) listens.
  */
 export const BOT_OPEN_EVENT = "nirmaanbot:open";
 

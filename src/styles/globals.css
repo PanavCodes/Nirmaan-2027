@@ -110,6 +110,36 @@ html.lenis body {
 }
 html[data-tier="reduced"] [data-pulse] { animation: none; }
 
+/* NirmaanBot (DESIGN §5.14): the panel grows from the launcher's corner on every
+   opening; the launcher's ring pulses slowly. Reduced: a short fade, no ring. */
+@theme {
+  --animate-chat-in: chat-in 0.25s var(--ease-out);
+  @keyframes chat-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+  --animate-ring-pulse: ring-pulse 3s var(--ease-out) infinite;
+  @keyframes ring-pulse {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    70%,
+    to {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
+}
+@keyframes chat-fade {
+  from {
+    opacity: 0;
+  }
+}
+html[data-tier="reduced"] [data-chat-panel] { animation: chat-fade 0.15s linear; }
+
 /* Hero title intro (D-020). The head script sets data-tier before first paint;
    on the full tier the title waits for TitleMorph (data-intro), and a failsafe
    reveals it after 3s if the island never runs (hydration error, blocked JS). */

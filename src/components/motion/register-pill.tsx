@@ -10,7 +10,7 @@ import { useNowSeconds } from "@/lib/use-now";
  * Sticky mobile register pill (DESIGN §5.15): below md, between the end of the
  * hero and the final CTA, `⏱ 31d 06h left · Register ▶` at the bottom. Hidden
  * pill is visibility:hidden (not focusable). Gone once registration closes.
- * T-28: hide while the chat is open via html[data-chat-open] (globals.css).
+ * Hidden while the chat is open via html[data-chat-open] (globals.css).
  */
 export function RegisterPill({
   href,

@@ -41,7 +41,7 @@ export function ProblemDrawers({ children }: { children: ReactNode }) {
         lock(true);
         gsap.fromTo(dialog, from(), { xPercent: 0, yPercent: 0, autoAlpha: 1, duration, ease: EASE_OUT });
       });
-      const close = contextSafe((dialog: HTMLDialogElement) => {
+      const close = contextSafe((dialog: HTMLDialogElement, then?: () => void) => {
         gsap.to(dialog, {
           ...from(),
           duration: reduced ? 0.15 : 0.3,
@@ -49,6 +49,7 @@ export function ProblemDrawers({ children }: { children: ReactNode }) {
           onComplete: () => {
             dialog.close();
             gsap.set(dialog, { clearProps: "all" });
+            then?.();
           },
         });
       });
@@ -64,12 +65,11 @@ export function ProblemDrawers({ children }: { children: ReactNode }) {
         const dialog = target.closest("dialog");
         if (!dialog) return;
         // A click on the dialog box itself (not its panel) is the backdrop.
-        if (target === dialog || target.closest("[data-ps-close]")) close(dialog);
+        if (target === dialog || target.closest("[data-ps-close]")) return close(dialog);
         const ask = target.closest<HTMLElement>("[data-ask-bot]");
-        if (ask) {
-          openBot({ prefill: ask.dataset.askBot });
-          close(dialog);
-        }
+        // Chat after the drawer: a modal dialog makes everything else inert, and
+        // closing it moves focus back to the card.
+        if (ask) close(dialog, () => openBot({ prefill: ask.dataset.askBot }));
       };
       // Esc: animate out instead of the browser's instant close.
       const onCancel = (e: Event) => {
