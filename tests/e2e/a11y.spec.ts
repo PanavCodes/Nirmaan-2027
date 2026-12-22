@@ -27,6 +27,10 @@ for (const tier of ["reduced", "full"] as const) {
 test("FAQ with an item open has no violations", async ({ page }) => {
   await page.goto("/?tier=reduced");
   await page.locator("[data-faq-item] button[aria-expanded]").first().click();
+  // The answer still fades here, as the test device itself allows motion: scan it settled.
+  await expect
+    .poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length))
+    .toBe(0);
   expect(await scan(page)).toEqual([]);
 });
 

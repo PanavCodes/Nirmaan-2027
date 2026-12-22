@@ -42,6 +42,7 @@ export function DotClock({ text }: { text: string }) {
     let last = 0;
     let visible = true;
     let gone = false;
+    let builtFor = 0; // box width the clock was last built for
 
     const frame = (now: number) => {
       raf = 0;
@@ -60,6 +61,7 @@ export function DotClock({ text }: { text: string }) {
     const build = () => {
       const width = box.clientWidth;
       if (!width || !masks) return;
+      builtFor = width;
       clock = new Engine(shape, width, masks, tier !== "reduced");
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(clock.width * dpr);
@@ -89,7 +91,9 @@ export function DotClock({ text }: { text: string }) {
     let timer = 0;
     const ro = new ResizeObserver(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(build, 150);
+      // Also fires once on observe: a needless rebuild would drop the pointer and
+      // any dots in flight just after load.
+      if (box.clientWidth !== builtFor) timer = window.setTimeout(build, 150);
     });
     ro.observe(box);
     const io = new IntersectionObserver(([entry]) => {

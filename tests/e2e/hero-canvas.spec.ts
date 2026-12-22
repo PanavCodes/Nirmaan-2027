@@ -24,15 +24,26 @@ const fps = (page: Page, ms = 2000) =>
   );
 
 test.describe("hero canvas", () => {
-  test("is decorative and animates on the full tier", async ({ page }) => {
-    await page.goto("/?tier=full");
-    const el = page.locator(canvas);
-    await expect(el).toHaveAttribute("aria-hidden", "true");
-    await expect(el).toHaveAttribute("data-animated", "");
-    await page.waitForTimeout(1500); // past the load-time rAF starvation (B-008)
-    const a = await snapshot(page);
-    await page.waitForTimeout(300);
-    expect(await snapshot(page)).not.toBe(a);
+  for (const tier of ["full", "lite"] as const) {
+    test(`is decorative and the dots keep moving without a tap (${tier})`, async ({ page }) => {
+      await page.goto(`/?tier=${tier}`);
+      const el = page.locator(canvas);
+      await expect(el).toHaveAttribute("aria-hidden", "true");
+      await expect(el).toHaveAttribute("data-animated", "");
+      await page.waitForTimeout(1500); // past the load-time rAF starvation (B-008)
+      // Movement in the whole picture, not just its last rows.
+      const picture = () => el.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+      const a = await picture();
+      await page.waitForTimeout(400);
+      expect(await picture()).not.toBe(a);
+    });
+  }
+
+  test("a phone that reports few cores (every iPhone) still gets moving dots", async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 4 }));
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-tier", "lite");
+    await expect(page.locator(canvas)).toHaveAttribute("data-animated", "");
   });
 
   test("holds ≥50fps with 4× CPU throttle (desktop) @perf", async ({ page, isMobile }) => {
@@ -85,16 +96,14 @@ test.describe("hero canvas", () => {
     expect(await snapshot(page)).toBe(a);
   });
 
-  for (const tier of ["reduced", "lite"] as const) {
-    test(`draws one static frame on the ${tier} tier`, async ({ page }) => {
-      await page.goto(`/?tier=${tier}`);
-      const el = page.locator(canvas);
-      await expect(el).toBeAttached();
-      await expect(el).not.toHaveAttribute("data-animated");
-      await page.waitForTimeout(600);
-      const a = await snapshot(page);
-      await page.waitForTimeout(500);
-      expect(await snapshot(page)).toBe(a);
-    });
-  }
+  test("draws one static frame on the reduced tier", async ({ page }) => {
+    await page.goto("/?tier=reduced");
+    const el = page.locator(canvas);
+    await expect(el).toBeAttached();
+    await expect(el).not.toHaveAttribute("data-animated");
+    await page.waitForTimeout(600);
+    const a = await snapshot(page);
+    await page.waitForTimeout(500);
+    expect(await snapshot(page)).toBe(a);
+  });
 });

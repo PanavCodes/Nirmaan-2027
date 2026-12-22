@@ -35,9 +35,9 @@ function isEmptySpace(target: EventTarget | null) {
 /**
  * Hero node-graph canvas (DESIGN §5.2). Decorative (aria-hidden). Full tier:
  * animated with pointer attraction and tap-to-spawn; pauses off-screen (IO)
- * and in hidden tabs. Lite: a static frame that runs only while a tapped node is
- * alive. Reduced: a tapped node appears and goes without movement. DPR capped at
- * 2 (lite 1).
+ * and in hidden tabs. Lite: the same with 8 nodes and no pointer attraction; every
+ * iPhone lands here, because Safari reports few cores (B-015). Reduced: a static
+ * frame; a tapped node appears and goes without movement. DPR capped at 2 (lite 1).
  * Loaded with next/dynamic `ssr: false` (ARCHITECTURE §6) via HeroCanvasLoader.
  */
 export function HeroCanvas() {
@@ -50,13 +50,12 @@ export function HeroCanvas() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !host || !ctx || !tier) return;
 
-    const animate = tier === "full";
+    const animate = tier !== "reduced";
     const dprCap = tier === "lite" ? 1 : 2;
     let graph: NodeGraph | null = null;
     let raf = 0;
     let last = 0;
     let visible = true;
-    let runUntil = animate ? Infinity : 0; // lite: set by a tap
     let clearTimer = 0;
 
     const resize = () => {
@@ -80,10 +79,10 @@ export function HeroCanvas() {
       last = now;
       graph.step(dt);
       graph.draw(ctx);
-      if (now < runUntil) raf = requestAnimationFrame(frame);
+      raf = requestAnimationFrame(frame);
     };
     const start = () => {
-      if (performance.now() >= runUntil || raf || !visible || document.hidden) return;
+      if (!animate || raf || !visible || document.hidden) return;
       last = 0;
       raf = requestAnimationFrame(frame);
     };
@@ -109,7 +108,7 @@ export function HeroCanvas() {
       return [e.clientX - r.left, e.clientY - r.top] as const;
     };
     const onMove = (e: PointerEvent) => {
-      if (!animate || e.pointerType !== "mouse") return; // touch: no hover attraction
+      if (tier !== "full" || e.pointerType !== "mouse") return; // touch: no hover attraction
       const [x, y] = local(e);
       graph?.setPointer(x, y);
     };
@@ -118,15 +117,9 @@ export function HeroCanvas() {
       if (!isEmptySpace(e.target)) return;
       const [x, y] = local(e);
       graph?.spawn(x, y);
-      if (tier === "full") return;
-      if (tier === "lite") {
-        runUntil = performance.now() + USER_LIFE * 1000;
-        start();
-      } else {
-        graph?.step(0);
-        graph?.draw(ctx);
-      }
-      // Also covers a lite loop that was cut short by scrolling away.
+      if (animate) return;
+      graph?.step(0);
+      graph?.draw(ctx);
       window.clearTimeout(clearTimer);
       clearTimer = window.setTimeout(() => {
         graph?.clearUsers();
@@ -156,7 +149,7 @@ export function HeroCanvas() {
       ref={ref}
       aria-hidden="true"
       data-hero-canvas
-      data-animated={tier === "full" ? "" : undefined}
+      data-animated={tier === "full" || tier === "lite" ? "" : undefined}
       // Static mask: dim the graph behind the centred copy so text stays crisp.
       className="pointer-events-none absolute inset-0 size-full [mask-image:radial-gradient(ellipse_42%_40%_at_50%_50%,rgb(0_0_0/0.3),black)]"
     />

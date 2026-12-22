@@ -136,7 +136,9 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - **Countdown:** mono digits `DD:HH:MM:SS` made of dots on a canvas (D-030). Dots move away from the pointer or finger, turn lilac and spring back; a click/tap throws them. A changed digit morphs dot by dot. Label: `Registrations close in`. Target from content.
 - **Scroll-out:** title scales to 0.92 and fades to 0.4 while canvas parallaxes at 0.5× (full tier only).
 - **Mobile:** canvas at lower node count, title size `clamp`, CTAs stacked full width, countdown spans the full width.
-- **Reduced/lite:** static canvas frame (drawn once; a tap still adds a node: lite runs the graph for those 6s, reduced shows it without movement), title shows final state, countdown still ticks (no morph). Lite keeps the dots' reaction to touch; reduced only changes their colour.
+- **Lite:** the graph and its white packets keep moving, with 8 nodes and no pointer attraction (B-015).
+- **Reduced:** static canvas frame (a tap still adds a node, without movement).
+- **Reduced/lite:** title shows final state, countdown still ticks (no morph). Lite keeps the dots' reaction to touch; reduced only changes their colour.
 
 ### 5.3 Ticker
 - Two counter-direction rows of uppercase Clash Display: `NATIONAL-LEVEL ✦ AI & WORKFLOW AUTOMATION ✦ ₹20,000 PRIZE POOL ✦ SOLO OR TEAMS OF 3 ✦ CROSS-COLLEGE TEAMS ✦ FINALE AT MPSTME MUMBAI ✦ 30 JAN 2027 ✦`.

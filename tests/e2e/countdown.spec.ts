@@ -66,12 +66,39 @@ test("a tap scatters the dots, and doesn't add a node behind them", async ({ pag
   test.skip(!isMobile, "touch input");
   await page.goto("/?tier=lite");
   await expect.poll(async () => (await pixels(page)).drawn).toBeGreaterThan(500);
-  const frame = () => page.locator("[data-hero-canvas]").evaluate((c: HTMLCanvasElement) => c.toDataURL());
-  const behind = await frame();
+  // The background moves by itself, so look for a visitor node's own colour.
+  const nodePixels = () =>
+    page.locator("[data-hero-canvas]").evaluate((c: HTMLCanvasElement) => {
+      const hex = getComputedStyle(document.documentElement).getPropertyValue("--color-signal").trim();
+      const want = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4)
+        if (d[i + 3] > 100 && want.every((v, k) => Math.abs(d[i + k] - v) < 14)) n++;
+      return n;
+    });
+  // The flash lasts about 250ms, which polling from here can miss: watch every frame in the page.
+  await page.locator(`${clock} canvas`).evaluate((c: HTMLCanvasElement) => {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue("--color-signal").trim();
+    const want = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const watch = () => {
+      const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4)
+        if (d[i + 3] > 100 && want.every((v, k) => Math.abs(d[i + k] - v) < 14)) n++;
+      if (n > 20) c.dataset.flashed = "";
+      else requestAnimationFrame(watch);
+    };
+    watch();
+  });
   await page.locator(clock).tap();
-  await expect.poll(async () => (await pixels(page)).accent).toBeGreaterThan(20);
+  await expect(page.locator(`${clock} canvas`)).toHaveAttribute("data-flashed", "");
+  expect(await nodePixels()).toBeLessThan(40); // a node would live for 6s
   await expect.poll(async () => (await pixels(page)).accent).toBe(0);
-  expect(await frame()).toBe(behind);
+  expect(await nodePixels()).toBeLessThan(40);
+  // Control: the same check does see a node when the tap is outside the countdown.
+  await page.locator("#top p").nth(1).tap();
+  await expect.poll(nodePixels).toBeGreaterThan(100);
 });
 
 test("the chat button leaves the numbers and their labels free on phones", async ({ page, isMobile }) => {

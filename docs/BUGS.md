@@ -145,3 +145,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** a visitor's node and wires are bright lilac; taps work on every tier (lite runs the graph only while the node is alive, reduced shows it without movement); only links and buttons are excluded.
 **Guard:** e2e `hero-canvas.spec.ts` "a tap adds a bright node…" on full, lite and reduced. The user confirmed it on an iPhone 18 Pro Max (iOS 27.2, Safari).
 **Model:** Claude Opus 5.6
+
+### B-015 · 22 Dec 2026 · ui · status: fixed
+**Symptom:** the user saw the hero's white dots on their iPhone (and PC), but frozen.
+**Cause:** the lite tier drew a still picture. Safari on iPhone caps `hardwareConcurrency` at 4 or less, so `lowCores` puts every iPhone in lite, however fast it is. On the PC, Windows "Show animations" is off (reduced tier, as in B-013), which stays still by design.
+**Fix:** the graph runs on lite too; it still pauses off-screen and in hidden tabs.
+**Guard:** e2e "a phone that reports few cores (every iPhone) still gets moving dots". Don't treat a low core count as proof of a slow phone.
+**Model:** Claude Opus 5.6
