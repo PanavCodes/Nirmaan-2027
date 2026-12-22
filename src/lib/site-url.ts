@@ -3,7 +3,8 @@
  * NEXT_PUBLIC_SITE_URL wins; on Vercel without it, the project's production
  * domain; on Cloudflare Pages, the project's address without the deployment's
  * hash or branch label (abc123.name.pages.dev → name.pages.dev);
- * locally, localhost. The final domain is PRD Q9.
+ * locally, localhost. Cloudflare Workers doesn't tell the build its address, so
+ * there NEXT_PUBLIC_SITE_URL has to be set (D-034). The final domain is PRD Q9.
  */
 export function resolveSiteUrl(env: Record<string, string | undefined>): string {
   const explicit = env.NEXT_PUBLIC_SITE_URL?.trim();
