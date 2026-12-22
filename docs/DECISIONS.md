@@ -219,6 +219,15 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+### D-033 · 22 Dec 2026 · The repo also builds for Cloudflare Pages, as static files
+**Why:** the user shows the site on Cloudflare Pages and wants to deploy it from GitHub. Until now that needed a hand-edited copy of the project.
+**Decision:** with `CF_PAGES=1` (Cloudflare sets it in every build) `next build` exports to `out/`. The chat endpoint is `route.server.ts`, and `pageExtensions` only includes that ending in the normal build. `public/_headers` holds Cloudflare's file types and caching. No new package. Vercel stays the plan for the real launch (CLAUDE.md).
+**Trade-off:** NirmaanBot can't answer on Cloudflare; the panel says it is resting and shows matching FAQs. Same for statements: a rebuild is needed at release (Q16).
+**Rejected:** the OpenNext or vinext adapters: new packages, and the free plan's limits would still need checking.
+**Settings:** preset "Next.js (Static HTML Export)", build command `npx next build`, output `out`, variable `PNPM_VERSION=12.30.1`. A project created by direct upload can't be connected to Git later: create a new one.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

@@ -32,7 +32,7 @@ No database. No CMS. No auth.
 │  │  ├─ opengraph-image.tsx     # next/og
 │  │  ├─ robots.ts, sitemap.ts
 │  │  ├─ not-found.tsx
-│  │  └─ api/chat/route.ts       # NirmaanBot endpoint (POST, streaming)
+│  │  └─ api/chat/route.server.ts # NirmaanBot endpoint (POST, streaming); not in static builds (D-033)
 │  ├─ components/
 │  │  ├─ sections/               # server components, one per section
 │  │  │  ├─ hero-section.tsx

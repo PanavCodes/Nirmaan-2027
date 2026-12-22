@@ -5,3 +5,6 @@ import { siteUrl } from "@/lib/site-url";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [{ url: siteUrl, priority: 1 }];
 }
+
+/** A static export needs this said explicitly (D-033). */
+export const dynamic = "force-static";

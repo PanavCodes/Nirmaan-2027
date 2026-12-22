@@ -55,6 +55,35 @@ test("nav link scrolls its section into view", async ({ page, isMobile }) => {
   await expect(page.locator("#faq-title")).toBeInViewport();
 });
 
+for (const tier of ["full", "lite"] as const) {
+  // One link per test: scripted jumps back to the top confuse Lenis, which
+  // ignores a single scroll event as it stops.
+  for (const id of ["about", "prizes", "faq"]) {
+    test(`anchor links stop just below the nav (${tier}, #${id})`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "same code path; the desktop nav is the simplest way in");
+      await page.goto(`/?tier=${tier}`);
+      await expect(page.locator("html")).toHaveAttribute("data-staged");
+      await page.locator(`[data-nav-link="#${id}"]`).click();
+      // Once it stopped at 160px: Lenis's own margin plus ours (B-017).
+      await expect
+        .poll(() => page.locator(`#${id}`).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 80)))
+        .toBeLessThan(2);
+    });
+  }
+}
+
+test("nothing sticks out sideways at in-between widths", async ({ page }) => {
+  await page.goto("/?tier=lite");
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
+  for (const width of [320, 500, 640, 700, 768, 900, 1023]) {
+    await page.setViewportSize({ width, height: 800 });
+    // Not innerWidth: on a phone that grows along with the overflow and hides it.
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
+    const cards = await page.locator("[data-locked-card]").evaluateAll((els) => els.map((el) => (el as HTMLElement).offsetLeft + (el as HTMLElement).offsetWidth - (el.parentElement?.offsetWidth ?? 0)));
+    expect(Math.max(...cards), `problem cards at ${width}px`).toBeLessThanOrEqual(1);
+  }
+});
+
 test("register CTAs open the Unstop page safely in a new tab", async ({ page }) => {
   await page.goto("/");
   const ctas = page.locator("[data-register]");

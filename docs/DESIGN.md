@@ -201,7 +201,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 
 ### 5.11 FAQ (`#faq`) — paper
 - **Node label:** `08 · DEBUG · faq`
-- Filter tabs with counts; active tab underline slides (FLIP). Filtering animates items out/in (FLIP).
+- Filter tabs with counts; active tab underline slides. Filtering changes the layout at once; questions that moved or are new rise 12px and fade in, the others stay still (B-016).
 - Accordion: one open at a time; content height animated with the CSS `grid-template-rows: 0fr → 1fr` trick (allowed exception) + opacity.
 - "Still stuck?" card: Ask NirmaanBot (opens chat) · Email `sparc.mpstme@outlook.com` · WhatsApp community.
 - "Follow for updates" card below it: LinkedIn · Instagram.

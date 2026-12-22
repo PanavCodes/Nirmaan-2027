@@ -42,3 +42,27 @@ test("mobile: no page wire (nav progress wire instead)", async ({ page, isMobile
   await expect(page.locator("[data-page-wire]")).toBeHidden();
   await expect(page.locator("[data-progress-wire]")).toBeAttached();
 });
+
+test("opening a FAQ answer doesn't measure the whole wire again", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the wire is desktop only");
+  // The page wire re-measured itself after every click: a hitch of up to a second (B-016).
+  await page.addInitScript(() => {
+    const original = SVGPathElement.prototype.getPointAtLength;
+    const counter = window as unknown as { samples: number };
+    counter.samples = 0;
+    SVGPathElement.prototype.getPointAtLength = function (at) {
+      if (this.matches("[data-page-wire-path]")) counter.samples++;
+      return original.call(this, at);
+    };
+  });
+  await page.goto("/?tier=full");
+  await expect(page.locator("html")).toHaveAttribute("data-staged");
+  await page.locator("#faq").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500); // fonts and late sections settle
+  const samples = () => page.evaluate(() => (window as unknown as { samples: number }).samples);
+  const before = await samples();
+  expect(before).toBeGreaterThan(0);
+  await page.locator("[data-faq-item] button[aria-expanded]").first().click();
+  await page.waitForTimeout(3000); // well past the fade and the rebuild delay, also on a busy machine
+  expect(await samples()).toBe(before);
+});

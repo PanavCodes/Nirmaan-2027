@@ -3,7 +3,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, beforeEach, describe, test } from "node:test";
 import { content } from "@/content";
-import { POST } from "@/app/api/chat/route";
+import { POST } from "@/app/api/chat/route.server";
 import { buildKnowledge } from "@/lib/chat/knowledge";
 import { dailyLimit, memoryLimiter, visitorKey } from "@/lib/chat/rate-limit";
 import { ChatRequest } from "@/lib/chat/request";

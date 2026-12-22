@@ -36,6 +36,19 @@ pnpm test:unit    # run unit tests
 pnpm test:e2e     # run Playwright smoke + axe tests
 ```
 
+## Deploying to Cloudflare Pages
+
+Create a Pages project **connected to this GitHub repository** (a project made by direct upload can't be connected later):
+
+| Setting | Value |
+|---|---|
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npx next build` |
+| Build output directory | `out` |
+| Environment variable | `PNPM_VERSION` = `12.30.1` |
+
+Every push to `main` then deploys by itself. With your own domain, also set `NEXT_PUBLIC_SITE_URL`. NirmaanBot needs a server, so there it shows matching FAQs instead of live answers (`docs/DECISIONS.md`, D-033).
+
 ## Project Structure
 
 ```text

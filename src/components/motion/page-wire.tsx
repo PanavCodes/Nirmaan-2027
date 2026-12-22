@@ -13,6 +13,16 @@ const LEAD = 240; // px of trunk before the first node and after the last
 type Lookup = { lens: Float32Array; ys: Float32Array; total: number };
 
 /**
+ * How far a pinned section has slid down inside its pin spacer. Without taking
+ * this off, the wire's shape would depend on where the visitor had scrolled to.
+ */
+function pinShift(el: Element): number {
+  const spacer = el.closest(".pin-spacer");
+  const pinned = spacer?.firstElementChild;
+  return spacer && pinned ? pinned.getBoundingClientRect().top - spacer.getBoundingClientRect().top : 0;
+}
+
+/**
  * Build the wire (in main's coordinates): a trunk down the left gutter with a
  * short spur into every node-label dot and back — like a tap into each node's
  * input port — so it never crosses text. y never decreases along the path
@@ -25,7 +35,7 @@ function buildPath(main: HTMLElement): string | null {
   if (dots.length < 2) return null;
   const pts = dots.map((dot) => {
     const r = dot.getBoundingClientRect();
-    return { x: r.left + r.width / 2 - origin.left, y: r.top + r.height / 2 - origin.top };
+    return { x: r.left + r.width / 2 - origin.left, y: r.top + r.height / 2 - origin.top - pinShift(dot) };
   });
   // Gutter: halfway between the viewport edge and the content column.
   const gx = Math.max(10, Math.min(...pts.map((p) => p.x)) / 2);
@@ -96,10 +106,15 @@ export function PageWire() {
         let lookup: Lookup | null = null;
         let tl: gsap.core.Timeline | null = null;
         let setProgress: ((v: number) => void) | null = null;
+        let built = "";
 
         const build = () => {
           const d = buildPath(main);
           if (!d) return;
+          // Sampling a path this long is slow (a visible hitch), and most layout
+          // shifts, like an FAQ answer opening, don't move any node (B-016).
+          if (d === built) return update();
+          built = d;
           path.setAttribute("d", d);
           ghost.setAttribute("d", d);
           lookup = sample(path);

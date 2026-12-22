@@ -16,7 +16,7 @@ export function HeroSection() {
       id="top"
       aria-labelledby="hero-title"
       data-section="top"
-      className="surface-ink blueprint-grid relative flex min-h-svh items-center pb-16 pt-28"
+      className="surface-ink blueprint-grid relative flex min-h-svh items-center overflow-x-clip pb-16 pt-28" // clip: the clock's canvas overhangs its digits
     >
       <HeroCanvasLoader />
       <Container className="relative z-10 flex flex-col items-center text-center">

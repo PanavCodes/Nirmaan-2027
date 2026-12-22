@@ -81,3 +81,6 @@ export default async function OpengraphImage() {
     { ...size, fonts: [{ name: "JetBrains Mono", data: mono, style: "normal", weight: 500 }] },
   );
 }
+
+/** A static export needs this said explicitly (D-033). */
+export const dynamic = "force-static";

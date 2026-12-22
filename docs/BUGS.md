@@ -152,3 +152,17 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** the graph runs on lite too; it still pauses off-screen and in hidden tabs.
 **Guard:** e2e "a phone that reports few cores (every iPhone) still gets moving dots". Don't treat a low core count as proof of a slow phone.
 **Model:** Claude Opus 5.6
+
+### B-016 · 22 Dec 2026 · ui · status: fixed
+**Symptom:** the user saw glitches in the FAQ when opening questions and switching filters.
+**Cause:** two things. The filter used GSAP Flip with `absolute: true`: for half a second every question left the flow, so the list was 1px high, the page below jumped up and back, and questions flew over the "Still stuck?" card. Quick switching stacked these. Separately, every change of page height made the page wire re-sample its whole path 200ms later, which froze the page (about 1s with 4× CPU slowdown) although no node had moved.
+**Fix:** the list takes its new layout at once; only moved or new questions fade in with a 12px rise. The wire skips the rebuild when its path is unchanged, and measures the pinned pipeline from its pin start, so its shape no longer depends on the scroll position.
+**Guard:** e2e "switching filters quickly never collapses the list…" and "opening a FAQ answer doesn't measure the whole wire again". Don't use Flip `absolute` on a list that has content below it.
+**Model:** Claude Opus 5.6
+
+### B-017 · 22 Dec 2026 · ui · status: fixed
+**Symptom:** found in a check of the whole site: on computers, menu links stopped 80px too early; between 640 and 1023px wide the page could be dragged 7px sideways; at 320px wide the locked problem cards were 17px wider than the screen.
+**Cause:** current Lenis subtracts each target's own `scroll-margin`, and we passed an offset as well. The bigger countdown's canvas (D-032) overhangs its digits past the screen edge. The cards' block characters can't wrap, and an `auto` grid column grows with them.
+**Fix:** no Lenis offset; the hero clips sideways; the cards' column is `minmax(0, 1fr)` and the characters are cut off.
+**Guard:** smoke spec "anchor links stop just below the nav" and "nothing sticks out sideways at in-between widths". Compare `scrollWidth` with the real width, not `innerWidth`: on phones that grows with the overflow.
+**Model:** Claude Opus 5.6

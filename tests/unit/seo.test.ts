@@ -13,9 +13,11 @@ test("brand constants match tokens.css", () => {
   }
 });
 
-test("site URL: explicit, then Vercel production domain, then localhost", () => {
+test("site URL: explicit, then the host's production domain, then localhost", () => {
   assert.equal(resolveSiteUrl({ NEXT_PUBLIC_SITE_URL: "https://a.example/ " }), "https://a.example");
   assert.equal(resolveSiteUrl({ VERCEL_PROJECT_PRODUCTION_URL: "b.vercel.app" }), "https://b.vercel.app");
+  assert.equal(resolveSiteUrl({ CF_PAGES_URL: "https://1a2b3c.nirmaan.pages.dev" }), "https://nirmaan.pages.dev");
+  assert.equal(resolveSiteUrl({ CF_PAGES_URL: "https://nirmaan.pages.dev" }), "https://nirmaan.pages.dev");
   assert.equal(resolveSiteUrl({ NEXT_PUBLIC_SITE_URL: "" }), "http://localhost:3000");
 });
 

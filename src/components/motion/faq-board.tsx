@@ -5,18 +5,22 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
 import { track } from "@/lib/analytics";
-import { Flip, gsap, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useClientValue } from "@/lib/use-client-value";
 
 export type FaqEntry = { id: string; category: string; q: string; a: string; unconfirmed: boolean };
 type Tab = { key: string; label: string };
+
+const SLIDE = 12; // px a question rises when the filter changes; less than its padding
 
 /**
  * FAQ (DESIGN §5.11, FR-5). One markup for every case: without JS every answer
  * is shown (CSS `no-js:`), with JS answers collapse pre-paint and open one at
  * a time — button + aria-expanded + region, height via the grid-template-rows
  * 0fr → 1fr trick (the allowed exception) plus opacity. Filter buttons with
- * counts; the underline slides and items FLIP out/in on change. Deep links
+ * counts; the underline slides. On change the list takes its new layout at once
+ * and only the questions that moved or are new fade in: nothing leaves the flow,
+ * so the page below never jumps and questions never cross (B-016). Deep links
  * `#faq-<id>` open (and filter to) that question.
  */
 export function FaqBoard({
@@ -36,7 +40,7 @@ export function FaqBoard({
   const [openId, setOpenId] = useState<string | null>(null);
   // false on the server and during hydration, true after — no effect needed.
   const hydrated = useClientValue(() => true) === true;
-  const flipState = useRef<Flip.FlipState | null>(null);
+  const before = useRef<Map<Element, number> | null>(null); // where each question was
   const animate = tier === "full" || tier === "lite";
 
   const count = (key: string) => (key === tabs[0]?.key ? items.length : items.filter((i) => i.category === key).length);
@@ -44,7 +48,10 @@ export function FaqBoard({
 
   const choose = (key: string) => {
     if (key === filter) return;
-    if (animate && ref.current) flipState.current = Flip.getState(ref.current.querySelectorAll("[data-faq-item]"));
+    if (animate && ref.current) {
+      const visible = [...ref.current.querySelectorAll("[data-faq-item]:not([hidden])")];
+      before.current = new Map(visible.map((el) => [el, el.getBoundingClientRect().top]));
+    }
     setFilter(key);
   };
 
@@ -81,19 +88,22 @@ export function FaqBoard({
           scaleX: active.offsetWidth,
           duration: animate ? 0.35 : 0,
           ease: "power3.out",
+          overwrite: true, // quick switching: two slides must not fight
         });
       }
-      const state = flipState.current;
-      flipState.current = null;
-      if (!state || !animate) return;
-      Flip.from(state, {
-        duration: 0.4,
-        ease: "power2.inOut",
-        absolute: true,
-        nested: true,
-        onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.35, delay: 0.1 }),
-        onLeave: (els) => gsap.to(els, { autoAlpha: 0, duration: 0.2 }),
-      });
+      const was = before.current;
+      before.current = null;
+      if (!was || !animate) return;
+      const all = gsap.utils.toArray<HTMLElement>("[data-faq-item]", root);
+      gsap.killTweensOf(all);
+      gsap.set(all, { clearProps: "transform,opacity" });
+      const moved = all.filter((el) => !el.hidden && Math.abs((was.get(el) ?? Infinity) - el.getBoundingClientRect().top) > 1);
+      if (!moved.length) return;
+      gsap.fromTo(
+        moved,
+        { y: SLIDE, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.3, ease: "power2.out", clearProps: "transform,opacity" },
+      );
     },
     { scope: ref, dependencies: [filter, tier] },
   );

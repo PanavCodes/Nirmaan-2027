@@ -19,3 +19,6 @@ export default async function AppleIcon() {
     size,
   );
 }
+
+/** A static export needs this said explicitly (D-033). */
+export const dynamic = "force-static";

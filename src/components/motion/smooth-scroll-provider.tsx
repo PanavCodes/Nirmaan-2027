@@ -5,9 +5,6 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-/** Matches the fixed nav height + breathing room (DESIGN §3, `scroll-mt-20`). */
-export const ANCHOR_OFFSET = -80;
-
 const LenisContext = createContext<Lenis | null>(null);
 
 /** The live Lenis instance, or null when native scroll is in use (lite/reduced/SSR). */
@@ -27,7 +24,9 @@ export function scrollToHash(hash: string, lenis: Lenis | null): boolean {
     if (target instanceof HTMLElement && target.tabIndex === -1) target.focus({ preventScroll: true });
   };
   if (lenis) {
-    lenis.scrollTo(target, { offset: target === 0 ? 0 : ANCHOR_OFFSET, onComplete: focus });
+    // No offset: Lenis already leaves room for the nav through each target's own
+    // scroll margin (`scroll-mt-20`), exactly like a native jump (B-017).
+    lenis.scrollTo(target, { onComplete: focus });
   } else if (target === 0) {
     window.scrollTo(0, 0);
   } else {

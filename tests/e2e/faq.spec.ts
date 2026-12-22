@@ -58,6 +58,38 @@ test("follow links sit below the Still stuck card, LinkedIn first", async ({ pag
   await expect(follow.getByRole("link").last()).toHaveAttribute("href", content.links.instagram!);
 });
 
+for (const tier of ["full", "lite"] as const) {
+  test(`switching filters quickly never collapses the list or lets questions cross (${tier})`, async ({ page }) => {
+    await page.goto(`/?tier=${tier}`);
+    await page.locator('[data-faq-tab="all"]').scrollIntoViewIfNeeded();
+    // Checks every frame in the page: the bug (B-016) lasted half a second.
+    await page.evaluate(() => {
+      const items = [...document.querySelectorAll<HTMLElement>("[data-faq-item]")];
+      const list = items[0].parentElement!;
+      const bad = new Set<string>();
+      const watch = () => {
+        const shown = items.filter((el) => !el.hidden).map((el) => el.getBoundingClientRect());
+        const box = list.getBoundingClientRect();
+        const need = shown.reduce((sum, r) => sum + r.height, 0);
+        if (box.height < need - 2) bad.add("list shorter than its questions");
+        if (shown.some((r) => r.bottom > box.bottom + 13)) bad.add("question outside the list");
+        if (shown.some((r, i) => i > 0 && r.top < shown[i - 1].bottom - 13)) bad.add("questions cross");
+        document.body.dataset.faqGlitches = [...bad].join(", ") || "none";
+        requestAnimationFrame(watch);
+      };
+      watch();
+    });
+    for (const key of ["hackathon", "rounds", "all", "teams", "all"]) {
+      await page.locator(`[data-faq-tab="${key}"]`).click();
+      await page.waitForTimeout(110); // mid-animation
+    }
+    await expect(page.locator("#faq [data-faq-item]:visible")).toHaveCount(ids.length);
+    for (const id of ids) await expect(page.locator(item(id))).toHaveCSS("opacity", "1");
+    await expect(page.locator("body")).toHaveAttribute("data-faq-glitches", "none");
+    expect(await page.locator("#faq [data-faq-item][style*=opacity], #faq [data-faq-item][style*=visibility]").count()).toBe(0);
+  });
+}
+
 test("FAQPage JSON-LD lists every question", async ({ request }) => {
   const html = await (await request.get("/")).text();
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

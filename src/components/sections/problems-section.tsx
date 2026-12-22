@@ -171,7 +171,7 @@ export function ProblemsSection() {
                   />
                 ))}
               </svg>
-              <ul className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" data-locked-cards>
+              <ul className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" data-locked-cards>
                 {LOCKED_BARS.slice(0, copy.problems.lockedSlots).map((len, i) => (
                   <li
                     key={i}
@@ -179,7 +179,7 @@ export function ProblemsSection() {
                     className="flex min-h-36 flex-col justify-between rounded-node border border-blueprint/25 bg-ink-2 p-5 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1"
                   >
                     <Lock className="size-5 text-queued" strokeWidth={1.5} />
-                    <span className="font-mono text-body tracking-widest text-queued" data-scramble>
+                    <span className="overflow-hidden whitespace-nowrap font-mono text-body tracking-widest text-queued" data-scramble>
                       {"█".repeat(len)}
                     </span>
                   </li>
