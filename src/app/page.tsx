@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageWire } from "@/components/motion/page-wire";
 import { RegisterPill } from "@/components/motion/register-pill";
 import { SectionSeams } from "@/components/motion/section-seams";
@@ -14,14 +15,29 @@ import { ProblemsSection } from "@/components/sections/problems-section";
 import { SiteNav } from "@/components/sections/site-nav";
 import { TickerSection } from "@/components/sections/ticker-section";
 import { VenueSection } from "@/components/sections/venue-section";
+import { JsonLd } from "@/components/ui/json-ld";
 import { content } from "@/content";
+import { eventJsonLd, seo } from "@/lib/seo";
 
 const { copy, dates, links } = content;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: content.event.name,
+    title: seo.title,
+    description: seo.description,
+    locale: "en_IN",
+  },
+};
 
 // Section order is fixed by PRD §5.
 export default function Home() {
   return (
     <>
+      <JsonLd data={eventJsonLd} />
       <SiteNav />
       <main id="main" tabIndex={-1} className="relative outline-none">
         <HeroSection />

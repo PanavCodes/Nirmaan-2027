@@ -167,6 +167,13 @@ export const copy = {
     soloAllowed: "Solo allowed",
     stepsLeft: "Manual steps:",
   },
+  // [CHECKLIST §E] 404 page
+  notFound: {
+    log: "> route.resolve() → 404",
+    title: "This node isn't connected",
+    body: "The page you followed doesn't exist or has moved.",
+    home: "Back to the homepage",
+  },
   preloader: ["> nirmaan.init()", "> loading nodes ........ 12/12", "> connecting wires ..... ok", "> status: ready"], // [DESIGN §4.6]
   pill: { left: "left", register: "Register ▶" }, // [DESIGN §5.15]
 

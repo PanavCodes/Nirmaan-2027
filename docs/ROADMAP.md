@@ -54,7 +54,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 
 ## Phase 4 — Launch readiness (Day 7–8: 27–28 Dec) 🚀
 
-- [ ] **T-26 SEO & share.** Metadata, `opengraph-image.tsx`, JSON-LD Event, robots, sitemap, favicon.
+- [x] **T-26 SEO & share.** Metadata, `opengraph-image.tsx`, JSON-LD Event, robots, sitemap, favicon.
 - [ ] **T-26b Performance pass.** Bundle analysis, dynamic imports, image/font audit, Lighthouse mobile ≥ 85, CLS ≤ 0.05; real phone test.
 - [ ] **T-26c Deploy.** Vercel project, env vars, domain (Q9), production smoke test. **LAUNCH.**
 

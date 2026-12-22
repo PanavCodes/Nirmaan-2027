@@ -41,7 +41,7 @@ Package manager: **pnpm**. Node: **LTS (≥ 20)**.
 | Asset | Source | Licence |
 |---|---|---|
 | Clash Display, General Sans | fontshare.com (download woff2) | ITF Free Font Licence — free for commercial/web |
-| JetBrains Mono | `next/font/google` | OFL |
+| JetBrains Mono | `next/font/google`; static Medium TTF in `src/fonts/og/` for the share image (D-026) | OFL |
 | Tiro Devanagari Hindi | `next/font/google` (subset `devanagari`) | OFL |
 
 ## Explicitly banned

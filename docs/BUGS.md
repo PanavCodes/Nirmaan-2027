@@ -117,3 +117,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** raise with margin (`md:mb-6`); Counter `scope` prop so podium counts share the podium's trigger.
 **Guard:** never use Tailwind translate/rotate/scale utilities on an element GSAP animates — put static offsets on a parent or use margin. e2e `prizes.spec.ts` checks 1st sits highest and counts with the podium just inside the viewport.
 **Model:** Claude Opus 5.5
+
+### B-011 · 22 Dec 2026 · tests · status: fixed
+**Symptom:** adding `tests/unit/seo.test.ts` made the hero-canvas "allocates nothing per frame" test fail about 2 runs in 3 (8.1–8.9 B/frame against a limit of 8), with the engine unchanged.
+**Cause:** `--test-isolation=none` ran every unit file in one process, so the heap measurement included other files' work. Plain process isolation hid it differently: children don't inherit `--expose-gc`, so the test was skipped.
+**Fix:** the test turns on `gc()` itself (`v8.setFlagsFromString` + `vm`), and each file runs in its own process. No skip condition remains.
+**Guard:** `test:unit` must report `skipped 0`.
+**Model:** Claude Opus 5.6

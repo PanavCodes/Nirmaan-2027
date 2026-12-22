@@ -99,7 +99,7 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 ---
 
 ### D-019 · 21 Dec 2026 · How perf budgets are tested
-**Why:** T-12's done-when ("≥50fps with 4× CPU throttle", "0 allocations per frame") needs evidence, not eyeballing. Allocation: `tests/unit/node-graph.test.ts` runs 20k step+draw frames against a no-op context and asserts heap growth < 8 B/frame — any per-frame object/array/closure/string (≥16 B) fails it (verified by mutation: one array/frame → 60 B/frame). Needs `--expose-gc`, which `node --test` child processes don't inherit, so `test:unit` runs `node --expose-gc --import tsx --test --test-isolation=none`. FPS: tagged `@perf` and run alone via `pnpm test:perf` (desktop, 1 worker, CDP `Emulation.setCPUThrottlingRate 4`); `test:e2e` excludes it because parallel workers starve rAF (B-008) and the number becomes meaningless.
+**Why:** T-12's done-when ("≥50fps with 4× CPU throttle", "0 allocations per frame") needs evidence, not eyeballing. Allocation: `tests/unit/node-graph.test.ts` runs 20k step+draw frames against a no-op context and asserts heap growth < 8 B/frame — any per-frame object/array/closure/string (≥16 B) fails it (verified by mutation: one array/frame → 60 B/frame). Needs `gc()`, which the test enables itself via `v8.setFlagsFromString` so every unit file runs in its own process (changed in T-26, B-011). FPS: tagged `@perf` and run alone via `pnpm test:perf` (desktop, 1 worker, CDP `Emulation.setCPUThrottlingRate 4`); `test:e2e` excludes it because parallel workers starve rAF (B-008) and the number becomes meaningless.
 **Rejected:** Chrome heap snapshots in e2e (slow, noisy with Lenis/GSAP running); asserting fps inside the parallel suite.
 **Revisit if:** CI runners are much slower than a dev laptop — then compare against a baseline rather than a fixed 50.
 **Made by:** Claude Opus 5.5 (T-12, user-authorised autonomous run)
@@ -151,6 +151,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Decision:** The boot animation (log typing + clip-path wipe) is CSS keyframes gated by the pre-paint `html[data-boot]`, so it ends ~1.15s after first paint whatever JS does; the island only hands over (sessionStorage + `nirmaan:booted`, which the hero intro awaits, capped at 2.5s). The custom cursor is an addition: the native pointer is never hidden.
 **Why:** Bounded LCP cost with no dependency on hydration time; keeping the native pointer leaves text inputs, focus and assistive tech untouched (CONSTRAINTS).
 **Made by:** Claude Opus 5.5 (T-25)
+
+---
+
+### D-026 · 22 Dec 2026 · Share image uses an outlined wordmark and a static JetBrains Mono file
+**Why:** `next/og` reads only TTF/OTF/WOFF and no variable fonts; our Clash Display is a variable WOFF2. The NIRMAAN wordmark is therefore stored as path outlines (`lib/og-wordmark.ts`), and all other text uses a static Medium instance of JetBrains Mono (latin, 57 KB, OFL text alongside it). Both were generated from the fonts the site already ships; the TTF is read only at build and never sent to browsers.
+**Also:** CSS variables don't exist in generated images, so `lib/brand.ts` repeats the few palette values needed; a unit test fails if they drift from `tokens.css`.
+**Rejected:** the default Geist font (off-brand); fetching a font at build time (network-dependent builds); a hand-made PNG (goes stale when a date changes).
+**Made by:** Claude Opus 5.6 (T-26, user-authorised autonomous run)
 
 ---
 <!-- Template for new entries

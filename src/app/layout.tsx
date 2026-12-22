@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
 import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
@@ -7,7 +7,10 @@ import { CustomCursor } from "@/components/motion/custom-cursor";
 import { Preloader } from "@/components/motion/preloader";
 import { content } from "@/content";
 import { bootScript } from "@/lib/boot";
+import { brand } from "@/lib/brand";
 import { tierScript } from "@/lib/device-tier";
+import { seo } from "@/lib/seo";
+import { siteUrl } from "@/lib/site-url";
 import "@/styles/globals.css";
 
 // Variable names must match the var() references in src/styles/tokens.css.
@@ -46,10 +49,17 @@ const fontVars = [clashDisplay, generalSans, jetbrainsMono, tiroDevanagari]
   .map((font) => font.variable)
   .join(" ");
 
-// Placeholder until T-26 builds metadata from @/content.
+// Site-wide defaults; canonical and og:url live in page.tsx so the 404 page
+// doesn't claim to be the homepage.
 export const metadata: Metadata = {
-  title: "Nirmaan '27",
+  metadataBase: new URL(siteUrl),
+  title: { default: seo.title, template: `%s · ${content.event.name}` },
+  description: seo.description,
+  applicationName: content.event.name,
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: brand.ink };
 
 // Runs before first paint so `js:` hidden states never flash visible-then-hidden.
 // Pre-paint: JS flag + device tier, so islands can hide their intro states

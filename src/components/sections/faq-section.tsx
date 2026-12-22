@@ -1,13 +1,14 @@
 import { content } from "@/content";
 import type { FaqCategoryT } from "@/content/schema";
 import { FaqBoard } from "@/components/motion/faq-board";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
 
 const { copy, faq, links } = content;
 const categories: FaqCategoryT[] = ["hackathon", "rounds", "teams", "logistics"];
 
-/** FAQPage structured data (FR-5); "<" escaped so an answer can't close the script tag. */
-const faqJsonLd = JSON.stringify({
+/** FAQPage structured data (FR-5). */
+const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faq.map((f) => ({
@@ -15,7 +16,7 @@ const faqJsonLd = JSON.stringify({
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
-}).replace(/</g, "\\u003c");
+};
 
 /**
  * FAQ (DESIGN §5.11). FaqBoard's server render is also the no-JS version
@@ -24,7 +25,7 @@ const faqJsonLd = JSON.stringify({
 export function FaqSection() {
   return (
     <Section id="faq" surface="paper" node="faq" title={copy.faq.title}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
+      <JsonLd data={faqJsonLd} />
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_20rem]">
         <FaqBoard
           items={faq.map(({ id, category, q, a, unconfirmed }) => ({ id, category, q, a, unconfirmed }))}

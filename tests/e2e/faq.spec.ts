@@ -48,10 +48,9 @@ test("full: filtering animates and settles on the right items", async ({ page })
 
 test("FAQPage JSON-LD lists every question", async ({ request }) => {
   const html = await (await request.get("/")).text();
-  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  expect(block).not.toBeNull();
-  const data = JSON.parse(block?.[1] ?? "{}");
-  expect(data["@type"]).toBe("FAQPage");
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const data = blocks.find((b) => b["@type"] === "FAQPage");
+  expect(data).toBeDefined();
   expect(data.mainEntity).toHaveLength(ids.length);
   expect(data.mainEntity[0].name).toBe(content.faq[0].q);
 });

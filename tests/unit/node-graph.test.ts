@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 import { NodeGraph, withAlpha } from "@/lib/node-graph";
 
 // Minimal 2D context: every call is a no-op, so heap growth comes only from the engine.
@@ -20,8 +22,11 @@ function frames(g: NodeGraph, n: number) {
   }
 }
 
-test("hot loop (step + draw) allocates nothing per frame", { skip: typeof globalThis.gc !== "function" && "needs --expose-gc" }, () => {
-  const gc = globalThis.gc as () => void;
+test("hot loop (step + draw) allocates nothing per frame", () => {
+  // Enabled here, not by CLI flag: `node --test` children don't inherit
+  // --expose-gc, and the test needs its own process to measure only the engine.
+  setFlagsFromString("--expose-gc");
+  const gc = runInNewContext("gc") as () => void;
   const g = new NodeGraph(22, colors);
   g.layout(1440, 900);
   for (let u = 0; u < 5; u++) g.spawn(200 + u * 200, 450); // user nodes + burst packets live
