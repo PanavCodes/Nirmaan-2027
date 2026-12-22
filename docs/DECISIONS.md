@@ -173,6 +173,17 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 ---
 
 ---
+
+### D-028 · 22 Dec 2026 · NirmaanBot request settings differ from CHATBOT §3
+**Why:** `claude-haiku-5-5` returns a 400 for any temperature other than the default, and it thinks before answering, with that thinking counted inside `max_tokens`.
+**Decision:** no temperature; `effort: "low"`; `max_tokens` 1024 instead of 400, so thinking can't cut an answer short (rule 3 of the prompt keeps replies to 1–4 sentences). Bot replies sent back as history may be up to 2,000 characters, since a reply is often longer than the 500 allowed for a question. `{{today}}` moved after the knowledge JSON: before it, the changing time would defeat prompt caching. Added a FORMAT note matching what the UI can render. The nine rules are word for word.
+**Also:** a missing API key counts as switched off (503 → FAQ fallback), so the site can launch before Q12 is answered. Without Upstash or `RATE_LIMIT_SALT`, limits are per server instance and a warning is logged. IPs are only ever used as a salted hash. Unreleased problem statements are never put in the prompt, but once released they appear at the release time without a redeploy, unlike the page (D-023).
+**Rejected:** a different model just to keep temperature; turning thinking off (low effort already skips it on simple questions).
+**Made by:** Claude Opus 5.6 (T-27, user-authorised autonomous run)
+
+---
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

@@ -60,7 +60,7 @@ Target: launch **Sat 28 Dec 2026**; bot + polish by **31 Dec**.
 
 ## Phase 5 — NirmaanBot (Day 8–10: 28–31 Dec)
 
-- [ ] **T-27 Chat API.** `/api/chat` with zod, kill switch, rate limit, knowledge builder, system prompt w/ caching, streaming.
+- [x] **T-27 Chat API.** `/api/chat` with zod, kill switch, rate limit, knowledge builder, system prompt w/ caching, streaming.
 - [ ] **T-28 Chat UI.** Launcher (lazy), panel/sheet, streaming render, suggested chips, PS pre-fill, sessionStorage, errors + FAQ fallback, a11y (focus, Esc, aria-live).
 - [ ] **T-29 Chat evals.** `tests/chat-evals.json` + `scripts/eval-chat.ts`; all 15 pass.
 - [ ] **T-30 Analytics events.** `register_click{location}`, `bot_open`, `bot_message`, `bot_feedback`, `faq_open{id}`.
