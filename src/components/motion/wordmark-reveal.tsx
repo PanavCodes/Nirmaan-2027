@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { ANY_VIEWPORT } from "@/lib/device-tier";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { alreadyInView, EASE_OUT } from "@/lib/motion";
 
@@ -18,7 +19,7 @@ export function WordmarkReveal({ text, className }: { text: string; className?: 
       const el = ref.current;
       if (!el || (tier !== "full" && tier !== "lite") || alreadyInView(el)) return;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(ANY_VIEWPORT, () => {
         const split = SplitText.create(el, { type: "chars,lines", mask: "lines", aria: "none" });
         gsap.from(split.chars, {
           yPercent: 100,

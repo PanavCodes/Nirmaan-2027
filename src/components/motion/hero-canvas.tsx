@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
-import { NodeGraph, withAlpha, type GraphColors } from "@/lib/node-graph";
+import { NodeGraph, USER_LIFE, withAlpha, type GraphColors } from "@/lib/node-graph";
 
 const MAX_DT = 1 / 20; // clamp after jank/tab switches so nothing teleports
 
@@ -26,15 +26,17 @@ function readColors(): GraphColors {
   };
 }
 
-/** Clicks on text, buttons or links are not "empty canvas". */
+/** Text counts as background: on phones it fills most of the hero. */
 function isEmptySpace(target: EventTarget | null) {
-  return !(target instanceof Element && target.closest("a, button, h1, p, li, [data-countdown]"));
+  return !(target instanceof Element && target.closest("a, button"));
 }
 
 /**
  * Hero node-graph canvas (DESIGN §5.2). Decorative (aria-hidden). Full tier:
  * animated with pointer attraction and tap-to-spawn; pauses off-screen (IO)
- * and in hidden tabs. Lite/reduced: one static frame. DPR capped at 2 (lite 1).
+ * and in hidden tabs. Lite: a static frame that runs only while a tapped node is
+ * alive. Reduced: a tapped node appears and goes without movement. DPR capped at
+ * 2 (lite 1).
  * Loaded with next/dynamic `ssr: false` (ARCHITECTURE §6) via HeroCanvasLoader.
  */
 export function HeroCanvas() {
@@ -53,6 +55,8 @@ export function HeroCanvas() {
     let raf = 0;
     let last = 0;
     let visible = true;
+    let runUntil = animate ? Infinity : 0; // lite: set by a tap
+    let clearTimer = 0;
 
     const resize = () => {
       const { width, height } = canvas.getBoundingClientRect();
@@ -75,10 +79,10 @@ export function HeroCanvas() {
       last = now;
       graph.step(dt);
       graph.draw(ctx);
-      raf = requestAnimationFrame(frame);
+      if (now < runUntil) raf = requestAnimationFrame(frame);
     };
     const start = () => {
-      if (!animate || raf || !visible || document.hidden) return;
+      if (performance.now() >= runUntil || raf || !visible || document.hidden) return;
       last = 0;
       raf = requestAnimationFrame(frame);
     };
@@ -90,13 +94,6 @@ export function HeroCanvas() {
     });
     ro.observe(canvas);
     resize();
-
-    if (!animate) {
-      return () => {
-        ro.disconnect();
-        window.clearTimeout(resizeTimer);
-      };
-    }
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -111,7 +108,7 @@ export function HeroCanvas() {
       return [e.clientX - r.left, e.clientY - r.top] as const;
     };
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return; // touch: no hover attraction
+      if (!animate || e.pointerType !== "mouse") return; // touch: no hover attraction
       const [x, y] = local(e);
       graph?.setPointer(x, y);
     };
@@ -120,6 +117,20 @@ export function HeroCanvas() {
       if (!isEmptySpace(e.target)) return;
       const [x, y] = local(e);
       graph?.spawn(x, y);
+      if (tier === "full") return;
+      if (tier === "lite") {
+        runUntil = performance.now() + USER_LIFE * 1000;
+        start();
+      } else {
+        graph?.step(0);
+        graph?.draw(ctx);
+      }
+      // Also covers a lite loop that was cut short by scrolling away.
+      window.clearTimeout(clearTimer);
+      clearTimer = window.setTimeout(() => {
+        graph?.clearUsers();
+        graph?.draw(ctx);
+      }, USER_LIFE * 1000 + 50);
     };
     host.addEventListener("pointermove", onMove, { passive: true });
     host.addEventListener("pointerleave", onLeave);
@@ -131,6 +142,7 @@ export function HeroCanvas() {
       ro.disconnect();
       io.disconnect();
       window.clearTimeout(resizeTimer);
+      window.clearTimeout(clearTimer);
       document.removeEventListener("visibilitychange", onVisibility);
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);

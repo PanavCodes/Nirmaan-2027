@@ -11,7 +11,7 @@
 export type GraphColors = { wire: string; node: string; nodeFill: string; packet: string; trigger: string };
 
 const MAX_USER = 5; // user-spawned trigger nodes (DESIGN §5.2)
-const USER_LIFE = 6; // seconds before a user node is gone
+export const USER_LIFE = 6; // seconds before a user node is gone
 const USER_FADE = 1.2; // seconds of fade-out at the end of its life
 const USER_EDGES = 3; // each user node wires to its 3 nearest nodes
 const ATTRACT_RADIUS = 160; // px
@@ -20,6 +20,7 @@ const NODE_W = 22;
 const NODE_H = 14;
 const SPRITE = 32; // glow sprite size (CSS px)
 const WIRE_ALPHA = 0.22;
+const USER_WIRE_ALPHA = 0.75; // a visitor's own wires must stand out from the background ones
 
 export class NodeGraph {
   readonly baseCount: number;
@@ -194,6 +195,12 @@ export class NodeGraph {
     }
   }
 
+  /** Remove visitor-made nodes at once, for the version that doesn't move. */
+  clearUsers() {
+    this.userBorn.fill(-1);
+    this.pe.fill(-1, this.basePackets);
+  }
+
   /** Advance the simulation by dt seconds. Allocation-free. */
   step(dt: number) {
     this.time += dt;
@@ -274,7 +281,10 @@ export class NodeGraph {
     ctx.stroke();
     for (let e = 0; e < edgeCount; e++) {
       if (!this.edgeAlive(e) || (e < this.baseEdges && this.eGlow[e] < 0.01)) continue;
-      ctx.globalAlpha = (WIRE_ALPHA + this.eGlow[e] * 0.5) * this.edgeFade(e);
+      const user = e >= this.baseEdges;
+      ctx.strokeStyle = user ? this.colors.trigger : this.colors.wire;
+      ctx.lineWidth = user ? 1.5 : 1;
+      ctx.globalAlpha = user ? USER_WIRE_ALPHA * this.edgeFade(e) : WIRE_ALPHA + this.eGlow[e] * 0.5;
       ctx.beginPath();
       this.wirePath(ctx, e);
       ctx.stroke();
@@ -282,6 +292,7 @@ export class NodeGraph {
 
     // Nodes: small rounded "cards" like a workflow editor.
     // Base nodes: one path, one fill, one stroke. User nodes fade individually.
+    ctx.lineWidth = 1;
     ctx.fillStyle = this.colors.nodeFill;
     ctx.strokeStyle = this.colors.node;
     ctx.globalAlpha = 0.9;
@@ -292,6 +303,7 @@ export class NodeGraph {
     ctx.fill();
     ctx.stroke();
     ctx.strokeStyle = this.colors.trigger;
+    ctx.lineWidth = 2;
     for (let u = 0; u < MAX_USER; u++) {
       if (this.userBorn[u] < 0) continue;
       const i = this.baseCount + u;

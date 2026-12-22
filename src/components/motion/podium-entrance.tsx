@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { ANY_VIEWPORT } from "@/lib/device-tier";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { alreadyInView, EASE_OUT, ONCE_ON_ENTER } from "@/lib/motion";
 
@@ -23,7 +24,7 @@ export function PodiumEntrance({ children }: { children: ReactNode }) {
       const sparks = gsap.utils.toArray<HTMLElement>("[data-spark]", root);
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(ANY_VIEWPORT, () => {
         // `from` keeps whatever transform the card already has (tilt state).
         const tl = gsap.timeline({ paused: true });
         const rise = 0.7;

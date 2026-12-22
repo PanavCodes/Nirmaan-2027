@@ -40,6 +40,7 @@
 - T-26b: below-the-fold sections set up in stages (`StagedTier`, D-027). **Never wrap a section that pins** (B-012). Tests acting right after load wait for `html[data-staged]`.
 - T-27: `/api/chat` (`lib/chat/*`, D-028): no key or `CHAT_ENABLED=false` → 503. Tested against a fake model server (`tests/unit/chat.test.ts`), never yet the real model.
 - T-28: `components/chat/*`. Opens from the launcher, any `[data-open-bot]` link, or `openBot({prefill})`; sets `html[data-chat-open]`. Bot unavailable → related FAQs.
+- The user's Windows has animations off, so they get the reduced tier: give them links with `?tier=full` (B-013).
 - Purple theme since D-029: same token names (`signal` = lilac CTA, `blueprint` = violet wires), new values in `tokens.css`, `lib/brand.ts` and `icon.svg`.
 - T-30: `lib/analytics.ts` `track()`; the Vercel script loads only on Vercel. Custom events may need a paid Vercel plan: check when deploying.
 

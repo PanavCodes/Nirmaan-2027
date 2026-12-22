@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { ANY_VIEWPORT } from "@/lib/device-tier";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { alreadyInView, centredPinStart, EASE_OUT } from "@/lib/motion";
 
@@ -63,7 +64,7 @@ export function PipelineRun({ children }: { children: ReactNode }) {
           );
 
       const mm = gsap.matchMedia();
-      mm.add({ horizontal: HORIZONTAL, motion: "(prefers-reduced-motion: no-preference)" }, (ctx) => {
+      mm.add({ horizontal: HORIZONTAL, motion: ANY_VIEWPORT }, (ctx) => {
         const { horizontal, motion } = ctx.conditions ?? {};
         if (!motion) return;
         stages.forEach((_, i) => collapse(i));

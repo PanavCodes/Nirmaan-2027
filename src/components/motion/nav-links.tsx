@@ -65,7 +65,7 @@ export function NavLinks({ links }: { links: readonly NavLink[] }) {
             data-nav-link={l.href}
             aria-current={active === l.href ? "location" : undefined}
             className={clsx(
-              "font-body text-body transition-colors hover:text-text motion-reduce:transition-none",
+              "font-body text-body transition-colors hover:text-text calm:transition-none",
               active === l.href ? "text-text" : "text-muted",
             )}
           >

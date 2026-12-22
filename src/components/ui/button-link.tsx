@@ -7,7 +7,7 @@ type Variant = "primary" | "ghost";
 // No display/size utilities in className overrides: equal-specificity Tailwind
 // classes resolve by stylesheet order, not class order — use the size prop (B-005).
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-body text-body font-medium whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none";
+  "inline-flex items-center justify-center gap-2 rounded-pill font-body text-body font-medium whitespace-nowrap transition-colors duration-200 calm:transition-none";
 
 type Size = "sm" | "md" | "lg";
 const sizes: Record<Size, string> = {

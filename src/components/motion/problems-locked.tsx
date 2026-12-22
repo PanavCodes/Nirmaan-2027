@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { ANY_VIEWPORT } from "@/lib/device-tier";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { alreadyInView, EASE_OUT, ONCE_ON_ENTER } from "@/lib/motion";
 
@@ -64,7 +65,7 @@ export function ProblemsLocked({ children }: { children: ReactNode }) {
       if (tier === "reduced") return cleanup;
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(ANY_VIEWPORT, () => {
         gsap.set(wires, { drawSVG: "0%" });
         gsap.set(cards, { scale: 0.9, autoAlpha: 0 });
         const tl = gsap.timeline({ paused: true });

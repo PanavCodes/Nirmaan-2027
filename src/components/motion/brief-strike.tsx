@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { ANY_VIEWPORT } from "@/lib/device-tier";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { alreadyInView, centredPinStart, EASE_OUT } from "@/lib/motion";
 
@@ -102,7 +103,7 @@ export function BriefStrike({ children }: { children: ReactNode }) {
       // Conditions form: re-runs (reverting the other variant) whenever the
       // viewport crosses 1024px.
       mm.add(
-        { pinned: PINNED, motion: "(prefers-reduced-motion: no-preference)" },
+        { pinned: PINNED, motion: ANY_VIEWPORT },
         (ctx) => {
           const { pinned, motion } = ctx.conditions ?? {};
           if (!motion) return;

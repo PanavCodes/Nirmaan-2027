@@ -131,3 +131,17 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** sections that pin are never staged (D-027). Tests that use an island straight after load wait for `html[data-staged]`.
 **Guard:** smoke spec "nav link scrolls its section into view", which deliberately doesn't wait. A new pinned section must not be wrapped in `<StagedTier>`.
 **Model:** Claude Opus 5.6
+
+### B-013 · 22 Dec 2026 · ui · status: fixed
+**Symptom:** the user opened the review link and saw no animations. `?tier=full` only brought back some of them.
+**Cause:** Windows "Show animations" is off on their computer, so browsers report reduced motion and the site correctly picks the reduced tier. But six islands and some CSS tested `prefers-reduced-motion` a second time, on top of the tier, so the override half worked.
+**Fix:** the tier is the only switch. Islands use `ANY_VIEWPORT` when they need no viewport condition; the CSS media rules skip an explicit full/lite tier; `motion-reduce:` became the `calm:` variant. Default behaviour for reduced-motion visitors is unchanged.
+**Guard:** e2e `reduced-motion.spec.ts` "?tier=full plays everything even when the device asks for less motion". Don't query `prefers-reduced-motion` in an island.
+**Model:** Claude Opus 5.6
+
+### B-014 · 22 Dec 2026 · ui · status: fixed
+**Symptom:** the user couldn't get "click the background to add nodes" any more, and tapping did nothing in Safari on their iPhone.
+**Cause:** three things. The purple theme made a visitor's wires the same dim violet as the background ones. The effect only ran on the full tier, and many phones get lite. Taps on text were ignored, and text covers most of the hero on a phone.
+**Fix:** a visitor's node and wires are bright lilac; taps work on every tier (lite runs the graph only while the node is alive, reduced shows it without movement); only links and buttons are excluded.
+**Guard:** e2e `hero-canvas.spec.ts` "a tap adds a bright node…" on full, lite and reduced. The user confirmed it on an iPhone 18 Pro Max (iOS 27.2, Safari).
+**Model:** Claude Opus 5.6

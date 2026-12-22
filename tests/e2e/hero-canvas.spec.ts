@@ -49,6 +49,32 @@ test.describe("hero canvas", () => {
     expect(measured).toBeGreaterThanOrEqual(50);
   });
 
+  for (const tier of ["full", "lite", "reduced"] as const) {
+    test(`a tap adds a bright node wired to its neighbours, then it goes (${tier})`, async ({ page, isMobile }) => {
+      await page.goto(`/?tier=${tier}`);
+      await expect(page.locator(canvas)).toBeVisible();
+      // Pixels in the accent colour: only a visitor's own nodes and wires use it.
+      const accent = () =>
+        page.locator(canvas).evaluate((c: HTMLCanvasElement) => {
+          const hex = getComputedStyle(document.documentElement).getPropertyValue("--color-signal").trim();
+          const want = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+          const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+          let n = 0;
+          for (let i = 0; i < d.length; i += 4)
+            if (d[i + 3] > 100 && want.every((v, k) => Math.abs(d[i + k] - v) < 14)) n++;
+          return n;
+        });
+      // A few blended pixels (a white packet over a violet wire) can match by chance.
+      expect(await accent()).toBeLessThan(40);
+      // Text counts as background: it covers most of the hero on phones.
+      const intro = page.locator("#top p").nth(1);
+      if (isMobile) await intro.tap();
+      else await intro.click();
+      await expect.poll(accent).toBeGreaterThan(100);
+      await expect.poll(accent, { timeout: 12_000 }).toBeLessThan(40);
+    });
+  }
+
   test("pauses when scrolled off-screen", async ({ page }) => {
     await page.goto("/?tier=full");
     await expect(page.locator(canvas)).toHaveAttribute("data-animated", "");

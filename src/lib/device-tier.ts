@@ -6,6 +6,13 @@
 export type DeviceTier = "full" | "lite" | "reduced";
 
 /**
+ * For gsap.matchMedia() blocks that need no viewport condition. Don't test
+ * prefers-reduced-motion there: the tier already covers it (live changes too),
+ * and a second check makes `?tier=full` only half work.
+ */
+export const ANY_VIEWPORT = "(min-width: 0px)";
+
+/**
  * Browser-only. `?tier=` (CHECKLIST B) or NEXT_PUBLIC_FORCE_TIER (passed in)
  * override. Deliberately self-contained — no imports, no outer variables — so
  * `tierScript()` can serialise this exact function into the pre-paint <head>

@@ -136,7 +136,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - **Countdown:** mono digits `DD : HH : MM : SS` in ink-2 cells; each digit change rolls (translateY -100% with masked overflow, 300ms). Label: `Registrations close in`. Target from content.
 - **Scroll-out:** title scales to 0.92 and fades to 0.4 while canvas parallaxes at 0.5× (full tier only).
 - **Mobile:** canvas at lower node count, title size `clamp`, CTAs stacked full width, countdown 4 small cells.
-- **Reduced/lite:** static canvas frame (drawn once), title shows final state, countdown still ticks (numbers only, no roll).
+- **Reduced/lite:** static canvas frame (drawn once; a tap still adds a node: lite runs the graph for those 6s, reduced shows it without movement), title shows final state, countdown still ticks (numbers only, no roll).
 
 ### 5.3 Ticker
 - Two counter-direction rows of uppercase Clash Display: `NATIONAL-LEVEL ✦ AI & WORKFLOW AUTOMATION ✦ ₹20,000 PRIZE POOL ✦ SOLO OR TEAMS OF 3 ✦ CROSS-COLLEGE TEAMS ✦ FINALE AT MPSTME MUMBAI ✦ 30 JAN 2027 ✦`.

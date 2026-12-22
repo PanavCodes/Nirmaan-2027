@@ -10,6 +10,14 @@
 @custom-variant no-js (&:where(.no-js, .no-js *));
 /* Pre-paint tier from the head script (D-020): layout that only the full tier uses. */
 @custom-variant tier-full (&:where([data-tier="full"], [data-tier="full"] *));
+/* No CSS transitions: reduced motion, unless ?tier= asks for the moving version. */
+@custom-variant calm {
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-tier="full"], [data-tier="lite"]) & {
+      @slot;
+    }
+  }
+}
 
 /*
  * Surfaces: each section sets one, and the contextual colours (text-text,
@@ -162,10 +170,10 @@ html.js[data-tier="full"] [data-hero-title]:not([data-intro]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-pulse] { animation: none; }
-  [data-marquee-track] { animation: none; }
-  [data-marquee-copy="1"] { display: none; }
-  [data-ticker-row="2"] { display: none; }
+  html:not([data-tier="full"], [data-tier="lite"]) [data-pulse] { animation: none; }
+  html:not([data-tier="full"], [data-tier="lite"]) [data-marquee-track] { animation: none; }
+  html:not([data-tier="full"], [data-tier="lite"]) [data-marquee-copy="1"] { display: none; }
+  html:not([data-tier="full"], [data-tier="lite"]) [data-ticker-row="2"] { display: none; }
 }
 html[data-tier="reduced"] [data-marquee-track] { animation: none; }
 html[data-tier="reduced"] [data-marquee-copy="1"] { display: none; }
@@ -221,7 +229,7 @@ html.js[data-boot] [data-boot-line] {
   animation: boot-type 0.16s steps(var(--n, 24)) calc(var(--i, 0) * 0.16s) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  html.js[data-boot] [data-preloader] {
+  html.js[data-boot]:not([data-tier="full"], [data-tier="lite"]) [data-preloader] {
     display: none;
   }
 }

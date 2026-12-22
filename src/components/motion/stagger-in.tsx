@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { ANY_VIEWPORT } from "@/lib/device-tier";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { alreadyInView, EASE_OUT, ONCE_ON_ENTER } from "@/lib/motion";
 
@@ -30,7 +31,7 @@ export function StaggerIn({
       const el = ref.current;
       if (!el || (tier !== "full" && tier !== "lite") || alreadyInView(el)) return;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(ANY_VIEWPORT, () => {
         gsap.from(el.children, {
           y: 12,
           autoAlpha: 0,

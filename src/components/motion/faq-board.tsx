@@ -150,7 +150,7 @@ export function FaqBoard({
                     aria-hidden="true"
                     strokeWidth={1.5}
                     className={clsx(
-                      "size-5 shrink-0 transition-transform duration-300 motion-reduce:transition-none no-js:hidden",
+                      "size-5 shrink-0 transition-transform duration-300 calm:transition-none no-js:hidden",
                       open && "rotate-180",
                     )}
                   />
@@ -164,7 +164,7 @@ export function FaqBoard({
                 // once hydrated, so no-JS readers keep every answer.
                 inert={hydrated && !open}
                 className={clsx(
-                  "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+                  "grid transition-[grid-template-rows,opacity] duration-300 ease-out calm:transition-none",
                   "no-js:grid-rows-[1fr] no-js:opacity-100",
                   open ? "grid-rows-[1fr] opacity-100" : "js:grid-rows-[0fr] js:opacity-0",
                 )}

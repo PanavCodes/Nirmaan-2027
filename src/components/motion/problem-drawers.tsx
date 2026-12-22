@@ -25,7 +25,7 @@ export function ProblemDrawers({ children }: { children: ReactNode }) {
     (_ctx, contextSafe) => {
       const root = ref.current;
       if (!root || !contextSafe) return;
-      const reduced = tier === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = tier === "reduced";
       const from = () =>
         reduced ? { autoAlpha: 0 } : window.matchMedia(SHEET).matches ? { yPercent: 100 } : { xPercent: 100 };
       const duration = reduced ? 0.15 : 0.45;
