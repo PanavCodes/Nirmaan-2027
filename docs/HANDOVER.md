@@ -43,7 +43,7 @@
 - The user's Windows has animations off, so they get the reduced tier: give them links with `?tier=full` (B-013).
 - Countdown = dot clock (D-030): engine in `lib/dot-clock.ts`, tests read its `data-value`.
 - D-031: brief is a tickable list (no pin); partners have logos and `about`; open: finale time (Q19).
-- D-033: `CF_PAGES=1` makes a static export for Cloudflare Pages (no chat endpoint); settings in README. D-034: `WORKERS_CI=1` does the same for a Cloudflare Worker (`wrangler.jsonc`), which needs `NEXT_PUBLIC_SITE_URL` as a build variable.
+- D-033: `CF_PAGES=1` makes a static export for Cloudflare Pages (no chat endpoint); settings in README. D-034: `WORKERS_CI=1` does the same for a Cloudflare Worker (`wrangler.jsonc`), live at sparc.nirmaan27.workers.dev and deployed on every push to `main`; its address is `WORKER_URL` in `lib/site-url.ts`.
 - D-032: hero countdown runs to the problem statement release (Q4 placeholder, unconfirmed), two lines on phones.
 - Purple theme since D-029: same token names (`signal` = lilac CTA, `blueprint` = violet wires), new values in `tokens.css`, `lib/brand.ts` and `icon.svg`.
 - T-30: `lib/analytics.ts` `track()`; the Vercel script loads only on Vercel. Custom events may need a paid Vercel plan: check when deploying.

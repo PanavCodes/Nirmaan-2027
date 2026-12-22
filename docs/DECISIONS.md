@@ -231,7 +231,7 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 ### D-034 · 22 Dec 2026 · The same static build also deploys as a Cloudflare Worker
 **Why:** the user's GitHub import created a Worker, not a Pages project. Without a config file `wrangler deploy` set up the OpenNext adapter by itself and failed on a Worker name that doesn't exist (package name `nirmaan-27`, project `nirmaan-2027`, since renamed `sparc`; the name in the file must match).
 **Decision:** `wrangler.jsonc` describes an assets-only Worker serving `out/` with our 404 page; its presence turns the automatic setup off. `WORKERS_CI=1` (set by Cloudflare) switches on the same static export as `CF_PAGES=1`. No new package. The file has no `pages_build_output_dir`, so it is not a Pages config.
-**Trade-off:** same as D-033. Workers doesn't tell the build its address, so `NEXT_PUBLIC_SITE_URL` must be set as a build variable, or canonical and share links point to localhost.
+**Trade-off:** same as D-033. Workers doesn't tell the build its address, so it is written in `src/lib/site-url.ts` (`WORKER_URL`): change it there, or set the build variable `NEXT_PUBLIC_SITE_URL`, whenever the address changes. Without it, link previews pointed to localhost.
 **Rejected:** the OpenNext adapter, as in D-033.
 **Made by:** Claude Opus 5.6, at the user's request
 
