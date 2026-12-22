@@ -7,31 +7,31 @@
   /* Only our palette exists: stops anyone reaching for Tailwind's red-500 etc. */
   --color-*: initial;
 
-  /* Palette (DESIGN.md §2, exact) */
-  --color-ink: #0b0d12;
-  --color-ink-2: #141823;
-  --color-paper: #f3f0e8;
-  --color-paper-2: #e8e3d6;
-  --color-grid: rgba(46, 91, 255, 0.1);
-  --color-grid-major: rgba(46, 91, 255, 0.2);
-  --color-blueprint: #2e5bff;
-  --color-signal: #ff5a1f;
+  /* Palette (DESIGN.md §2, exact; purple since D-029) */
+  --color-ink: #0f0a1a;
+  --color-ink-2: #1b1330;
+  --color-paper: #f4f0fb;
+  --color-paper-2: #e6def5;
+  --color-grid: rgba(124, 82, 255, 0.1);
+  --color-grid-major: rgba(124, 82, 255, 0.2);
+  --color-blueprint: #6b3df5;
+  --color-signal: #a97bff;
   --color-done: #2fd08a;
-  --color-queued: #8a8f9c;
+  --color-queued: #958da8;
   --color-shebuilds: #e85da8;
-  --color-muted-on-ink: #a3a8b5;
-  --color-muted-on-paper: #5b6070;
+  --color-muted-on-ink: #aea6c2;
+  --color-muted-on-paper: #5f5775;
 
   /*
    * Text-only variants (D-014). The palette above fails WCAG AA as *text* on
-   * some surfaces (e.g. done-green on paper = 1.75:1), so text uses these;
+   * some surfaces (e.g. violet on ink = 3.35:1), so text uses these;
    * fills, glows and canvas keep the originals.
    */
-  --color-blueprint-on-ink: #6b8bff; /* 6.26 on ink, 5.71 on ink-2 */
-  --color-blueprint-on-paper: #2449cc; /* 6.36 on paper, 5.65 on paper-2 */
-  --color-done-on-paper: #0f6a42; /* 5.83 on paper, 5.19 on paper-2 */
-  --color-signal-on-paper: #a93408; /* 5.80 on paper, 5.15 on paper-2 */
-  --color-shebuilds-on-paper: #a62a6a; /* 5.83 on paper, 5.19 on paper-2 */
+  --color-blueprint-on-ink: #a58bff; /* 7.17 on ink, 6.54 on ink-2 */
+  --color-blueprint-on-paper: #5a2bd6; /* 6.80 on paper, 5.86 on paper-2 */
+  --color-done-on-paper: #0f6a42; /* 5.92 on paper, 5.10 on paper-2 */
+  --color-signal-on-paper: #7a22c9; /* 6.45 on paper, 5.56 on paper-2 */
+  --color-shebuilds-on-paper: #a62a6a; /* 5.92 on paper, 5.10 on paper-2 */
 
   /* Fluid type: each scales linearly from a 360px to a 1440px viewport. */
   --text-display-xl: clamp(3.5rem, 1.667rem + 8.148vw, 9rem);

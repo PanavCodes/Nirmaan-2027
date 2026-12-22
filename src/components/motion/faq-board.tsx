@@ -76,6 +76,8 @@ export function FaqBoard({
       if (active && bar) {
         gsap.to(bar, {
           x: active.offsetLeft,
+          // The filters wrap on phones: lift the bar to the active one's row.
+          y: active.offsetTop + active.offsetHeight - (bar.offsetTop + bar.offsetHeight),
           scaleX: active.offsetWidth,
           duration: animate ? 0.35 : 0,
           ease: "power3.out",

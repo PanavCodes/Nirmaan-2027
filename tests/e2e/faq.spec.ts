@@ -54,3 +54,17 @@ test("FAQPage JSON-LD lists every question", async ({ request }) => {
   expect(data.mainEntity).toHaveLength(ids.length);
   expect(data.mainEntity[0].name).toBe(content.faq[0].q);
 });
+
+test("the underline sits under the active filter, also when filters wrap", async ({ page }) => {
+  await page.goto("/?tier=reduced");
+  for (const key of ["logistics", "all"]) {
+    const tab = page.locator(`[data-faq-tab="${key}"]`);
+    await tab.click();
+    await expect
+      .poll(async () => {
+        const [t, u] = await Promise.all([tab.boundingBox(), page.locator("[data-faq-underline]").boundingBox()]);
+        return !!t && !!u && Math.abs(u.x - t.x) < 2 && Math.abs(u.y + u.height - (t.y + t.height)) < 2;
+      })
+      .toBe(true);
+  }
+});

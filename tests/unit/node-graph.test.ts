@@ -12,7 +12,7 @@ const ctx = {
   lineWidth: 1, strokeStyle: "", fillStyle: "", globalAlpha: 1,
 } as unknown as CanvasRenderingContext2D;
 
-const colors = { wire: "#2e5bff", node: "#2e5bff", nodeFill: "#141823", packet: "#f3f0e8", trigger: "#ff5a1f" };
+const colors = { wire: "#6b3df5", node: "#6b3df5", nodeFill: "#1b1330", packet: "#f4f0fb", trigger: "#a97bff" };
 
 function frames(g: NodeGraph, n: number) {
   for (let i = 0; i < n; i++) {
@@ -53,6 +53,6 @@ test("user nodes are capped at 5 and expire after 6s", () => {
 });
 
 test("withAlpha converts hex tokens", () => {
-  assert.equal(withAlpha("#2e5bff", 0.5), "rgba(46, 91, 255, 0.5)");
-  assert.equal(withAlpha(" #FF5A1F", 0), "rgba(255, 90, 31, 0)");
+  assert.equal(withAlpha("#6b3df5", 0.5), "rgba(107, 61, 245, 0.5)");
+  assert.equal(withAlpha(" #A97BFF", 0), "rgba(169, 123, 255, 0)");
 });

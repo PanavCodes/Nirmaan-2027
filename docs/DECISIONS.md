@@ -184,6 +184,15 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 ---
 
 ---
+
+### D-029 · 22 Dec 2026 · Purple theme; the orange accent is gone
+**Why:** the user passed on a friend's review: make the site a bit more purple, and drop the orange button.
+**Decision:** only token values changed, not names or usage: ink and paper are tinted purple, `blueprint` (wires, nodes, grid) goes from blue to violet `#6B3DF5`, and `signal` (register buttons, packets, highlights) from orange to lilac `#A97BFF`. Buttons keep dark text (6.46:1). Every text colour was re-measured: at least 5.1:1 on both light surfaces and 5.5:1 on both dark ones. Green still means "done" and pink is still only for the All-Girls award.
+**Trade-off:** the buttons no longer have a contrasting hue; they stand out by brightness instead.
+**Rejected:** dark violet buttons with white text (on the dark sections they sank into the background: violet on ink is 3.35:1).
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

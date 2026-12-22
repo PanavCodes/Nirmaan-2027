@@ -16,7 +16,7 @@ const sizes: Record<Size, string> = {
   lg: "min-h-16 px-10 font-display text-h3",
 };
 
-// Ink text on signal orange passes AA (6.23:1); orange text on paper would not (D-014).
+// Ink text on the signal fill passes AA (6.46:1); signal text on paper would not (D-014).
 const variants: Record<Variant, string> = {
   primary: "bg-signal text-ink hover:bg-paper",
   ghost: "border border-text/25 text-text hover:border-text/60 hover:bg-text/5",

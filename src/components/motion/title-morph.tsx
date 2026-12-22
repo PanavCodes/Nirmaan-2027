@@ -12,7 +12,7 @@ const FONT_WAIT_MS = 500; // Tiro Devanagari isn't preloaded (T-03); don't wait 
  *   0.0–0.8  निर्माण draws in as a blueprint outline (SVG <text> stroke-dashoffset)
  *   0.75–1.25 the Devanagari layer wipes away (clip-path) while
  *   0.8–1.64 NIRMAAN's letters rise out of a line mask (stagger 0.04)
- *   1.55–1.85 '27 types in, orange caret, caret out by 2.2
+ *   1.55–1.85 '27 types in, signal caret, caret out by 2.2
  * Two stacked layers + clip-path wipe — no glyph-to-glyph morph (scripts differ).
  * The server HTML is the final title; on the full tier a pre-paint CSS rule
  * hides it until this island takes over (`data-intro`), with a 3s failsafe (D-020).

@@ -11,7 +11,7 @@ const SOLID_AFTER = 80; // px (DESIGN §5.1)
  * - `data-scrolled` after 80px → CSS swaps transparent → ink/80 + blur (static).
  * - Hides on scroll down, shows on scroll up (yPercent). Never while the mobile
  *   menu is open or focus is inside the nav; never on the reduced tier.
- * - Progress wire: 2px fill + orange packet at its head, tracking page progress
+ * - Progress wire: 2px fill + signal packet at its head, tracking page progress
  *   directly (scroll-linked feedback, so it runs on every tier).
  */
 export function NavBehaviour() {
