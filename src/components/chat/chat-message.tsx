@@ -2,6 +2,7 @@
 
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 import { parseMarkdown, type Inline } from "@/lib/chat/markdown";
 import type { ChatEntry } from "./use-chat";
 
@@ -67,7 +68,10 @@ function Feedback({ copy }: { copy: MessageCopy }) {
       type="button"
       aria-label={label}
       aria-pressed={vote === value}
-      onClick={() => setVote(value)}
+      onClick={() => {
+        if (vote !== value) track("bot_feedback", { helpful: value === "up" });
+        setVote(value);
+      }}
       className="flex size-8 items-center justify-center rounded-pill text-muted hover:text-text aria-pressed:text-accent"
     >
       <Icon aria-hidden="true" strokeWidth={1.75} className="size-4" />

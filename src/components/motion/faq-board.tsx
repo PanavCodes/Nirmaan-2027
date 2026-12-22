@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
+import { track } from "@/lib/analytics";
 import { Flip, gsap, useGSAP } from "@/lib/gsap";
 import { useClientValue } from "@/lib/use-client-value";
 
@@ -136,7 +137,10 @@ export function FaqBoard({
                   id={`faq-${item.id}-q`}
                   aria-expanded={open}
                   aria-controls={`faq-${item.id}-a`}
-                  onClick={() => setOpenId(open ? null : item.id)}
+                  onClick={() => {
+                    if (!open) track("faq_open", { id: item.id });
+                    setOpenId(open ? null : item.id);
+                  }}
                   className="flex w-full items-center justify-between gap-4 py-5 text-left font-body text-body-l font-medium"
                 >
                   {item.q}

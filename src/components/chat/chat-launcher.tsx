@@ -3,6 +3,7 @@
 import { Workflow } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { scrollToHash, useLenis } from "@/components/motion/smooth-scroll-provider";
+import { track } from "@/lib/analytics";
 import { BOT_OPEN_EVENT, type BotOpenDetail } from "@/lib/bot-events";
 import type { ChatCopy, ChatOpening, ChatPanel } from "./chat-panel";
 
@@ -26,7 +27,8 @@ export function ChatLauncher({ label, copy }: { label: string; copy: ChatCopy })
   const lenis = useLenis();
 
   const show = useCallback(
-    (detail: BotOpenDetail = {}) => {
+    (source: "launcher" | "link" | "problem", detail: BotOpenDetail = {}) => {
+      track("bot_open", { source });
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       loadPanel().then(
         (m) => {
@@ -52,14 +54,14 @@ export function ChatLauncher({ label, copy }: { label: string; copy: ChatCopy })
   }, []);
 
   useEffect(() => {
-    const onOpen = (e: Event) => show((e as CustomEvent<BotOpenDetail>).detail);
+    const onOpen = (e: Event) => show("problem", (e as CustomEvent<BotOpenDetail>).detail);
     // Capture: runs before the smooth-scroll handler, which skips prevented
     // clicks. Without JS (or a modified click) these stay plain #faq links.
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (!(e.target instanceof Element) || !e.target.closest("[data-open-bot]")) return;
       e.preventDefault();
-      show();
+      show("link");
     };
     window.addEventListener(BOT_OPEN_EVENT, onOpen);
     document.addEventListener("click", onClick, true);
@@ -116,7 +118,7 @@ export function ChatLauncher({ label, copy }: { label: string; copy: ChatCopy })
           aria-haspopup="dialog"
           aria-expanded={open}
           data-chat-launcher
-          onClick={() => show()}
+          onClick={() => show("launcher")}
           onPointerEnter={() => void loadPanel().catch(() => {})}
           onFocus={() => void loadPanel().catch(() => {})}
           className="relative flex size-14 items-center justify-center rounded-full border border-paper/20 bg-ink-2 text-paper shadow-lg"

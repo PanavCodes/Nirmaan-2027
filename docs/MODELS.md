@@ -48,6 +48,7 @@ Different models have different strengths and different blind spots. Tracking th
 | 22 Dec 2026 | T-26b performance pass | Claude Opus 5.6 · Claude Code (desktop) | ✅ | First version staged the pinned sections too; the full suite caught a nav click landing in the wrong place (B-012). |
 | 22 Dec 2026 | T-27 chat API | Claude Opus 5.6 · Claude Code (desktop) | ✅ | CHATBOT §3 asked for temperature 0.2, which claude-haiku-5-5 rejects; caught from the API docs before any call (D-028). |
 | 22 Dec 2026 | T-28 chat UI | Claude Opus 5.6 · Claude Code (desktop) | ✅ | Replies are parsed to data, never HTML. Header drops "online" while the FAQ fallback is showing. |
+| 22 Dec 2026 | T-30 analytics events | Claude Opus 5.6 · Claude Code (desktop) | ✅ | Register links stay plain anchors: one capture listener observes them all. |
 
 <!-- | DD Mon | T-xx <name> | <model> · <Claude Code / Codex / Antigravity / Cursor> | ✅/⚠️/❌ | e.g. "needed 2 fixes, see B-003" | -->
 

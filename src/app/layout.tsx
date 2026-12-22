@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Tiro_Devanagari_Hindi } from "next/font/google";
 import localFont from "next/font/local";
@@ -5,6 +6,7 @@ import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider
 import { DeviceTierProvider } from "@/components/providers/device-tier-provider";
 import { CustomCursor } from "@/components/motion/custom-cursor";
 import { Preloader } from "@/components/motion/preloader";
+import { RegisterClicks } from "@/components/motion/register-clicks";
 import { content } from "@/content";
 import { bootScript } from "@/lib/boot";
 import { brand } from "@/lib/brand";
@@ -80,6 +82,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CustomCursor />
           <Preloader lines={content.copy.preloader} />
         </DeviceTierProvider>
+        <RegisterClicks />
+        {/* The script exists only on Vercel; elsewhere it would be a 404. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

@@ -2,14 +2,14 @@
 
 > Rewritten (not appended) at the end of each session via `/handover`. Keep it under ~60 lines.
 
-**Last updated:** 22 Dec 2026 · by: Ayaan + Claude Opus 5.5 (Claude Code)
-**Current phase:** Phase 4 — Launch readiness
-**Next task:** **T-26 SEO & share** (see ROADMAP.md), then T-26b perf pass
+**Last updated:** 22 Dec 2026 · by: Claude Opus 5.6 (Claude Code, autonomous run)
+**Current phase:** Phase 4/5 — built; waiting on accounts, keys and organiser data
+**Next task:** **T-26c Deploy** (needs the user's Vercel account), then run `pnpm eval:chat` once there is an API key (T-29)
 
 ## State of the project
 
-- Planning kit + Next.js app at the repo root. Git `main`, one commit per task (`T-xx: …`); T-01–T-25 done. No Vercel project yet.
-- **Remote:** `origin` = github.com/PanavCodes/Nirmaan-2027 — it is **PUBLIC** and holds `main` through T-25, including `src/fonts/*.woff2` — pushed on the user's say-so despite the font-licence risk (D-015); making it private remains advisable.
+- Planning kit + Next.js app at the repo root. Git `main`, one commit per task (`T-xx: …`); T-01–T-28 and T-30 done; T-29 is written but not run. No Vercel project yet.
+- **Remote:** `origin` = github.com/PanavCodes/Nirmaan-2027 — it is **PUBLIC** and holds `main` through T-25 (**T-26 onwards is committed locally only; ask before pushing**), including `src/fonts/*.woff2` — pushed on the user's say-so despite the font-licence risk (D-015); making it private remains advisable.
 - **Attribution (user's rule, 22 Dec 2026):** PanavCodes must be the repo's only contributor. Commits are authored as `Panav Khungar <230622925+PanavCodes@users.noreply.github.com>` (repo-local git config) with **no `Co-Authored-By` trailer**. History was rewritten and force-pushed to apply this; the pre-rewrite history is in the local branch `backup/pre-author-rewrite` (never push it).
 - User authorised an autonomous run through the ROADMAP ("continue do everything and committing"); stop only for things needing them: Vercel account/domain (T-26c), Anthropic API key (Q12), organiser data (T-31–T-33).
 - Launch target: **28 Dec 2026**. Round 1 opens **1 Jan 2027, 12:00 PM IST**.
@@ -36,19 +36,24 @@
 - T-23: FAQ — one markup for JS/no-JS (`faq-board.tsx`): filters with counts, single-open accordion (grid-rows trick, `inert` when closed), `#faq-<id>` deep links, FAQPage JSON-LD.
 - T-24: final CTA — the button is a plain `target=_blank` link (opens synchronously); `RunWorkflow` animates the 5-node graph on click. Footer wordmark reveal.
 - T-25: preloader = CSS keyframes gated pre-paint by `html[data-boot]` (`lib/boot.ts`, D-025), hero intro waits for `whenBooted()`; custom cursor (native pointer kept); ink↔paper `SectionSeams` (sections must be `position: relative`); mobile `RegisterPill`.
-- `lib/bot-events.ts`: `openBot({prefill})` dispatches `nirmaanbot:open` — the chat widget (T-27) must listen for it and for `[data-open-bot]` links, and set `html[data-chat-open]` while open (hides the register pill). Until then "Ask NirmaanBot" buttons are no-ops.
+- T-26: metadata, share image + apple icon (`next/og`, D-026), Event JSON-LD, robots, sitemap, 404. Site URL from `NEXT_PUBLIC_SITE_URL` (`lib/site-url.ts`).
+- T-26b: below-the-fold sections set up in stages (`StagedTier`, D-027). **Never wrap a section that pins** (B-012). Tests acting right after load wait for `html[data-staged]`.
+- T-27: `/api/chat` (`lib/chat/*`, D-028): no key or `CHAT_ENABLED=false` → 503. Tested against a fake model server (`tests/unit/chat.test.ts`), never yet the real model.
+- T-28: `components/chat/*`. Opens from the launcher, any `[data-open-bot]` link, or `openBot({prefill})`; sets `html[data-chat-open]`. Bot unavailable → related FAQs.
+- T-30: `lib/analytics.ts` `track()`; the Vercel script loads only on Vercel. Custom events may need a paid Vercel plan: check when deploying.
 
 ## What's in progress / half-done
 
-- (nothing)
+- **T-29:** `tests/chat-evals.json` + `pnpm eval:chat` are ready; all 15 must pass before launch. Needs `ANTHROPIC_API_KEY` in `.env.local` (Q12).
+- **T-26b leftovers:** Lighthouse and a real-phone test need the deployed URL.
 
 ## Known problems
 
-- See BUGS.md. **Repo must stay private** (ITF font licence, D-015).
+- See BUGS.md. The repo is public but the font licence (ITF, D-015) forbids redistributing the font files.
+- Initial JS is ~235 KB gzip vs the PRD's 180 KB. Loading some GSAP plugins on demand would cut it, but means editing the protected registration in `lib/gsap.ts`: ask first (D-027).
 - This machine reports `prefers-reduced-motion` → always tier "reduced" here; test motion with `?tier=full` (B-004).
-- Local e2e runs 2 workers: more starves rAF in headless Edge (B-008). Perf numbers only via `pnpm test:perf`. Full suite 157 passed / 21 skipped (viewport-specific), ~4–5 min. Tests that don't test the preloader set `sessionStorage.nirmaanBooted` via `addInitScript`.
-- T-26b to check: LCP with the pre-paint tier + preloader (D-020/D-025).
-- Cosmetic: during the brief/pipeline pins the page wire's spur into that section's node label scrolls away from the (pinned) label. Revisit in T-26b if it reads as a bug.
+- Local e2e runs 2 workers: more starves rAF in headless Edge (B-008). Perf numbers only via `pnpm test:perf`. Full suite 200 passed / 22 skipped (viewport-specific), ~5 min; unit 48. Tests that don't test the preloader set `sessionStorage.nirmaanBooted` via `addInitScript`.
+- Cosmetic: during the brief/pipeline pins the page wire's spur into that section's node label scrolls away from the (pinned) label. Left as is.
 - **Problem statements need a redeploy at release** (1 Jan 2027 12:00 PM IST) — PRD Q16.
 
 ## Waiting on organisers (blocks some tasks, not the build)
@@ -61,6 +66,7 @@
 - Never pass display/size utilities to a component that sets its own (Tailwind order ≠ class order, B-005).
 - Never stack `opacity-*` on `text-muted` (fails AA on paper, B-006).
 - Never put Tailwind `translate-*/rotate-*/scale-*` on an element GSAP animates — GSAP sets `translate: none` (B-010).
+- pnpm refuses packages published in the last day and may add an exception to `pnpm-workspace.yaml` by itself: revert that and pick an older version.
 - Only run tools that are in `node_modules/.bin` — `npx` fetches anything else (B-009).
 - Playwright `evaluate` callbacks can't close over test variables — pass them as arguments.
 - Status/countdown/time-dependent UI must render nothing time-based on the server (`useClientValue`).

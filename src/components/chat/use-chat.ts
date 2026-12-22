@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { searchFaq, type FaqHit } from "@/lib/chat/faq-fallback";
 import {
   MAX_ASSISTANT_CHARS,
@@ -104,6 +105,7 @@ export function useChat({
       setAnnouncement("");
       try {
         const psId = /\bPS-\d{2}\b/.exec(question)?.[0];
+        track("bot_message", { problem: !!psId });
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
