@@ -13,7 +13,7 @@ export const copy = {
     titleWord: "NIRMAAN",
     titleYear: "'27",
     sub: "A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at MPSTME, Mumbai.",
-    ctaRegister: "Register ▶",
+    ctaRegister: "Register",
     ctaBot: "Ask NirmaanBot",
     countdownLabel: "Problem statements release in", // user, 22 Dec 2026 (D-032)
     closedLabel: "Registrations closed",
@@ -82,7 +82,7 @@ export const copy = {
       { href: "#prizes", label: "Prizes" },
       { href: "#faq", label: "FAQ" },
     ],
-    register: "Register ▶",
+    register: "Register",
     menu: "Menu",
     close: "Close menu",
     skip: "Skip to content",
@@ -121,7 +121,7 @@ export const copy = {
     },
     crossCollege: "Cross-college teams ✓",
     anySkill: "Any skill level ✓",
-    conditionTrue: "true → Register ▶",
+    conditionTrue: "true → Register",
     conditionFalse: "false → Ask NirmaanBot",
   },
   partners: { title: "Integrations", coOrganiserLabel: "Co-organiser", partnerLabel: "Partner" },
@@ -178,7 +178,7 @@ export const copy = {
     home: "Back to the homepage",
   },
   preloader: ["> nirmaan.init()", "> loading nodes ........ 12/12", "> connecting wires ..... ok", "> status: ready"], // [DESIGN §4.6]
-  pill: { register: "Register ▶" }, // [DESIGN §5.15]
+  pill: { register: "Register" }, // [DESIGN §5.15]
 
   // [DESIGN §5.14] / [CHATBOT §6]
   bot: {

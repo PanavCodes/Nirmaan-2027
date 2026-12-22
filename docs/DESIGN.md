@@ -122,7 +122,7 @@ Expose via React context; components read it, never sniff themselves.
 Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **reduced/lite**.
 
 ### 5.1 Nav
-- **Layout:** Left: SPARC mark + "NIRMAAN '27" wordmark. Centre (desktop): About · Problems · Timeline · Prizes · FAQ. Right: "Ask NirmaanBot" ghost button + "Register ▶" lilac pill.
+- **Layout:** Left: SPARC mark + "NIRMAAN '27" wordmark. Centre (desktop): About · Problems · Timeline · Prizes · FAQ. Right: "Ask NirmaanBot" ghost button + "Register" lilac pill.
 - Transparent over hero; after 80px scroll, becomes ink at 80% with `backdrop-filter: blur(12px)` (static, not animated).
 - Hides on scroll down, shows on scroll up (translateY).
 - Active section link gets a small blueprint underline that slides between links (FLIP via GSAP).
@@ -130,7 +130,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - **Mobile:** hamburger → full-screen ink overlay; links stagger in as node rows (`01 → About`), close with ×. Focus trapped.
 
 ### 5.2 Hero (`#top`) — dark
-- **Layout:** Full `100svh`. Centre: eyebrow mono `SPARC × SheBuilds present` · title · tagline `Build beyond boundaries.` · sub: `National-level AI & Workflow Automation Hackathon · Online qualifier + on-campus finale at MPSTME, Mumbai` · CTA row (Register ▶ / Ask NirmaanBot) · countdown strip · 3 fact chips (`₹20,000 prize pool` · `Teams of 1–3` · `Open to all colleges`).
+- **Layout:** Full `100svh`. Centre: eyebrow mono `SPARC × SheBuilds present` · title · tagline `Build beyond boundaries.` · sub: `National-level AI & Workflow Automation Hackathon · Online qualifier + on-campus finale at MPSTME, Mumbai` · CTA row (Register / Ask NirmaanBot) · countdown strip · 3 fact chips (`₹20,000 prize pool` · `Teams of 1–3` · `Open to all colleges`).
 - **Background canvas (signature):** Canvas 2D node graph. 14–22 nodes (lite: 8) drift slowly on a blueprint grid; bezier wires connect them; packets (small glowing dots) travel along wires. Near the pointer (≤160px), nodes gently attract and wires brighten. Clicking/tapping empty canvas spawns a new "trigger" node that emits a burst of 3 packets, then fades after 6s (max 5 user nodes). Pauses when hero is off-screen (IntersectionObserver) and when tab hidden. DPR capped at 2 (lite: 1).
 - **Title intro:** "निर्माण" (Tiro Devanagari, huge, blueprint-stroke outline only) draws in with stroke-dashoffset (0.8s) → cross-fades/morphs to "NIRMAAN" (Clash Display) letters rising from masked lines (0.6s, stagger 0.04) → "'27" types in mono with lilac caret. Implement the morph as two stacked SVG/text layers with clip-path wipe — do not attempt glyph-to-glyph MorphSVG (scripts differ).
 - **Countdown:** mono digits `DD:HH:MM:SS` made of dots on a canvas (D-030). Dots move away from the pointer or finger, turn lilac and spring back; a click/tap throws them. A changed digit morphs dot by dot. Label: `Problem statements release in`; target = the release time from content, with the date as text below; the timer disappears at zero (D-032). Max width 56rem.
@@ -187,7 +187,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - **Node label:** `05 · CONDITION · if (you.canBuild)`
 - **Team-size widget:** a 1–3 segmented control (also draggable slider). Selecting 1/2/3 adds/removes avatar nodes connected by wires (spring in). Caption updates: `1 → "Solo? Absolutely allowed."`, `2 → "Duo. Split the build and the pitch."`, `3 → "Full squad. Max team size."`.
 - **Eligibility chips** (stagger in): Undergraduate · Postgraduate · Engineering · Management · Arts, Commerce & Sciences · Law · Medical · Cross-college teams ✓ · Any skill level ✓.
-- **Condition visual:** a diamond `◇` node with two branches: `true → Register ▶` (lilac), `false → Ask NirmaanBot` (ghost).
+- **Condition visual:** a diamond `◇` node with two branches: `true → Register` (lilac), `false → Ask NirmaanBot` (ghost).
 
 ### 5.9 Partners (`#partners`) — ink
 - **Node label:** `06 · INTEGRATIONS · partners`
@@ -222,7 +222,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - Open: scale from launcher origin (0.9→1) + opacity, 250ms. Escape closes, focus returns to launcher.
 
 ### 5.15 Sticky mobile register pill
-Inspired by Wispr's bottom pill: on mobile after the hero, a pill at the bottom: `Register ▶`, without a countdown (D-032). Hides when the final CTA is in view and when the chat is open.
+Inspired by Wispr's bottom pill: on mobile after the hero, a pill at the bottom: `Register`, without a countdown (D-032). Hides when the final CTA is in view and when the chat is open.
 
 ## 6. Imagery & assets to produce
 

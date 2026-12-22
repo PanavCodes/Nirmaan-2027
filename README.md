@@ -53,7 +53,7 @@ Every push to `main` then deploys by itself. With your own domain, also set `NEX
 
 ### As a Worker
 
-`wrangler.jsonc` holds the setup, so keep the default commands (`pnpm run build`, `npx wrangler deploy`). The Worker must be called `sparc-nirmaan`, or change `name` in that file to match. Add two **build** variables: `PNPM_VERSION` = `12.30.1` and `NEXT_PUBLIC_SITE_URL` = the site's full address (without it, share links point to localhost).
+`wrangler.jsonc` holds the setup, so keep the default commands (`pnpm run build`, `npx wrangler deploy`). The Worker must be called `sparc`, or change `name` in that file to match. Add two **build** variables: `PNPM_VERSION` = `12.30.1` and `NEXT_PUBLIC_SITE_URL` = the site's full address (without it, share links point to localhost).
 
 ## Project Structure
 

@@ -2,7 +2,7 @@
   // Cloudflare Workers project connected to this repo: serves the static export
   // from `out/`, no server code (D-034). Without this file `wrangler deploy`
   // sets up a server adapter by itself. `name` must match the dashboard project.
-  "name": "sparc-nirmaan",
+  "name": "sparc",
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./out",
