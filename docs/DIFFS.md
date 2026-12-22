@@ -4,6 +4,7 @@ One row per approved task/commit. Newest at the top. The AI writes the row; the 
 
 | Date | Task | Commit | Files changed | Summary (what + why) | Model | Checklist | Approved |
 |---|---|---|---|---|---|---|---|
+| 22 Dec 2026 | User request | (this commit) | `lib/dot-clock.ts`, `components/motion/dot-clock.tsx` (new), `countdown.tsx`, `hero-canvas.tsx`, `docs/DESIGN.md` §5.2, tests | Countdown digits are dots that scatter from the pointer or finger and spring back (D-030). | Claude Opus 5.6 | A ✅ B ✅ C ✅ | ⬜ |
 | 22 Dec 2026 | Review feedback | (this commit) | `hero-canvas.tsx`, `lib/node-graph.ts`, `docs/DESIGN.md` §5.2, `hero-canvas.spec.ts` | Tapping the hero adds a bright lilac node on every tier, phones included (B-014). | Claude Opus 5.6 | A ✅ B ✅ C ✅ | ⬜ |
 | 22 Dec 2026 | Review feedback | (this commit) | 7 motion islands, `nav-links.tsx`, `button-link.tsx`, `lib/device-tier.ts`, `globals.css`, `reduced-motion.spec.ts` | `?tier=full` now plays every animation on devices that ask for reduced motion (B-013). Default for those visitors unchanged. | Claude Opus 5.6 | A ✅ B ✅ C ✅ | ⬜ |
 | 22 Dec 2026 | Review feedback | (this commit) | `tokens.css`, `lib/brand.ts`, `icon.svg`, `faq-board.tsx`, `docs/DESIGN.md`, tests | Purple theme, no orange (D-029). FAQ filter underline now follows its row when the filters wrap on phones. | Claude Opus 5.6 | A ✅ B ✅ C ✅ | ⬜ |

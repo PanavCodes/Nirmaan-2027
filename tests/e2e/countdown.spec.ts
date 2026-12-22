@@ -1,8 +1,24 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { content } from "@/content";
 
 const deadline = new Date(content.dates.registrationClose.at).getTime();
-const cells = "[data-countdown] .tabular-nums";
+const clock = "[data-dot-clock]";
+
+/** Counts canvas pixels: all drawn ones, and those in the accent colour. */
+const pixels = (page: Page) =>
+  page.locator(`${clock} canvas`).evaluate((c: HTMLCanvasElement) => {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue("--color-signal").trim();
+    const want = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+    let drawn = 0;
+    let accent = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 100) continue;
+      drawn++;
+      if (want.every((v, k) => Math.abs(d[i + k] - v) < 14)) accent++;
+    }
+    return { drawn, accent };
+  });
 
 test("counts down to the IST deadline from content", async ({ page }) => {
   // 1 day, 11h 59m 30s before 21 Jan 2027 23:59 IST.
@@ -10,7 +26,8 @@ test("counts down to the IST deadline from content", async ({ page }) => {
   await page.clock.setFixedTime(deadline - ((24 + 11) * 3600 + 59 * 60 + 30) * 1000);
   await page.goto("/?tier=reduced");
   await expect(page.locator('[data-countdown="running"]')).toBeVisible();
-  await expect(page.locator(cells)).toHaveText(["01", "11", "59", "30"]);
+  await expect(page.locator(clock)).toHaveAttribute("data-value", "01:11:59:30");
+  await expect.poll(async () => (await pixels(page)).drawn).toBeGreaterThan(500);
 });
 
 test("switches to closed state and the timeline CTA at the deadline", async ({ page }) => {
@@ -25,12 +42,45 @@ test("switches to closed state and the timeline CTA at the deadline", async ({ p
   await expect(page.locator("#top").getByRole("link", { name: content.copy.hero.closedCta })).toHaveAttribute("href", "#timeline");
 });
 
-test("full tier rolls digits without breaking the value", async ({ page }) => {
+test("ticks every second on the full tier", async ({ page }) => {
   await page.goto("/?tier=full");
-  const sec = page.locator(cells).nth(3);
-  const first = await sec.textContent();
-  await expect(sec).not.toHaveText(first ?? "", { timeout: 3000 });
-  await expect(sec).toHaveText(/^\d\d$/); // ghost digit cleared after its roll
+  const el = page.locator(clock);
+  await expect(el).toHaveAttribute("data-value", /^\d\d:\d\d:\d\d:\d\d$/);
+  const first = await el.getAttribute("data-value");
+  await expect(el).not.toHaveAttribute("data-value", first ?? "");
+});
+
+for (const tier of ["full", "lite", "reduced"] as const) {
+  test(`dots react to a pointer and recover (${tier})`, async ({ page }) => {
+    await page.goto(`/?tier=${tier}`);
+    await expect.poll(async () => (await pixels(page)).drawn).toBeGreaterThan(500);
+    expect((await pixels(page)).accent).toBe(0);
+    await page.locator(clock).hover();
+    await expect.poll(async () => (await pixels(page)).accent).toBeGreaterThan(20);
+    await page.mouse.move(5, 300);
+    await expect.poll(async () => (await pixels(page)).accent).toBe(0);
+  });
+}
+
+test("a tap scatters the dots, and doesn't add a node behind them", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "touch input");
+  await page.goto("/?tier=lite");
+  await expect.poll(async () => (await pixels(page)).drawn).toBeGreaterThan(500);
+  const frame = () => page.locator("[data-hero-canvas]").evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  const behind = await frame();
+  await page.locator(clock).tap();
+  await expect.poll(async () => (await pixels(page)).accent).toBeGreaterThan(20);
+  await expect.poll(async () => (await pixels(page)).accent).toBe(0);
+  expect(await frame()).toBe(behind);
+});
+
+test("the chat button leaves the numbers and their labels free on phones", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone layout");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?tier=lite");
+  const timer = await page.locator("[data-countdown]").boundingBox();
+  const chat = await page.locator("[data-chat-launcher]").boundingBox();
+  expect(timer!.y + timer!.height).toBeLessThanOrEqual(chat!.y);
 });
 
 test("server HTML has placeholders, never a computed time", async ({ request }) => {

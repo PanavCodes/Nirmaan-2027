@@ -28,7 +28,7 @@ Studied 21 Dec 2026 in a live browser (structure, computed styles, keyframe name
 | Observation | How Nirmaan uses it |
 |---|---|
 | Pure black hero with a **starfield and a planet horizon** rising from the bottom — cinematic, minimal text ("OpenAI Build Week"). | Hero restraint: one big title, lots of negative space, living background (our node graph instead of stars). |
-| Timecode `00:00:00:00` in the hero. | Our mono countdown. |
+| Timecode `00:00:00:00` in the hero. | Our mono countdown; since D-030 also made of dots that scatter from the pointer (own code and numerals). |
 | Two CTAs: primary white pill + secondary dark pill. | Primary orange pill + ghost pill. |
 | **Winners grid** by category with screenshots, project names, builders; **judges grid** with portraits. | v2 (post-30 Jan): winners page + jury section once names are confirmed. |
 | Closing CTA: "What will you build?" | Final CTA: "Don't just imagine solutions. Build them." |

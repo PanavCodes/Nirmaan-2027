@@ -193,6 +193,15 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+
+### D-030 · 22 Dec 2026 · The countdown is an interactive dot-matrix clock
+**Why:** the user asked for the reaction of the timer on openai.com/build-week in place of our digit cells.
+**Decision:** own Canvas 2D engine (`lib/dot-clock.ts`), no new package. Dots are sampled from JetBrains Mono, so the numerals are ours. Each dot is a spring that the pointer pushes away. The loop stops as soon as everything is at rest, so an untouched clock costs a few frames per second at most. The canvas overhangs its box so scattered dots aren't cut off, and `touch-action: pan-y` keeps page scroll native.
+**Rejected:** DOM dots (about 1,700 elements); GSAP per dot (same count of tweens); running the animation all the time.
+**Revisit if:** the hero gets a second heavy canvas.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

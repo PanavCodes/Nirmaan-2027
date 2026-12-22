@@ -6,7 +6,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { hasFinePointer } from "@/lib/motion";
 
 const TARGETS = 'a[href], button, summary, label[for], select, [role="button"], [role="radio"], [role="tab"]';
-const HERO_TEXT = "a, button, h1, p, li, [data-countdown]"; // same as the canvas's "not empty"
+const HERO_TEXT = "a, button, h1, p, li, [data-countdown]"; // keeps the native cursor
 const PAD = 6; // px around a selected element
 const LAG = 0.15; // s (DESIGN §4.4)
 

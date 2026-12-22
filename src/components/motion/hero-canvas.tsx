@@ -26,9 +26,10 @@ function readColors(): GraphColors {
   };
 }
 
-/** Text counts as background: on phones it fills most of the hero. */
+/** Text counts as background: on phones it fills most of the hero.
+ *  The countdown has its own reaction to a tap. */
 function isEmptySpace(target: EventTarget | null) {
-  return !(target instanceof Element && target.closest("a, button"));
+  return !(target instanceof Element && target.closest("a, button, [data-dot-clock]"));
 }
 
 /**
