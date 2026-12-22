@@ -83,7 +83,6 @@ export default function Home() {
       <RegisterPill
         href={links.register}
         target={dates.registrationClose.at}
-        leftLabel={copy.pill.left}
         registerLabel={copy.pill.register}
         newTab={copy.a11y.newTab}
       />

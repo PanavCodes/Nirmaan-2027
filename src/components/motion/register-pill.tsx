@@ -1,6 +1,5 @@
 "use client";
 
-import { Timer } from "lucide-react";
 import { useRef } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -8,28 +7,24 @@ import { useNowSeconds } from "@/lib/use-now";
 
 /**
  * Sticky mobile register pill (DESIGN §5.15): below md, between the end of the
- * hero and the final CTA, `⏱ 31d 06h left · Register ▶` at the bottom. Hidden
- * pill is visibility:hidden (not focusable). Gone once registration closes.
+ * hero and the final CTA, `Register ▶` at the bottom, without a countdown
+ * (D-032). Hidden pill is visibility:hidden (not focusable). Gone once registration closes.
  * Hidden while the chat is open via html[data-chat-open] (globals.css).
  */
 export function RegisterPill({
   href,
   target,
-  leftLabel,
   registerLabel,
   newTab,
 }: {
   href: string;
   target: string;
-  leftLabel: string;
   registerLabel: string;
   newTab: string;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const tier = useDeviceTier();
   const now = useNowSeconds();
-  const end = Math.floor(Date.parse(target) / 1000);
-  const left = now === null ? null : end - now;
 
   useGSAP(
     () => {
@@ -65,9 +60,7 @@ export function RegisterPill({
     { scope: ref, dependencies: [tier], revertOnUpdate: true },
   );
 
-  if (left !== null && left <= 0) return null;
-  const days = left === null ? null : Math.floor(left / 86400);
-  const hours = left === null ? null : Math.floor((left % 86400) / 3600);
+  if (now !== null && now * 1000 >= Date.parse(target)) return null;
 
   return (
     <a
@@ -79,15 +72,6 @@ export function RegisterPill({
       data-register-pill
       className="invisible fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-12 items-center justify-center gap-2 rounded-pill bg-signal px-5 font-body text-body font-medium text-ink shadow-lg md:hidden no-js:hidden"
     >
-      {days !== null && hours !== null && (
-        <>
-          <Timer aria-hidden="true" strokeWidth={1.75} className="size-4" />
-          <span className="font-mono text-mono-s tabular-nums">
-            {days}d {String(hours).padStart(2, "0")}h {leftLabel}
-          </span>
-          <span aria-hidden="true">·</span>
-        </>
-      )}
       <span>{registerLabel}</span>
       <span className="sr-only"> {newTab}</span>
     </a>

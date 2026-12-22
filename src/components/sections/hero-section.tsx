@@ -9,7 +9,7 @@ import { formatMoment } from "@/lib/time";
 
 const { copy, links, dates } = content;
 
-/** Hero (DESIGN §5.2). Canvas (T-12), title intro (T-13); countdown arrives in T-14. */
+/** Hero (DESIGN §5.2). The countdown runs to the problem statement release (D-032). */
 export function HeroSection() {
   return (
     <section
@@ -50,16 +50,24 @@ export function HeroSection() {
 
         <Countdown
           className="mt-10"
-          target={dates.registrationClose.at}
+          target={dates.problemStatementsRelease.at}
           label={copy.hero.countdownLabel}
-          closedLabel={copy.hero.closedLabel}
           units={copy.hero.countdownUnits}
         />
-        {/* The deadline as text: what screen readers and no-JS visitors get. */}
+        {/* The date as text: what screen readers and no-JS visitors get. */}
         <p className="mt-4 font-mono text-mono-s uppercase text-muted" data-countdown-fallback>
-          {copy.meta.deadlineLabel}: {formatMoment(dates.registrationClose)}
-          <Unconfirmed show={dates.registrationClose.unconfirmed} />
+          {copy.meta.releaseLabel}: {formatMoment(dates.problemStatementsRelease)}
+          <Unconfirmed show={dates.problemStatementsRelease.unconfirmed} />
         </p>
+        <DeadlineSwitch
+          target={dates.registrationClose.at}
+          before={null}
+          after={
+            <p className="mt-2 font-mono text-mono-s uppercase text-muted" data-registration-closed>
+              {copy.hero.closedLabel}
+            </p>
+          }
+        />
 
         <ul className="mt-8 flex flex-wrap justify-center gap-2">
           {copy.hero.chips.map((c) => (

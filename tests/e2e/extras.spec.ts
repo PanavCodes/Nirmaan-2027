@@ -104,7 +104,7 @@ test.describe("mobile register pill", () => {
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
     await expect(page.locator("html")).toHaveAttribute("data-staged");
     await expect(pill).toBeHidden();
-    await expect(pill).toContainText(/\d+d \d{2}h left/);
+    await expect(pill).not.toContainText(/\d/); // no registration countdown (D-032)
     await page.locator("#problems").scrollIntoViewIfNeeded();
     await expect(pill).toBeVisible();
     await expect(pill).toHaveAttribute("target", "_blank");

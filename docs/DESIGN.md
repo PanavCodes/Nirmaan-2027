@@ -133,9 +133,9 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - **Layout:** Full `100svh`. Centre: eyebrow mono `SPARC × SheBuilds present` · title · tagline `Build beyond boundaries.` · sub: `National-level AI & Workflow Automation Hackathon · Online qualifier + on-campus finale at MPSTME, Mumbai` · CTA row (Register ▶ / Ask NirmaanBot) · countdown strip · 3 fact chips (`₹20,000 prize pool` · `Teams of 1–3` · `Open to all colleges`).
 - **Background canvas (signature):** Canvas 2D node graph. 14–22 nodes (lite: 8) drift slowly on a blueprint grid; bezier wires connect them; packets (small glowing dots) travel along wires. Near the pointer (≤160px), nodes gently attract and wires brighten. Clicking/tapping empty canvas spawns a new "trigger" node that emits a burst of 3 packets, then fades after 6s (max 5 user nodes). Pauses when hero is off-screen (IntersectionObserver) and when tab hidden. DPR capped at 2 (lite: 1).
 - **Title intro:** "निर्माण" (Tiro Devanagari, huge, blueprint-stroke outline only) draws in with stroke-dashoffset (0.8s) → cross-fades/morphs to "NIRMAAN" (Clash Display) letters rising from masked lines (0.6s, stagger 0.04) → "'27" types in mono with lilac caret. Implement the morph as two stacked SVG/text layers with clip-path wipe — do not attempt glyph-to-glyph MorphSVG (scripts differ).
-- **Countdown:** mono digits `DD:HH:MM:SS` made of dots on a canvas (D-030). Dots move away from the pointer or finger, turn lilac and spring back; a click/tap throws them. A changed digit morphs dot by dot. Label: `Registrations close in`. Target from content.
+- **Countdown:** mono digits `DD:HH:MM:SS` made of dots on a canvas (D-030). Dots move away from the pointer or finger, turn lilac and spring back; a click/tap throws them. A changed digit morphs dot by dot. Label: `Problem statements release in`; target = the release time from content, with the date as text below; the timer disappears at zero (D-032). Max width 56rem.
 - **Scroll-out:** title scales to 0.92 and fades to 0.4 while canvas parallaxes at 0.5× (full tier only).
-- **Mobile:** canvas at lower node count, title size `clamp`, CTAs stacked full width, countdown spans the full width.
+- **Mobile:** canvas at lower node count, title size `clamp`, CTAs stacked full width, countdown on two lines (`DD:HH` over `MM:SS`), narrow enough to stay clear of the chat button.
 - **Lite:** the graph and its white packets keep moving, with 8 nodes and no pointer attraction (B-015).
 - **Reduced:** static canvas frame (a tap still adds a node, without movement).
 - **Reduced/lite:** title shows final state, countdown still ticks (no morph). Lite keeps the dots' reaction to touch; reduced only changes their colour.
@@ -191,7 +191,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 
 ### 5.9 Partners (`#partners`) — ink
 - **Node label:** `06 · INTEGRATIONS · partners`
-- Grid of logo tiles styled as "integrations" (like Zapier's app grid): SheBuilds (co-organiser, larger tile), Notion, Unstop, I-Foc, Dr. Rashel, Zepto. Logos in their own colours on light tiles; hover, focus or a touch screen shows name, role and what they do (D-031).
+- Grid of logo tiles styled as "integrations" (like Zapier's app grid): SheBuilds (co-organiser), Notion, Unstop, I-Foc, Dr. Rashel, Zepto. Logos in their own colours on white tiles; hover, focus or a touch screen splits the tile down the middle: logo left, name, role and what they do right (D-031). Three equal columns, so half a tile fits the text; one column on phones.
 - Without a logo file (Q7): typeset name.
 
 ### 5.10 Venue (`#venue`) — ink-2
@@ -204,6 +204,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - Filter tabs with counts; active tab underline slides (FLIP). Filtering animates items out/in (FLIP).
 - Accordion: one open at a time; content height animated with the CSS `grid-template-rows: 0fr → 1fr` trick (allowed exception) + opacity.
 - "Still stuck?" card: Ask NirmaanBot (opens chat) · Email `sparc.mpstme@outlook.com` · WhatsApp community.
+- "Follow for updates" card below it: LinkedIn · Instagram.
 
 ### 5.12 Final CTA (`#register`) — ink
 - Huge line: *"Don't just imagine solutions. Build them. Automate them."*
@@ -221,7 +222,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - Open: scale from launcher origin (0.9→1) + opacity, 250ms. Escape closes, focus returns to launcher.
 
 ### 5.15 Sticky mobile register pill
-Inspired by Wispr's bottom pill: on mobile after the hero, a pill at the bottom: `⏱ 31d 06h left · Register ▶`. Hides when the final CTA is in view and when the chat is open.
+Inspired by Wispr's bottom pill: on mobile after the hero, a pill at the bottom: `Register ▶`, without a countdown (D-032). Hides when the final CTA is in view and when the chat is open.
 
 ## 6. Imagery & assets to produce
 

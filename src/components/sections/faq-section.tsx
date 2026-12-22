@@ -7,6 +7,12 @@ import { Section } from "@/components/ui/section";
 const { copy, faq, links } = content;
 const categories: FaqCategoryT[] = ["hackathon", "rounds", "teams", "logistics"];
 
+/** Null = no page yet (schema): left out. */
+const socials = [
+  { label: copy.footer.linkedin, href: links.linkedin },
+  { label: copy.footer.instagram, href: links.instagram },
+].flatMap((s) => (s.href ? [{ label: s.label, href: s.href }] : []));
+
 /** FAQPage structured data (FR-5). */
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -37,34 +43,59 @@ export function FaqSection() {
           unconfirmedHint={copy.unconfirmedHint}
         />
 
-        <aside className="h-fit rounded-card border border-text/10 bg-paper-2 p-6" aria-labelledby="faq-stuck">
-          <h3 id="faq-stuck" className="font-display text-h3 font-semibold">
-            {copy.faq.stuckTitle}
-          </h3>
-          <ul className="mt-4 space-y-3 font-body text-body">
-            <li>
-              <a href="#faq" data-open-bot="" className="text-link underline underline-offset-4 hover:no-underline">
-                {copy.faq.stuckBot}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${links.email}`} className="text-link underline underline-offset-4 hover:no-underline">
-                {copy.faq.stuckEmail}: {links.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={links.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link underline underline-offset-4 hover:no-underline"
-              >
-                {copy.faq.stuckWhatsapp}
-                <span className="sr-only"> {copy.a11y.newTab}</span>
-              </a>
-            </li>
-          </ul>
-        </aside>
+        <div className="space-y-6">
+          <aside className="rounded-card border border-text/10 bg-paper-2 p-6" aria-labelledby="faq-stuck">
+            <h3 id="faq-stuck" className="font-display text-h3 font-semibold">
+              {copy.faq.stuckTitle}
+            </h3>
+            <ul className="mt-4 space-y-3 font-body text-body">
+              <li>
+                <a href="#faq" data-open-bot="" className="text-link underline underline-offset-4 hover:no-underline">
+                  {copy.faq.stuckBot}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${links.email}`} className="text-link underline underline-offset-4 hover:no-underline">
+                  {copy.faq.stuckEmail}: {links.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={links.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link underline underline-offset-4 hover:no-underline"
+                >
+                  {copy.faq.stuckWhatsapp}
+                  <span className="sr-only"> {copy.a11y.newTab}</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
+
+          {socials.length > 0 && (
+            <aside className="rounded-card border border-text/10 bg-paper-2 p-6" aria-labelledby="faq-follow">
+              <h3 id="faq-follow" className="font-display text-h3 font-semibold">
+                {copy.faq.followTitle}
+              </h3>
+              <ul className="mt-4 space-y-3 font-body text-body">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline underline-offset-4 hover:no-underline"
+                    >
+                      {s.label}
+                      <span className="sr-only"> {copy.a11y.newTab}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+        </div>
       </div>
     </Section>
   );

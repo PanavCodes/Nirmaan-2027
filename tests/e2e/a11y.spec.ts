@@ -27,9 +27,17 @@ for (const tier of ["reduced", "full"] as const) {
 test("FAQ with an item open has no violations", async ({ page }) => {
   await page.goto("/?tier=reduced");
   await page.locator("[data-faq-item] button[aria-expanded]").first().click();
+  await expect(page.locator("[data-faq-item] button[aria-expanded=true]")).toHaveCount(1);
   // The answer still fades here, as the test device itself allows motion: scan it settled.
+  // Finished by hand: a busy test machine can stop drawing frames, which freezes fades.
   await expect
-    .poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length))
+    .poll(() =>
+      page.evaluate(() => {
+        const running = document.getAnimations().filter((a) => a.playState === "running");
+        running.forEach((a) => a.finish());
+        return running.length;
+      }),
+    )
     .toBe(0);
   expect(await scan(page)).toEqual([]);
 });

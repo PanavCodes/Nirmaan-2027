@@ -12,6 +12,7 @@
   --color-ink-2: #1b1330;
   --color-paper: #f4f0fb;
   --color-paper-2: #e6def5;
+  --color-logo-tile: #ffffff; /* only behind partner logos: some files have a white background */
   --color-grid: rgba(124, 82, 255, 0.1);
   --color-grid-major: rgba(124, 82, 255, 0.2);
   --color-blueprint: #6b3df5;

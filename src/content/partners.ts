@@ -2,10 +2,16 @@ import type { z } from "zod";
 import type { Partner } from "./schema";
 
 // Mirrors docs/CONTENT.md §1, plus the user's changes of 22 Dec 2026 (PRD Q7):
-// Zepto added, logos from each company's own site. `about` says what the
-// company does, in the words of its own site; missing = not known yet (Q17).
+// Zepto added, logos from each company's own site (SheBuilds and I-Foc: files
+// from the user). `about` says what the company does, in the words of its own
+// site or logo.
 export const partners = [
-  { name: "SheBuilds", role: "co-organiser", about: "Gives the prize for the best all-girls team." },
+  {
+    name: "SheBuilds",
+    role: "co-organiser",
+    about: "Gives the prize for the best all-girls team.",
+    logo: { src: "/logos/shebuilds.webp", width: 403, height: 258 },
+  },
   {
     name: "Notion",
     role: "partner",
@@ -18,7 +24,12 @@ export const partners = [
     about: "Student competitions and hackathons. Registrations run here.",
     logo: { src: "/logos/unstop.svg", width: 2000, height: 796 },
   },
-  { name: "I-Foc", role: "partner" },
+  {
+    name: "I-Foc",
+    role: "partner",
+    about: "Complete bath & wellness.",
+    logo: { src: "/logos/i-foc.webp", width: 212, height: 91 },
+  },
   {
     name: "Dr. Rashel",
     role: "partner",

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { content } from "@/content";
 
+const release = new Date(content.dates.problemStatementsRelease.at).getTime();
 const deadline = new Date(content.dates.registrationClose.at).getTime();
 const clock = "[data-dot-clock]";
 
@@ -20,24 +21,33 @@ const pixels = (page: Page) =>
     return { drawn, accent };
   });
 
-test("counts down to the IST deadline from content", async ({ page }) => {
-  // 1 day, 11h 59m 30s before 21 Jan 2027 23:59 IST.
+test("counts down to the problem statement release from content", async ({ page }) => {
+  // 1 day, 11h 59m 30s before 1 Jan 2027 12:00 IST.
   // Frozen clock: a slow load under parallel runs can't drift the seconds.
-  await page.clock.setFixedTime(deadline - ((24 + 11) * 3600 + 59 * 60 + 30) * 1000);
+  await page.clock.setFixedTime(release - ((24 + 11) * 3600 + 59 * 60 + 30) * 1000);
   await page.goto("/?tier=reduced");
-  await expect(page.locator('[data-countdown="running"]')).toBeVisible();
+  await expect(page.locator('[data-countdown="running"]')).toContainText(content.copy.hero.countdownLabel);
   await expect(page.locator(clock)).toHaveAttribute("data-value", "01:11:59:30");
   await expect.poll(async () => (await pixels(page)).drawn).toBeGreaterThan(500);
 });
 
-test("switches to closed state and the timeline CTA at the deadline", async ({ page }) => {
+test("the timer goes away at the release; registration stays open", async ({ page }) => {
+  await page.clock.install({ time: release - 60_000 });
+  await page.goto("/?tier=reduced");
+  await expect(page.locator('[data-countdown="running"]')).toBeVisible();
+  await page.clock.fastForward(65_000);
+  await expect(page.locator("[data-countdown]")).toHaveCount(0);
+  await expect(page.locator('[data-register="hero"]')).toBeVisible();
+  await expect(page.locator("[data-registration-closed]")).toHaveCount(0);
+});
+
+test("switches to closed state and the timeline CTA at the registration deadline", async ({ page }) => {
   // A minute of headroom so a slow load never crosses the deadline early.
   await page.clock.install({ time: deadline - 60_000 });
   await page.goto("/?tier=reduced");
-  await expect(page.locator('[data-countdown="running"]')).toBeVisible();
   await expect(page.locator('[data-register="hero"]')).toBeVisible();
   await page.clock.fastForward(65_000);
-  await expect(page.locator('[data-countdown="closed"]')).toHaveText(content.copy.hero.closedLabel);
+  await expect(page.locator("[data-registration-closed]")).toHaveText(content.copy.hero.closedLabel);
   await expect(page.locator('[data-register="hero"]')).toHaveCount(0);
   await expect(page.locator("#top").getByRole("link", { name: content.copy.hero.closedCta })).toHaveAttribute("href", "#timeline");
 });
@@ -101,13 +111,24 @@ test("a tap scatters the dots, and doesn't add a node behind them", async ({ pag
   await expect.poll(nodePixels).toBeGreaterThan(100);
 });
 
-test("the chat button leaves the numbers and their labels free on phones", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "phone layout");
-  await page.setViewportSize({ width: 390, height: 844 });
+test("big digits: one line on wide screens, two on phones", async ({ page, isMobile }) => {
   await page.goto("/?tier=lite");
-  const timer = await page.locator("[data-countdown]").boundingBox();
-  const chat = await page.locator("[data-chat-launcher]").boundingBox();
-  expect(timer!.y + timer!.height).toBeLessThanOrEqual(chat!.y);
+  const box = await page.locator(clock).boundingBox();
+  const digit = isMobile ? (box!.height * 15) / 38 : box!.height;
+  expect(digit).toBeGreaterThan(isMobile ? 55 : 110); // was 43 and 76 before D-032
+  await expect(page.locator("[data-countdown] :text-is('Sec'):visible")).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("the chat button leaves the numbers and their labels free", async ({ page, isMobile }) => {
+  for (const width of isMobile ? [360, 390, 440] : [1024, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/?tier=lite");
+    const timer = await page.locator("[data-countdown]").boundingBox();
+    const chat = await page.locator("[data-chat-launcher]").boundingBox();
+    // Beside it, not under it: so it stays free at every scroll position.
+    expect(timer!.x + timer!.width, `${width}px`).toBeLessThanOrEqual(chat!.x);
+  }
 });
 
 test("server HTML has placeholders, never a computed time", async ({ request }) => {
@@ -118,10 +139,10 @@ test("server HTML has placeholders, never a computed time", async ({ request }) 
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("shows the deadline sentence, hides the empty timer", async ({ page }) => {
+  test("shows the release date sentence, hides the empty timer", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("[data-countdown]")).toBeHidden();
-    await expect(page.locator("[data-countdown-fallback]")).toContainText("21 Jan 2027");
+    await expect(page.locator("[data-countdown-fallback]")).toContainText("1 Jan 2027, 12:00 PM");
     await expect(page.locator("[data-countdown-fallback]")).toContainText("IST");
   });
 });

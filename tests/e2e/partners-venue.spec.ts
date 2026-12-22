@@ -8,6 +8,8 @@ test("partners: every logo file loads, others are typeset", async ({ page }) => 
   for (const p of content.partners) {
     await page.locator(tile(p.name)).scrollIntoViewIfNeeded();
     const img = page.locator(`${tile(p.name)} img`);
+    // White like the background inside the I-Foc file, so no box shows around it.
+    await expect(page.locator(tile(p.name))).toHaveCSS("background-color", "rgb(255, 255, 255)");
     if (p.logo) await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     else await expect(img).toHaveCount(0);
   }
@@ -28,6 +30,28 @@ test("partners: hover and keyboard focus show who they are and what they do", as
   await page.keyboard.press("Tab"); // keyboard mode, so focus counts as visible
   await page.locator(tile("Notion")).focus();
   await expect(page.locator(`${tile("Notion")} [data-partner-about]`)).toHaveCSS("opacity", "1");
+});
+
+test("partners: an open tile is split left and right, and the logo stays clear of the text", async ({ page, isMobile }) => {
+  await page.goto("/?tier=reduced");
+  for (const width of isMobile ? [360, 440] : [768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const p of content.partners) {
+      const box = page.locator(tile(p.name));
+      await box.scrollIntoViewIfNeeded();
+      if (!isMobile) await box.hover();
+      const about = box.locator("[data-partner-about]");
+      await expect
+        .poll(async () => {
+          const [t, a, logo] = await Promise.all([box.boundingBox(), about.boundingBox(), box.locator("img").boundingBox()]);
+          if (!t || !a || !logo) return "missing";
+          if (Math.abs(a.height - t.height) > 1 || Math.abs(a.x - (t.x + t.width / 2)) > 1) return "not split in half";
+          return logo.x >= t.x && logo.x + logo.width <= a.x ? "ok" : "logo overlaps";
+        }, `${p.name} at ${width}px`)
+        .toBe("ok");
+      expect(await about.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
+    }
+  }
 });
 
 test("partners: descriptions fit their tile; touch screens show them without hover", async ({ page, isMobile }) => {

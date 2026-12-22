@@ -211,6 +211,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+### D-032 · 22 Dec 2026 · The countdown runs to the problem statement release, and is bigger
+**Why:** the user asked for a bigger timer, not for registration closing but for the problem statement release.
+**Decision:** the hero counts to `dates.problemStatementsRelease` (still the Q4 placeholder, shown as "to be confirmed") and disappears at zero. It is about 1.5× bigger; on phones the only way to do that is two lines, kept narrow enough to clear the chat button. The mobile register pill lost its "29d left" for the same reason. The registration deadline stays as text in the timeline and the final CTA, and still switches the hero button to "View timeline". This replaces the target in PRD FR-1 (human-owned, see Q17).
+**Performance:** the bigger canvas cost frames, so a tick now repaints only the digits that change.
+**Rejected:** an "out now" message at zero: statements only appear after a rebuild (D-023), so it could be untrue.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

@@ -8,27 +8,24 @@ const { copy, partners } = content;
 
 /**
  * Partners as an "integrations" grid (DESIGN §5.9). Logos keep their own
- * colours, so they sit on a light tile; without a logo file the name is typeset.
- * Hover or focus slides up who they are and what they do; touch screens show it
- * all the time. Transform/opacity only.
+ * colours, so they sit on a white tile (one of them has a white background); without a logo file the name is typeset.
+ * Hover or focus splits the tile: the logo moves left and who they are slides in
+ * from the right; touch screens always show both. Transform/opacity only.
  */
 export function PartnersSection() {
   return (
     <Section id="partners" surface="ink" node="partners" title={copy.partners.title}>
-      <StaggerIn className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-12" each={0.06}>
-        {partners.map((p, i) => {
+      <StaggerIn className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3" each={0.06}>
+        {partners.map((p) => {
           const lead = p.role === "co-organiser";
           return (
             <li
               key={p.name}
               data-partner={p.name}
               tabIndex={0}
-              className={clsx(
-                "surface-paper group relative flex h-60 flex-col md:h-52 overflow-hidden rounded-node",
-                lead ? "col-span-2 md:col-span-6" : i < 3 ? "md:col-span-3" : "last:col-span-2 md:col-span-4 md:last:col-span-4",
-              )}
+              className="surface-paper bg-logo-tile! group relative h-44 overflow-hidden rounded-node md:h-52"
             >
-              <div className="flex h-full items-center justify-center px-6 transition-transform duration-300 ease-out group-hover:-translate-y-14 group-focus-visible:-translate-y-14 calm:transition-none max-md:[@media(hover:none)]:-translate-y-18 md:[@media(hover:none)]:-translate-y-14">
+              <div className="flex h-full items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-x-1/4 group-focus-visible:-translate-x-1/4 calm:transition-none [@media(hover:none)]:-translate-x-1/4">
                 {p.logo ? (
                   <Image
                     src={p.logo.src}
@@ -36,7 +33,7 @@ export function PartnersSection() {
                     height={p.logo.height}
                     alt=""
                     unoptimized
-                    className="h-auto max-h-14 w-auto max-w-[min(100%,10rem)] object-contain"
+                    className={clsx("h-auto w-auto max-w-[min(40%,10rem)] object-contain", lead ? "max-h-20" : "max-h-16")}
                   />
                 ) : (
                   <span
@@ -49,7 +46,7 @@ export function PartnersSection() {
               </div>
               <div
                 data-partner-about
-                className="surface-ink-2 absolute inset-x-0 bottom-0 flex h-36 translate-y-full flex-col justify-center px-4 opacity-0 transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 calm:transition-none md:h-28 md:px-5 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"
+                className="surface-ink-2 absolute inset-y-0 right-0 flex w-1/2 translate-x-full flex-col justify-center px-4 opacity-0 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 calm:transition-none xl:px-5 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
               >
                 <p className="font-display text-body font-semibold">{p.name}</p>
                 <p className="font-mono text-mono-s uppercase text-link">

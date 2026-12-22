@@ -46,6 +46,18 @@ test("full: filtering animates and settles on the right items", async ({ page })
   for (const f of rounds) await expect(page.locator(item(f.id))).toHaveCSS("opacity", "1");
 });
 
+test("follow links sit below the Still stuck card, LinkedIn first", async ({ page }) => {
+  await page.goto("/?tier=reduced");
+  const stuck = page.getByRole("complementary", { name: content.copy.faq.stuckTitle });
+  const follow = page.getByRole("complementary", { name: content.copy.faq.followTitle });
+  const [s, f] = [await stuck.boundingBox(), await follow.boundingBox()];
+  expect(f!.y).toBeGreaterThan(s!.y + s!.height);
+  expect(f!.x).toBe(s!.x);
+  await expect(follow.getByRole("link")).toHaveText([/LinkedIn/, /Instagram/]);
+  await expect(follow.getByRole("link").first()).toHaveAttribute("href", content.links.linkedin!);
+  await expect(follow.getByRole("link").last()).toHaveAttribute("href", content.links.instagram!);
+});
+
 test("FAQPage JSON-LD lists every question", async ({ request }) => {
   const html = await (await request.get("/")).text();
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

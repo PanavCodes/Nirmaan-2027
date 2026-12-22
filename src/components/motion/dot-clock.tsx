@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
-import { BLEED, DOT_ROWS, DotClock as Engine, makeMasks, totalCols } from "@/lib/dot-clock";
+import { BLEED, DotClock as Engine, makeMasks, stack, totalCols, totalRows } from "@/lib/dot-clock";
 
 const MAX_DT = 1 / 40; // keeps the springs stable after jank
+const PHONE = "(width < 40rem)"; // same as max-sm: below
 
 /**
  * The hero countdown's digits as dots that scatter from the pointer or finger
  * and spring back; a press throws them (D-030). The loop only runs while
  * something moves. Full: digits morph. Lite: digits switch, dots still react.
  * Reduced: nothing moves, dots near the pointer only change colour.
- * Decorative: the deadline sentence next to it carries the information.
+ * Phones get two lines (DD:HH over MM:SS), so the digits can be bigger.
+ * Decorative: the sentence next to it carries the information.
  */
 export function DotClock({ text }: { text: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -20,7 +22,6 @@ export function DotClock({ text }: { text: string }) {
   const tier = useDeviceTier();
   // Only the shape matters for the layout ("00:00:00:00"), not the time.
   const shape = text.replace(/[^:]/g, "0");
-  const cols = totalCols(shape);
 
   useEffect(() => {
     latest.current = text;
@@ -43,6 +44,8 @@ export function DotClock({ text }: { text: string }) {
     let visible = true;
     let gone = false;
     let builtFor = 0; // box width the clock was last built for
+    const phone = window.matchMedia(PHONE);
+    let lines = (t: string) => t;
 
     const frame = (now: number) => {
       raf = 0;
@@ -62,12 +65,13 @@ export function DotClock({ text }: { text: string }) {
       const width = box.clientWidth;
       if (!width || !masks) return;
       builtFor = width;
-      clock = new Engine(shape, width, masks, tier !== "reduced");
+      lines = phone.matches ? stack : (t) => t;
+      clock = new Engine(lines(shape), width, masks, tier !== "reduced");
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(clock.width * dpr);
       canvas.height = Math.round(clock.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      clock.setText(latest.current, false);
+      clock.setText(lines(latest.current), false);
       clock.draw(ctx, color, accent);
     };
 
@@ -83,7 +87,7 @@ export function DotClock({ text }: { text: string }) {
 
     engine.current = {
       set: (next) => {
-        clock?.setText(next, tier === "full" && visible && !document.hidden);
+        clock?.setText(lines(next), tier === "full" && visible && !document.hidden);
         wake();
       },
     };
@@ -141,16 +145,29 @@ export function DotClock({ text }: { text: string }) {
 
   // The box has the digits' size from the server render on (no layout shift);
   // the canvas overhangs it so scattered dots aren't cut off.
+  const two = stack(shape);
+  const size = {
+    "--c1": totalCols(shape),
+    "--r1": totalRows(shape),
+    "--c2": totalCols(two),
+    "--r2": totalRows(two),
+    aspectRatio: "var(--cols) / var(--rows)",
+  } as CSSProperties;
   return (
-    <div data-dot-clock data-value={text} className="relative w-full" style={{ aspectRatio: `${cols} / ${DOT_ROWS}` }}>
+    <div
+      data-dot-clock
+      data-value={text}
+      className="relative w-full [--cols:var(--c1)] [--rows:var(--r1)] max-sm:[--cols:var(--c2)] max-sm:[--rows:var(--r2)]"
+      style={size}
+    >
       <canvas
         ref={ref}
         className="absolute max-w-none touch-pan-y font-mono text-text"
         style={{
-          left: `${(-BLEED / cols) * 100}%`,
-          top: `${(-BLEED / DOT_ROWS) * 100}%`,
-          width: `${((cols + BLEED * 2) / cols) * 100}%`,
-          height: `${((DOT_ROWS + BLEED * 2) / DOT_ROWS) * 100}%`,
+          left: `calc(${-BLEED} / var(--cols) * 100%)`,
+          top: `calc(${-BLEED} / var(--rows) * 100%)`,
+          width: `calc((var(--cols) + ${BLEED * 2}) / var(--cols) * 100%)`,
+          height: `calc((var(--rows) + ${BLEED * 2}) / var(--rows) * 100%)`,
         }}
       />
     </div>

@@ -15,7 +15,7 @@ export const copy = {
     sub: "A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at MPSTME, Mumbai.",
     ctaRegister: "Register ▶",
     ctaBot: "Ask NirmaanBot",
-    countdownLabel: "Registrations close in",
+    countdownLabel: "Problem statements release in", // user, 22 Dec 2026 (D-032)
     closedLabel: "Registrations closed",
     closedCta: "View timeline",
     countdownUnits: { days: "Days", hours: "Hrs", minutes: "Min", seconds: "Sec" }, // [DESIGN §5.2]
@@ -145,6 +145,7 @@ export const copy = {
     stuckBot: "Ask NirmaanBot",
     stuckEmail: "Email us",
     stuckWhatsapp: "WhatsApp community",
+    followTitle: "Follow for updates", // user, 22 Dec 2026
   },
   ticker: {
     // Facts (₹ total, team max, finale date) are filled from content at render time.
@@ -163,6 +164,7 @@ export const copy = {
   nodeRanIn: "ran in",
   meta: {
     deadlineLabel: "Registration closes",
+    releaseLabel: "Problem statements release",
     feeLabel: "registration fee",
     teamsLabel: "Teams of",
     soloAllowed: "Solo allowed",
@@ -176,7 +178,7 @@ export const copy = {
     home: "Back to the homepage",
   },
   preloader: ["> nirmaan.init()", "> loading nodes ........ 12/12", "> connecting wires ..... ok", "> status: ready"], // [DESIGN §4.6]
-  pill: { left: "left", register: "Register ▶" }, // [DESIGN §5.15]
+  pill: { register: "Register ▶" }, // [DESIGN §5.15]
 
   // [DESIGN §5.14] / [CHATBOT §6]
   bot: {
