@@ -24,9 +24,9 @@ export const prizes = {
     },
     {
       id: "industry-connect",
-      title: "Industry Connect",
+      title: "Internship opportunities",
       description:
-        "Businesses that find a team's automation useful can reach out directly for interview or internship opportunities (Pre-Placement Interviews), including I-Foc.",
+        "Businesses that find a team's automation useful can reach out directly for interview or internship opportunities (Pre-Placement Interviews).",
       accent: "blueprint",
     },
     {

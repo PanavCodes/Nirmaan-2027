@@ -36,6 +36,7 @@ export const copy = {
       "Repeat tomorrow",
     ],
     manualTitle: "manual_process.todo", // [DESIGN §5.4]
+    hint: "Tick them off yourself, or press the button and let the workflow do it.", // [DESIGN §5.4]
     counterLabel: "Manual steps", // [DESIGN §5.4]
     collapsedNode: "⚙ Your workflow — runs itself.",
     paragraphExtra:
@@ -123,7 +124,7 @@ export const copy = {
     conditionTrue: "true → Register ▶",
     conditionFalse: "false → Ask NirmaanBot",
   },
-  partners: { title: "Integrations", connected: "connected ✓", coOrganiserLabel: "Co-organiser" },
+  partners: { title: "Integrations", coOrganiserLabel: "Co-organiser", partnerLabel: "Partner" },
   venue: {
     title: "Grand Finale",
     openMaps: "Open in Google Maps",

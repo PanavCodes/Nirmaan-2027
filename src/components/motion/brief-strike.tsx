@@ -1,193 +1,117 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDeviceTier } from "@/components/providers/device-tier-provider";
-import { ANY_VIEWPORT } from "@/lib/device-tier";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { alreadyInView, centredPinStart, EASE_OUT } from "@/lib/motion";
 
-const PINNED = "(min-width: 1024px)";
-
-/** Vertical centre in the card's coordinates — layout only, so transforms
- * from a half-played timeline never skew it on refresh. */
-const mid = (el: HTMLElement) => el.offsetTop + el.offsetHeight / 2;
+const RUN_EVERY_MS = 110; // "run workflow": one step after another
 
 /**
- * The Brief's strike-list (DESIGN §5.4). The server renders the end state —
- * every step struck, counter at 0, the single workflow node shown — which is
- * what reduced motion and no-JS keep. Full/lite reset to the start and play:
- * - full + ≥1024px: section pinned for 150vh, each step strikes (DrawSVG) and
- *   fades to 30% as you scroll, counter ticks N → 0, then the list collapses
- *   into the node and the intro paragraph fades in. Scrubbed, so reversible.
- * - otherwise: no pin; each step strikes as it enters view, the collapse
- *   plays once after the last one.
- * Collapsed steps go to opacity 0 (not visibility hidden) so the list stays
- * in the accessibility tree.
+ * The Brief's to-do list (DESIGN §5.4, D-031): real checkboxes the visitor
+ * ticks. Ticking strikes a step and lowers the counter; the workflow button
+ * ticks whatever is left by itself, which is the event's whole idea. Pressed
+ * again when everything is done, it starts over. The strike-through is CSS on
+ * :checked, so ticking works before hydration and without JS (only the counter
+ * and the button need it).
  */
-export function BriefStrike({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
+export function BriefStrike({
+  steps,
+  title,
+  counterLabel,
+  runLabel,
+  hint,
+}: {
+  steps: readonly string[];
+  title: string;
+  counterLabel: string;
+  runLabel: string;
+  hint: string;
+}) {
+  const [ticked, setTicked] = useState<boolean[]>(() => steps.map(() => false));
+  const timers = useRef<number[]>([]);
   const tier = useDeviceTier();
+  const left = ticked.filter((t) => !t).length;
 
-  useGSAP(
-    () => {
-      const root = ref.current;
-      const section = root?.closest("section");
-      if (!root || !section || (tier !== "full" && tier !== "lite")) return;
-      const steps = gsap.utils.toArray<HTMLElement>("[data-step]", root);
-      const strikes = gsap.utils.toArray<SVGPathElement>("[data-strike]", root);
-      const checks = gsap.utils.toArray<HTMLElement>("[data-check]", root);
-      const count = root.querySelector<HTMLElement>("[data-steps-count]");
-      const list = root.querySelector<HTMLElement>("[data-steps]");
-      const node = root.querySelector<HTMLElement>("[data-brief-node]");
-      const copy = root.querySelector<HTMLElement>("[data-brief-copy]");
-      if (!steps.length || !count || !list || !node || !copy) return;
-      const total = steps.length;
-      const finalCount = count.textContent;
-      const counter = { n: total };
-      const showCount = () => {
-        count.textContent = String(Math.ceil(counter.n - 1e-6));
-      };
+  const stop = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  };
+  useEffect(() => stop, []);
 
-      // Collapse target: the middle of the list + node block, so the node
-      // ends up centred in the card instead of under an empty list.
-      const middle = () =>
-        (list.offsetTop + node.offsetTop + node.offsetHeight) / 2;
-      const toMiddle = (el: HTMLElement) => middle() - mid(el);
-      const collapse = (tl: gsap.core.Timeline, at: number | string) =>
-        tl
-          .to(
-            steps,
-            {
-              y: (_i: number, el: HTMLElement) => toMiddle(el),
-              scale: 0.4,
-              opacity: 0,
-              duration: 0.8,
-              stagger: { each: 0.03, from: "edges" },
-              ease: "power2.in",
-            },
-            at,
-          )
-          .fromTo(
-            node,
-            { y: () => toMiddle(node), scale: 0.8, autoAlpha: 0 },
-            {
-              y: () => toMiddle(node),
-              scale: 1,
-              autoAlpha: 1,
-              duration: 0.6,
-              ease: EASE_OUT,
-            },
-            ">-0.2",
-          );
+  const set = (i: number, value: boolean) => setTicked((all) => all.map((t, j) => (j === i ? value : t)));
 
-      const reset = () => {
-        gsap.set(strikes, { drawSVG: "0%" });
-        gsap.set(checks, { scale: 0 });
-        gsap.set(node, { autoAlpha: 0 });
-        counter.n = total;
-        showCount();
-      };
-
-      const strike = (tl: gsap.core.Timeline, i: number, at: number | string) =>
-        tl
-          .to(
-            strikes[i],
-            { drawSVG: "100%", duration: 0.5, ease: "power1.inOut" },
-            at,
-          )
-          .to(checks[i], { scale: 1, duration: 0.2, ease: EASE_OUT }, "<0.35")
-          .to(steps[i], { opacity: 0.3, duration: 0.3 }, "<");
-
-      const mm = gsap.matchMedia();
-
-      // Conditions form: re-runs (reverting the other variant) whenever the
-      // viewport crosses 1024px.
-      mm.add(
-        { pinned: PINNED, motion: ANY_VIEWPORT },
-        (ctx) => {
-          const { pinned, motion } = ctx.conditions ?? {};
-          if (!motion) return;
-          reset();
-          if (pinned && tier === "full") {
-            gsap.set(copy, { autoAlpha: 0, y: 16 });
-            const card =
-              root.querySelector<HTMLElement>("[data-brief-card]") ?? list;
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: section,
-                pin: true,
-                anticipatePin: 1,
-                scrub: 0.6,
-                start: centredPinStart(section, card),
-              end: "+=150%",
-                invalidateOnRefresh: true,
-              },
-            });
-            steps.forEach((_, i) => strike(tl, i, i * 0.5));
-            tl.to(
-              counter,
-              {
-                n: 0,
-                duration: total * 0.5,
-                ease: "none",
-                onUpdate: showCount,
-              },
-              0,
-            );
-            collapse(tl, total * 0.5 + 0.2);
-            tl.to(
-              copy,
-              { autoAlpha: 1, y: 0, duration: 0.6, ease: EASE_OUT },
-              ">-0.1",
-            );
-            tl.to({}, { duration: 0.4 }); // short hold on the end state before unpinning
-            // Triggers created before this pin (nav, labels) must refresh after it.
-            ScrollTrigger.sort();
-            ScrollTrigger.refresh();
-            return;
-          }
-
-          let done = 0;
-          const finish = gsap.timeline({ paused: true });
-          collapse(finish, 0);
-          steps.forEach((step, i) => {
-            const run = () => {
-              done += 1;
-              const tl = gsap.timeline();
-              strike(tl, i, 0);
-              gsap.to(counter, {
-                n: total - done,
-                duration: 0.5,
-                ease: "none",
-                overwrite: true,
-                onUpdate: showCount,
-              });
-              if (done === total)
-                tl.call(() => void finish.play(), undefined, "+=0.4");
-            };
-            if (alreadyInView(step)) run();
-            else
-              ScrollTrigger.create({
-                trigger: step,
-                start: "top 80%",
-                once: true,
-                onEnter: run,
-              });
-          });
-        },
-      );
-
-      return () => {
-        mm.revert();
-        count.textContent = finalCount;
-      };
-    },
-    { scope: ref, dependencies: [tier], revertOnUpdate: true },
-  );
+  const run = () => {
+    stop();
+    const again = left === 0;
+    if (tier === "reduced") {
+      setTicked(steps.map(() => !again));
+      return;
+    }
+    const todo = steps.map((_, i) => i).filter((i) => again || !ticked[i]);
+    if (again) setTicked(steps.map(() => false));
+    timers.current = todo.map((i, n) => window.setTimeout(() => set(i, true), (n + (again ? 3 : 0)) * RUN_EVERY_MS));
+  };
 
   return (
-    <div ref={ref} data-brief-strike>
-      {children}
+    <div data-brief-card className="rounded-card border border-text/10 bg-paper-2 p-6 md:p-8">
+      <div className="flex items-baseline justify-between gap-4 border-b border-text/10 pb-4 font-mono text-mono-s uppercase text-muted">
+        <span>{title}</span>
+        <span className="no-js:hidden">
+          {counterLabel} <span data-steps-count>{left}</span>
+        </span>
+      </div>
+      <ul className="mt-3 gap-x-6 lg:grid lg:grid-cols-2" data-steps>
+        {steps.map((step, i) => (
+          <li key={step} data-step>
+            <label className="group flex cursor-pointer items-center gap-3 py-1.5 font-body text-body">
+              <input
+                type="checkbox"
+                checked={ticked[i]}
+                onChange={(e) => {
+                  stop();
+                  set(i, e.target.checked);
+                }}
+                className="peer sr-only"
+              />
+              <span
+                aria-hidden="true"
+                className="relative size-5 shrink-0 rounded-[5px] border border-text/50 transition-colors group-hover:border-blueprint peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-link calm:transition-none"
+              >
+                <span className="absolute inset-[3px] scale-0 rounded-[2px] bg-blueprint transition-transform duration-200 group-has-checked:scale-100 calm:transition-none" />
+              </span>
+              <span className="relative transition-colors duration-300 group-has-checked:text-muted calm:transition-none">
+                {step}
+                {/* Hand-drawn strike; viewBox stretched to the word, so 1 unit ≈ 1px tall. */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 100 4"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-x-[-0.15rem] top-1/2 h-1 w-[calc(100%+0.3rem)] -translate-y-1/2 overflow-visible text-text"
+                >
+                  <path
+                    d="M0 2.6 C 28 1.4, 64 3.2, 100 1.6"
+                    pathLength={1}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeDasharray="1 2"
+                    className="transition-[stroke-dashoffset] duration-300 [stroke-dashoffset:1.01] group-has-checked:[stroke-dashoffset:0] calm:transition-none"
+                  />
+                </svg>
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={run}
+        data-brief-node
+        data-done={left === 0 || undefined}
+        className="mt-5 w-full rounded-node border border-blueprint/40 bg-paper px-4 py-3 text-left font-mono text-body text-link transition-colors hover:border-blueprint data-done:border-blueprint data-done:shadow-[0_0_1.75rem_-0.25rem_color-mix(in_oklab,var(--color-blueprint)_45%,transparent)] calm:transition-none no-js:hidden"
+      >
+        {runLabel}
+      </button>
+      <p className="mt-3 font-body text-body text-muted no-js:hidden">{hint}</p>
     </div>
   );
 }

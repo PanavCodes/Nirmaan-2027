@@ -8,7 +8,7 @@ const { copy, links } = content;
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkCls = "text-link underline-offset-4 hover:underline";
 
-/** Footer (DESIGN §5.13). Socials render only once provided (Q11). */
+/** Footer (DESIGN §5.13). */
 export function Footer() {
   const candidates: { label: string; href: string | null }[] = [
     { label: copy.footer.instagram, href: links.instagram },
@@ -65,9 +65,11 @@ export function Footer() {
         </div>
       </Container>
 
+      {/* The fill (page colour) is painted over the stroke: it hides the font's
+          overlapping inner outlines, which showed as boxes inside each A. */}
       <WordmarkReveal
         text={copy.footer.wordmark}
-        className="select-none text-center font-display text-[22vw] font-bold leading-[0.8] text-transparent [-webkit-text-stroke:1px_var(--color-blueprint-on-ink)]"
+        className="select-none text-center font-display pb-[2vw] text-[17.5vw] font-bold leading-[0.9] tracking-[0.02em] whitespace-nowrap text-ink [-webkit-text-stroke:2px_var(--color-blueprint-on-ink)] [paint-order:stroke_fill]"
       />
     </footer>
   );

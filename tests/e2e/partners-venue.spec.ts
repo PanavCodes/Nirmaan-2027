@@ -1,22 +1,42 @@
 import { expect, test } from "@playwright/test";
+import { content } from "@/content";
 
 const tile = (name: string) => `#partners [data-partner="${name}"]`;
-const colour = (name: string) => `${tile(name)} [aria-hidden="true"]:not(.absolute.right-4)`;
 
-test("partners: monochrome, hover fades in colour + connected", async ({ page, isMobile }) => {
-  test.skip(isMobile, "hover");
+test("partners: every logo file loads, others are typeset", async ({ page }) => {
   await page.goto("/?tier=reduced");
-  const badge = page.locator(`${tile("Notion")} >> text=connected ✓`);
-  await expect(badge).toHaveCSS("opacity", "0");
-  await page.locator(tile("Notion")).hover();
-  await expect(badge).toHaveCSS("opacity", "1");
-  await expect(page.locator(colour("Notion")).first()).toHaveCSS("opacity", "1");
+  for (const p of content.partners) {
+    await page.locator(tile(p.name)).scrollIntoViewIfNeeded();
+    const img = page.locator(`${tile(p.name)} img`);
+    if (p.logo) await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    else await expect(img).toHaveCount(0);
+  }
 });
 
-test("partners: touch screens show the connected state without hover", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "touch");
+test("partners: hover and keyboard focus show who they are and what they do", async ({ page, isMobile }) => {
+  test.skip(isMobile, "hover");
   await page.goto("/?tier=reduced");
-  await expect(page.locator(`${tile("Unstop")} >> text=connected ✓`)).toHaveCSS("opacity", "1");
+  for (const p of content.partners) {
+    const about = page.locator(`${tile(p.name)} [data-partner-about]`);
+    await expect(about).toHaveCSS("opacity", "0");
+    await page.locator(tile(p.name)).hover();
+    await expect(about).toHaveCSS("opacity", "1");
+    await expect(about).toContainText(p.name);
+    if (p.about) await expect(about).toContainText(p.about);
+  }
+  await page.mouse.move(0, 0);
+  await page.keyboard.press("Tab"); // keyboard mode, so focus counts as visible
+  await page.locator(tile("Notion")).focus();
+  await expect(page.locator(`${tile("Notion")} [data-partner-about]`)).toHaveCSS("opacity", "1");
+});
+
+test("partners: descriptions fit their tile; touch screens show them without hover", async ({ page, isMobile }) => {
+  await page.goto("/?tier=reduced");
+  for (const p of content.partners) {
+    const about = page.locator(`${tile(p.name)} [data-partner-about]`);
+    if (isMobile) await expect(about).toHaveCSS("opacity", "1");
+    expect(await about.evaluate((el) => el.scrollHeight - el.clientHeight), p.name).toBeLessThanOrEqual(0);
+  }
 });
 
 test("venue: blueprint map by default; Google map only after a click", async ({ page }) => {

@@ -12,6 +12,6 @@ export const links = {
   maps: "https://www.google.com/maps/search/?api=1&query=MPSTME+NMIMS+Vile+Parle+Mumbai",
   // Same place query as `maps`, in Google's keyless embed form (loaded only on click, D-024).
   mapsEmbed: "https://www.google.com/maps?q=MPSTME+NMIMS+Vile+Parle+Mumbai&output=embed",
-  instagram: null, // Q11
-  linkedin: null, // Q11
+  instagram: "https://www.instagram.com/sparc_mpstme/",
+  linkedin: "https://www.linkedin.com/company/sparc-mpstme",
 } satisfies z.input<typeof Links>;

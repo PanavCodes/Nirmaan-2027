@@ -36,8 +36,8 @@ export const metadata: Metadata = {
 };
 
 // Section order is fixed by PRD §5. Sections below the ticker set up their
-// animations in stages (D-027), except the two that pin: pins add page height,
-// so a nav click before they exist would land in the wrong place. PageWire and
+// animations in stages (D-027), except the one that pins: a pin adds page height,
+// so a nav click before it exists would land in the wrong place. PageWire and
 // SectionSeams measure the sections, so they stay last.
 export default function Home() {
   return (

@@ -53,7 +53,7 @@ Scale (fluid, `clamp`): `display-xl` 56→144px, `display-l` 40→96px, `h2` 32�
 ### Grid, spacing, shape
 
 - 12-column grid, max width 1320px, gutters 24px (16px mobile).
-- Section vertical padding: `clamp(96px, 14vw, 200px)`.
+- Section vertical padding: `clamp(56px, 7vw, 96px)` (D-031; was up to 200px, which left 400px between two sections).
 - Radii: cards 20px, buttons 999px (pills), nodes 14px.
 - Borders: 1px `currentColor` at 15% opacity. Nodes on dark get a 1px blueprint border that brightens when "running".
 - Background: blueprint grid (24px minor / 120px major lines) as a single CSS `background-image` — never DOM lines.
@@ -148,9 +148,9 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 ### 5.4 The Brief (`#about`) — paper
 - **Node label:** `01 · TRIGGER · find_task()`
 - **Layout:** Left column: big statement *"Find a task worth automating, and build a solution that actually delivers."* Right column: a "manual process" card listing 8–10 manual steps with checkboxes: `Open spreadsheet`, `Copy rows`, `Paste into email`, `Chase replies`, `Update tracker`, `Remind again`, `Export report`, `Repeat tomorrow`.
-- **Scrubbed interaction (pinned ~150vh on desktop):** as you scroll, each step gets struck through (SVG line DrawSVG) and fades to 30%; a counter ticks `Manual steps: 10 → 0`; at the end the list collapses (FLIP) into a single glowing node `⚙ Your workflow — runs itself`. Then the paragraph about Nirmaan fades in below: what it is, SPARC + SheBuilds, online qualifier → on-campus finale.
-- **Mobile:** not pinned; each step strikes as it enters view; collapse plays once at the end.
-- **Reduced:** final state (all struck, single node visible) with the full list available as text.
+- **Interaction (D-031):** real checkboxes the visitor ticks: the step is struck through and `Manual steps` counts down. The button `⚙ Your workflow — runs itself` ticks whatever is left, one by one, and starts over when pressed again. Not pinned.
+- **Reduced:** same, without transitions; the button ticks everything at once.
+- **No JS:** steps can be ticked; counter and button hidden.
 
 ### 5.5 Problem Statements (`#problems`) — ink
 - **Node label:** `02 · INPUT · problem_statements[]`
@@ -177,7 +177,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - **Total:** huge `₹20,000` counter (0 → 20,000 over 1.2s, en-IN format) + caption "in cash, plus goodies from Notion & Unstop, certificates and internship opportunities".
 - **Podium:** three cards — 2nd (left, ₹6,000), 1st (centre, raised, ₹11,000), 3rd (right, ₹3,000). Each: "Cash prize + Certificate + Goodies from Unstop/Notion". Entrance: cards rise from below in order 3rd → 2nd → 1st, 1st lands with a small lilac spark burst (6 particles, CSS transforms).
 - Hover: tilt + glare (desktop). Numbers count up on enter.
-- **Special outputs row:** `Best All-Girls Team — in-kind prize from SheBuilds` (pink accent), `Industry Connect — PPIs/internship conversations with partner companies incl. I-Foc`, `Participation certificate for everyone`.
+- **Special outputs row:** `Best All-Girls Team — in-kind prize from SheBuilds` (pink accent), `Internship opportunities — PPIs/internship conversations with companies`, `Participation certificate for everyone`.
 - Footnote: "Prizes and certificates released within 14 days after the event."
 - **Reduced:** final numbers, no tilt.
 
@@ -189,8 +189,8 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 
 ### 5.9 Partners (`#partners`) — ink
 - **Node label:** `06 · INTEGRATIONS · partners`
-- Grid of logo tiles styled as "integrations" (like Zapier's app grid): SheBuilds (co-organiser, larger tile), Notion, Unstop, I-Foc, Dr. Rashel. Monochrome by default; hover reveals brand colour + "connected ✓".
-- Until SVG logos arrive (Q7): typeset wordmarks.
+- Grid of logo tiles styled as "integrations" (like Zapier's app grid): SheBuilds (co-organiser, larger tile), Notion, Unstop, I-Foc, Dr. Rashel, Zepto. Logos in their own colours on light tiles; hover, focus or a touch screen shows name, role and what they do (D-031).
+- Without a logo file (Q7): typeset name.
 
 ### 5.10 Venue (`#venue`) — ink-2
 - **Node label:** `07 · DEPLOY · on_campus`
@@ -210,7 +210,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 
 ### 5.13 Footer — ink
 - SPARC block, email, WhatsApp, Unstop, socials (when provided), "Built by SPARC with ⚙", back-to-top that scrolls with Lenis while the packet "returns" up the nav progress wire.
-- Big outlined "NIRMAAN" wordmark at the bottom, revealed letter by letter as footer enters.
+- Big outlined "NIRMAAN" wordmark at the bottom, always the full word, revealed letter by letter as footer enters.
 
 ### 5.14 NirmaanBot UI
 - Launcher: bottom-right 56px circle (mobile: above the sticky register pill), node glyph with a slow pulse ring; tooltip "Ask about Nirmaan" first visit only.

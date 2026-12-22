@@ -202,6 +202,15 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+
+### D-031 · 22 Dec 2026 · Tickable brief, tighter sections, real partner logos
+**Why:** the user's review: too much empty space, "I should be able to tick", logos with what each partner does instead of "connected", and a cut-off footer name with odd A's.
+**Decision:** the brief is a list of real checkboxes plus a "run" button, and no longer a pinned scroll animation: a scroll that ticks boxes would fight the visitor's own ticks, and the pin and collapse were what left the card empty. Section padding is halved. Partner logos keep their own colours on light tiles (CONSTRAINTS: never recolour). The footer name is sized to fit, and `paint-order: stroke` with a page-coloured fill hides the variable font's overlapping outlines. `Partner` schema: `about` added, `logo` is now `{ src, width, height }`.
+**Trade-off:** one scroll effect less on desktop.
+**Rejected:** guessing the SheBuilds and I-Foc logos (Q18).
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

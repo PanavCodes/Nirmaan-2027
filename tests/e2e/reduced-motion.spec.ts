@@ -47,8 +47,8 @@ test("?tier=full plays everything even when the device asks for less motion", as
   await expect(page.locator("html")).toHaveAttribute("data-staged");
   const marquee = page.locator("[data-marquee-track]").first();
   await expect.poll(() => marquee.evaluate((el) => el.getAnimations()[0]?.playState)).toBe("running");
-  // The brief and the pipeline pin on desktop only.
-  if (!isMobile) await expect(page.locator(".pin-spacer")).toHaveCount(2);
+  // The pipeline pins on desktop only.
+  if (!isMobile) await expect(page.locator(".pin-spacer")).toHaveCount(1);
   // An entrance is waiting for its scroll position instead of being skipped.
   await expect(page.locator('[data-podium="1"]')).toHaveCSS("opacity", "0");
   const chevron = page.locator("#faq svg").first();

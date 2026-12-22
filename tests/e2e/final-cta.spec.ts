@@ -53,6 +53,23 @@ test("footer wordmark reveals and ends as plain text", async ({ page }) => {
   await expect(mark).toHaveText(content.copy.footer.wordmark);
 });
 
+test("footer wordmark fits the screen and links to the socials", async ({ page }) => {
+  await page.goto("/?tier=reduced");
+  const mark = page.locator("[data-footer-wordmark]");
+  await mark.scrollIntoViewIfNeeded();
+  const { left, right, vw } = await mark.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    return { left: r.left, right: r.right, vw: document.documentElement.clientWidth };
+  });
+  expect(left).toBeGreaterThanOrEqual(0);
+  expect(right).toBeLessThanOrEqual(vw);
+  const footer = page.locator("[data-footer]");
+  await expect(footer.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", content.links.instagram ?? "missing");
+  await expect(footer.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", content.links.linkedin ?? "missing");
+});
+
 test("back to top returns to the top through Lenis", async ({ page }) => {
   await page.goto("/?tier=full");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);

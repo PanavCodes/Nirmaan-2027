@@ -109,7 +109,8 @@ export const Partner = z.object({
   name: z.string(),
   role: z.enum(["co-organiser", "partner"]),
   url: z.url().optional(),
-  logo: z.string().optional(),
+  about: z.string().optional(),
+  logo: z.object({ src: z.string().startsWith("/logos/"), width: z.number(), height: z.number() }).optional(),
 });
 
 export const Links = z.object({

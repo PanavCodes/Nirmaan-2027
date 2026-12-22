@@ -70,7 +70,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", marginTop: 44, fontSize: 36 }}>{event.tagline}</div>
           <div style={{ display: "flex", marginTop: 14, fontSize: 25, color: muted }}>{event.type}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20 }}>
           <div style={{ display: "flex" }}>
             {`${formatDateIN(dates.round1Start)} – ${formatDateIN(dates.finale)}`}
           </div>
