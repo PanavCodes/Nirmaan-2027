@@ -132,6 +132,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 ### 5.2 Hero (`#top`) — dark
 - **Layout:** Full `100svh`. Centre: eyebrow mono `SPARC × SheBuilds present` · title · tagline `Build beyond boundaries.` · sub: `National-level AI & Workflow Automation Hackathon · Online qualifier + on-campus finale at MPSTME, Mumbai` · CTA row (Register / Ask NirmaanBot) · countdown strip · 3 fact chips (`₹20,000 prize pool` · `Teams of 1–3` · `Open to all colleges`).
 - **Background canvas (signature):** Canvas 2D node graph. 14–22 nodes (lite: 8) drift slowly on a blueprint grid; bezier wires connect them; packets (small glowing dots) travel along wires. Near the pointer (≤160px), nodes gently attract and wires brighten. Clicking/tapping empty canvas spawns a new "trigger" node that emits a burst of 3 packets, then fades after 6s (max 5 user nodes). Pauses when hero is off-screen (IntersectionObserver) and when tab hidden. DPR capped at 2 (lite: 1).
+- **3D infinity (D-036):** behind the graph, a violet wireframe tube shaped like ∞ turns once every 22s, slower when it faces the viewer. Visitor nodes appear in front of it. Lite: less detail. Devices that can't keep up: lighter, then still. Reduced: still.
 - **Title intro:** "निर्माण" (Tiro Devanagari, huge, blueprint-stroke outline only) draws in with stroke-dashoffset (0.8s) → cross-fades/morphs to "NIRMAAN" (Clash Display) letters rising from masked lines (0.6s, stagger 0.04) → "'27" types in mono with lilac caret. Implement the morph as two stacked SVG/text layers with clip-path wipe — do not attempt glyph-to-glyph MorphSVG (scripts differ).
 - **Countdown:** mono digits `DD:HH:MM:SS` made of dots on a canvas (D-030). Dots move away from the pointer or finger, turn lilac and spring back; a click/tap throws them. A changed digit morphs dot by dot. Label: `Problem statements release in`; target = the release time from content, with the date as text below; the timer disappears at zero (D-032). Max width 56rem.
 - **Scroll-out:** title scales to 0.92 and fades to 0.4 while canvas parallaxes at 0.5× (full tier only).
@@ -166,7 +167,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - **Layout (desktop):** horizontal pipeline, **pinned and scrubbed horizontally** across ~250vh: five stage nodes connected by a thick wire:
   1. `Registrations open` — now
   2. `Round 1 · Online Qualifier` — 1 Jan, 12:00 PM → 23 Jan, 11:59 PM IST — "Submit a presentation in the organisers' format + a video demo of your prototype."
-  3. `Registration deadline` — 21 Jan 2027 (confirm, Q1)
+  3. `Registration deadline` — 20 Jan 2027, 11:59 PM IST
   4. `Shortlist announced` — 24 Jan 2027 — "By email and phone."
   5. `Round 2 · Grand Finale (Offline)` — 30 Jan 2027 at MPSTME, Vile Parle — "Present to the jury in person. Attendance required."
 - Each node shows status badge from FR-2 (`done ✓` green, `running ●` pulsing blue, `queued ○` grey) and a mono run log line (`[12:00:00] round_1.start()`).
@@ -204,7 +205,7 @@ Each section lists: **layout**, **entrance**, **interactions**, **mobile**, **re
 - Filter tabs with counts; active tab underline slides. Filtering changes the layout at once; questions that moved or are new rise 12px and fade in, the others stay still (B-016).
 - Accordion: one open at a time; content height animated with the CSS `grid-template-rows: 0fr → 1fr` trick (allowed exception) + opacity.
 - "Still stuck?" card: Ask NirmaanBot (opens chat) · Email `sparc.mpstme@outlook.com` · WhatsApp community.
-- "Follow for updates" card below it: LinkedIn · Instagram.
+- "Follow for updates" card below it: LinkedIn · Instagram · Discord.
 
 ### 5.12 Final CTA (`#register`) — ink
 - Huge line: *"Don't just imagine solutions. Build them. Automate them."*

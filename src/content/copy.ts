@@ -70,6 +70,7 @@ export const copy = {
     wordmark: "NIRMAAN",
     instagram: "Instagram",
     linkedin: "LinkedIn",
+    discord: "Discord",
   },
 
   // [DESIGN §5.1]

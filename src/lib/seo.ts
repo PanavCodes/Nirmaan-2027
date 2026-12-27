@@ -15,9 +15,8 @@ export const seo = {
 const day = (iso: string) => iso.slice(0, 10);
 
 /**
- * schema.org Event (FR-9). Unconfirmed details (registration close *time*,
- * finale hours, fee basis) are left out or reduced to the confirmed date, so
- * search engines never show something the page itself marks "to be confirmed".
+ * schema.org Event (FR-9). Registration close and the finale are given as days;
+ * their hours are on the page.
  */
 export const eventJsonLd = {
   "@context": "https://schema.org",

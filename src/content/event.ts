@@ -29,8 +29,7 @@ export const event = {
     levels: ["Undergraduate", "Postgraduate"],
     streams: ["Engineering", "Management", "Arts, Commerce & Sciences", "Law", "Medical"],
   },
-  // ⚠️ Q3: per team or per person is unconfirmed (PRD §9 placeholder wording).
-  fee: { value: { amountINR: 300, basis: "per team" }, unconfirmed: true },
+  fee: { value: { amountINR: 300, basis: "per team" } },
   registrationPlatform: "Unstop",
   venue: {
     name: "Mukesh Patel School of Technology Management & Engineering",

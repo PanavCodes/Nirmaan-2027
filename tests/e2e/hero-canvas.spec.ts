@@ -72,7 +72,8 @@ test.describe("hero canvas", () => {
           const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
           let n = 0;
           for (let i = 0; i < d.length; i += 4)
-            if (d[i + 3] > 100 && want.every((v, k) => Math.abs(d[i + k] - v) < 14)) n++;
+            // Tight: the infinity's highlight is a close violet, 16 steps away in green.
+            if (d[i + 3] > 100 && want.every((v, k) => Math.abs(d[i + k] - v) < 8)) n++;
           return n;
         });
       // A few blended pixels (a white packet over a violet wire) can match by chance.
@@ -85,6 +86,23 @@ test.describe("hero canvas", () => {
       await expect.poll(accent, { timeout: 12_000 }).toBeLessThan(40);
     });
   }
+
+  test("a device that can't keep up gets a still infinity, and the graph keeps moving", async ({ page }) => {
+    // About 20 frames a second, whatever the machine running the test.
+    await page.addInitScript(() => {
+      window.requestAnimationFrame = (cb) => window.setTimeout(() => cb(performance.now()), 50);
+      window.cancelAnimationFrame = (id) => window.clearTimeout(id);
+    });
+    await page.goto("/?tier=lite");
+    const infinity = page.locator("[data-hero-infinity]");
+    await expect(infinity).toHaveAttribute("data-level", "2", { timeout: 25_000 });
+    const picture = (selector: string) =>
+      page.locator(selector).evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    const [still, moving] = [await picture("[data-hero-infinity]"), await picture(canvas)];
+    await page.waitForTimeout(500);
+    expect(await picture("[data-hero-infinity]")).toBe(still);
+    expect(await picture(canvas)).not.toBe(moving);
+  });
 
   test("pauses when scrolled off-screen", async ({ page }) => {
     await page.goto("/?tier=full");

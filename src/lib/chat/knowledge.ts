@@ -29,7 +29,7 @@ export function buildKnowledge(now: Date) {
       coreIdea: event.coreIdea,
       organiser: event.organiser,
       coOrganiser: event.coOrganiser,
-      partners: partners.map((p) => p.name),
+      partners: partners.map(({ name, title }) => ({ name, ...(title && { title }) })),
     },
     dates: {
       round1Start: when(dates.round1Start),
@@ -67,6 +67,7 @@ export function buildKnowledge(now: Date) {
       register: links.register,
       registrationPlatform: event.registrationPlatform,
       whatsapp: links.whatsapp,
+      ...(links.discord && { discord: links.discord }),
       email: links.email,
       maps: links.maps,
     },

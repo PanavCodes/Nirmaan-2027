@@ -84,7 +84,7 @@ test("a tap scatters the dots, and doesn't add a node behind them", async ({ pag
       const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
       let n = 0;
       for (let i = 0; i < d.length; i += 4)
-        if (d[i + 3] > 100 && want.every((v, k) => Math.abs(d[i + k] - v) < 14)) n++;
+        if (d[i + 3] > 100 && want.every((v, k) => Math.abs(d[i + k] - v) < 8)) n++; // tight: the infinity's highlight is close
       return n;
     });
   // The flash lasts about 250ms, which polling from here can miss: watch every frame in the page.

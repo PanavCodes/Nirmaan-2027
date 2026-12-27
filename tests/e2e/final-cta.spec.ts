@@ -68,6 +68,8 @@ test("footer wordmark fits the screen and links to the socials", async ({ page }
   const footer = page.locator("[data-footer]");
   await expect(footer.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", content.links.instagram ?? "missing");
   await expect(footer.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", content.links.linkedin ?? "missing");
+  await expect(footer.getByRole("link", { name: /Discord/ })).toHaveAttribute("href", content.links.discord ?? "missing");
+  await expect(footer.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute("href", content.links.whatsapp);
 });
 
 test("back to top returns to the top through Lenis", async ({ page }) => {

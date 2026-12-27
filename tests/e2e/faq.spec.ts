@@ -53,9 +53,10 @@ test("follow links sit below the Still stuck card, LinkedIn first", async ({ pag
   const [s, f] = [await stuck.boundingBox(), await follow.boundingBox()];
   expect(f!.y).toBeGreaterThan(s!.y + s!.height);
   expect(f!.x).toBe(s!.x);
-  await expect(follow.getByRole("link")).toHaveText([/LinkedIn/, /Instagram/]);
+  await expect(follow.getByRole("link")).toHaveText([/LinkedIn/, /Instagram/, /Discord/]);
   await expect(follow.getByRole("link").first()).toHaveAttribute("href", content.links.linkedin!);
-  await expect(follow.getByRole("link").last()).toHaveAttribute("href", content.links.instagram!);
+  await expect(follow.getByRole("link").nth(1)).toHaveAttribute("href", content.links.instagram!);
+  await expect(follow.getByRole("link").last()).toHaveAttribute("href", content.links.discord!);
 });
 
 for (const tier of ["full", "lite"] as const) {

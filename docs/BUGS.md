@@ -166,3 +166,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** no Lenis offset; the hero clips sideways; the cards' column is `minmax(0, 1fr)` and the characters are cut off.
 **Guard:** smoke spec "anchor links stop just below the nav" and "nothing sticks out sideways at in-between widths". Compare `scrollWidth` with the real width, not `innerWidth`: on phones that grows with the overflow.
 **Model:** Claude Opus 5.6
+
+### B-018 · 28 Dec 2026 · ui · status: fixed
+**Symptom:** a box added by a click right after load could vanish at once; the "a tap adds a bright node" tests failed about 1 run in 5, also before the 3D infinity (D-036).
+**Cause:** the size observer always fires once at the start, and 150ms later the graph was rebuilt although its size hadn't changed.
+**Fix:** `resize()` in `hero-canvas.tsx` stops when the size is the same.
+**Guard:** e2e `hero-canvas.spec.ts` "a tap adds a bright node…", repeated 6 times without a failure.
+**Model:** Claude Opus 5.6
