@@ -11,6 +11,7 @@ const categories: FaqCategoryT[] = ["hackathon", "rounds", "teams", "logistics"]
 const socials = [
   { label: copy.footer.linkedin, href: links.linkedin },
   { label: copy.footer.instagram, href: links.instagram },
+  { label: copy.footer.discord, href: links.discord },
 ].flatMap((s) => (s.href ? [{ label: s.label, href: s.href }] : []));
 
 /** FAQPage structured data (FR-5). */

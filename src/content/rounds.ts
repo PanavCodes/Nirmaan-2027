@@ -29,8 +29,7 @@ export const rounds = [
     title: "Registration deadline",
     start: dates.registrationClose,
     summary: "Last day to register on Unstop.",
-    details: [],
-    unconfirmed: true,
+    details: ["Teams can't be changed once registered."],
   },
   {
     id: "shortlist",
@@ -46,7 +45,9 @@ export const rounds = [
     summary: "Present to the jury in person. Attendance required.",
     details: [
       "Shortlisted teams present their solutions to the jury at MPSTME, Vile Parle, Mumbai 400056.",
-      "Attendance and in-person presentation are required for shortlisted teams.",
+      "Each team gets 10 minutes to present, then 5 minutes of Q&A.",
+      "Every team member must attend in person, or the team is disqualified.",
+      "Bring your laptop and charger, college ID and government ID.",
     ],
     mode: "offline",
   },

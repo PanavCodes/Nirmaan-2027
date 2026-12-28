@@ -24,6 +24,7 @@ test("partners: hover and keyboard focus show who they are and what they do", as
     await page.locator(tile(p.name)).hover();
     await expect(about).toHaveCSS("opacity", "1");
     await expect(about).toContainText(p.name);
+    if (p.title) await expect(about).toContainText(p.title);
     if (p.about) await expect(about).toContainText(p.about);
   }
   await page.mouse.move(0, 0);

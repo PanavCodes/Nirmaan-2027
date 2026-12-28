@@ -236,6 +236,21 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+### D-035 · 27 Dec 2026 · Partners have an optional title; links include Discord
+**Why:** Unstop and the organisers gave official partner titles, and asked for the Discord link beside WhatsApp, Instagram and LinkedIn.
+**Decision:** `Partner.title` (optional; without one the tile shows the role) and `Links.discord` (nullable like the other socials). NirmaanBot's knowledge gets both.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
+### D-036 · 28 Dec 2026 · A rotating 3D infinity behind the hero graph, drawn on Canvas 2D
+**Why:** the user asked for a 3D infinity turning behind the hero, keeping the boxes that appear on click.
+**Decision:** own small engine (`lib/infinity.ts`), no new package. It has its own canvas behind the graph, redrawn 30 times a second at up to 1.25× resolution, with the soft surface at half resolution under sharp lines. A dark veil, not a mask, dims it behind the text. A device below about 36 fps gets a lighter version, then a still one (`data-level`). The highlight is `blueprint-on-ink`; `signal` stays reserved for a visitor's own nodes, so the hero test matches that colour more tightly.
+**Measured without a GPU (worst case), before the infinity → with it:** laptop 60 → 60 fps, 2× screen 59 → 41 (21 in the first version), laptop with 4× slowdown 60 → 52 (infinity still), phone with 4× slowdown 60 → 60. Not yet measured on a real phone.
+**Rejected:** ready-made 3D models (tens of thousands of triangles, licence limits, and they need a 3D library, D-004).
+**Revisit if:** a real device still stutters.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

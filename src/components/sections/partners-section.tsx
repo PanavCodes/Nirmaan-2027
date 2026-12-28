@@ -50,7 +50,7 @@ export function PartnersSection() {
               >
                 <p className="font-display text-body font-semibold">{p.name}</p>
                 <p className="font-mono text-mono-s uppercase text-link">
-                  {lead ? copy.partners.coOrganiserLabel : copy.partners.partnerLabel}
+                  {p.title ?? (lead ? copy.partners.coOrganiserLabel : copy.partners.partnerLabel)}
                 </p>
                 {p.about && <p className="mt-1 font-body text-[0.875rem] leading-snug text-muted">{p.about}</p>}
               </div>

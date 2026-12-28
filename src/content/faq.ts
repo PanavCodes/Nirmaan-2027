@@ -26,8 +26,7 @@ export const faq = [
     id: "registration-fee",
     category: "hackathon",
     q: "Is there a registration fee?",
-    a: "Unstop lists a ₹300 registration fee. Whether it is per team or per person is still to be confirmed.",
-    unconfirmed: true,
+    a: "Yes, ₹300 per team, paid on Unstop.",
   },
   // Rounds & Judging
   {
@@ -52,20 +51,38 @@ export const faq = [
     id: "finale",
     category: "rounds",
     q: "What happens at the finale?",
-    a: "Shortlisted teams present to the jury in person at MPSTME, Mumbai, on 30 Jan 2027. Attendance is required.",
+    a: "Shortlisted teams present to the jury in person at MPSTME, Mumbai, on 30 Jan 2027, 8:00 AM to 6:00 PM IST. Each team gets 10 minutes to present, then 5 minutes of Q&A. Every team member must attend.",
+  },
+  {
+    id: "finale-bring",
+    category: "rounds",
+    q: "What should we bring to the finale?",
+    a: "Your laptop and charger, college ID and a valid government ID. All of these are mandatory.",
   },
   // Teams & Eligibility
   {
     id: "team-size",
     category: "teams",
     q: "How big can a team be?",
-    a: "1 to 3 members. Solo is allowed.",
+    a: "Teams have 1 to 3 members. Solo is allowed.",
   },
   {
     id: "cross-college",
     category: "teams",
     q: "Can my teammates be from other colleges?",
     a: "Yes, cross-college teams are allowed.",
+  },
+  {
+    id: "team-changes",
+    category: "teams",
+    q: "Can we change our team after registering?",
+    a: "No. Teams can't be changed once registered.",
+  },
+  {
+    id: "one-team",
+    category: "teams",
+    q: "Can I be in more than one team?",
+    a: "No. Each participant can be on only one team.",
   },
   {
     id: "who-can-participate",
@@ -90,13 +107,12 @@ export const faq = [
     id: "travel-stay",
     category: "logistics",
     q: "Is travel/stay provided?",
-    a: "Not confirmed yet. Please email sparc.mpstme@outlook.com.",
-    unconfirmed: true,
+    a: "No, travel and stay are not provided.",
   },
   {
     id: "updates",
     category: "logistics",
     q: "How do I get updates?",
-    a: "Join the WhatsApp community, and watch your email/phone.",
+    a: "Join the WhatsApp community or our Discord, and watch your email/phone.",
   },
 ] satisfies z.input<typeof FaqItem>[];

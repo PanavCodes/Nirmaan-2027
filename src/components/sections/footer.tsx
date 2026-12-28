@@ -13,6 +13,7 @@ export function Footer() {
   const candidates: { label: string; href: string | null }[] = [
     { label: copy.footer.instagram, href: links.instagram },
     { label: copy.footer.linkedin, href: links.linkedin },
+    { label: copy.footer.discord, href: links.discord },
   ];
   const socials = candidates.flatMap((s) => (s.href ? [{ label: s.label, href: s.href }] : []));
 

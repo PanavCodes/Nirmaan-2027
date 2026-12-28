@@ -108,6 +108,8 @@ export const FaqItem = z.object({
 export const Partner = z.object({
   name: z.string(),
   role: z.enum(["co-organiser", "partner"]),
+  /** Official title, e.g. "Talent Partner"; without one the UI shows the role. */
+  title: z.string().optional(),
   url: z.url().optional(),
   about: z.string().optional(),
   logo: z.object({ src: z.string().startsWith("/logos/"), width: z.number(), height: z.number() }).optional(),
@@ -123,6 +125,7 @@ export const Links = z.object({
   /** null = not provided yet (Q11); UI hides them. */
   instagram: z.url().nullable(),
   linkedin: z.url().nullable(),
+  discord: z.url().nullable(),
 });
 
 export const Event = z.object({

@@ -29,8 +29,8 @@ test("description comes from content and fits a search snippet", () => {
   assert.ok(seo.description.length <= 170, String(seo.description.length));
 });
 
-test("Event JSON-LD never states an unconfirmed time as fact", () => {
+test("Event JSON-LD gives the confirmed dates", () => {
   assert.equal(eventJsonLd.startDate, content.dates.round1Start.at);
   assert.equal(eventJsonLd.endDate, "2027-01-30");
-  if (content.dates.registrationClose.unconfirmed) assert.equal(eventJsonLd.offers.validThrough, "2027-01-21");
+  assert.equal(eventJsonLd.offers.validThrough, "2027-01-20");
 });

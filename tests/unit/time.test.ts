@@ -118,7 +118,7 @@ describe("formatting (Indian locale, IST)", () => {
 describe("countdown + problem unlock", () => {
   test("countdownParts splits the remaining time and stops at zero", () => {
     const target = content.dates.registrationClose;
-    assert.deepEqual(countdownParts(target, at("2027-01-20T22:58:30+05:30")), {
+    assert.deepEqual(countdownParts(target, at("2027-01-19T22:58:30+05:30")), {
       days: 1,
       hours: 1,
       minutes: 0,

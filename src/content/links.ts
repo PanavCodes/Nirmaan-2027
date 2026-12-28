@@ -14,4 +14,5 @@ export const links = {
   mapsEmbed: "https://www.google.com/maps?q=MPSTME+NMIMS+Vile+Parle+Mumbai&output=embed",
   instagram: "https://www.instagram.com/sparc_mpstme/",
   linkedin: "https://www.linkedin.com/company/sparc-mpstme",
+  discord: "https://discord.gg/enYEtUgJmY",
 } satisfies z.input<typeof Links>;

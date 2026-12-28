@@ -42,9 +42,9 @@
 - T-28: `components/chat/*`. Opens from the launcher, any `[data-open-bot]` link, or `openBot({prefill})`; sets `html[data-chat-open]`. Bot unavailable → related FAQs.
 - The user's Windows has animations off, so they get the reduced tier: give them links with `?tier=full` (B-013).
 - Countdown = dot clock (D-030): engine in `lib/dot-clock.ts`, tests read its `data-value`.
-- D-031: brief is a tickable list (no pin); partners have logos and `about`; open: finale time (Q19).
+- D-031: brief is a tickable list (no pin); partners have logos and `about`.
 - D-033: `CF_PAGES=1` makes a static export for Cloudflare Pages (no chat endpoint); settings in README. D-034: `WORKERS_CI=1` does the same for a Cloudflare Worker (`wrangler.jsonc`), live at sparc.nirmaan27.workers.dev and deployed on every push to `main`; its address is `WORKER_URL` in `lib/site-url.ts`.
-- D-032: hero countdown runs to the problem statement release (Q4 placeholder, unconfirmed), two lines on phones.
+- D-032: hero countdown runs to the problem statement release (1 Jan 2027, 12:00 PM IST, confirmed), two lines on phones.
 - Purple theme since D-029: same token names (`signal` = lilac CTA, `blueprint` = violet wires), new values in `tokens.css`, `lib/brand.ts` and `icon.svg`.
 - T-30: `lib/analytics.ts` `track()`; the Vercel script loads only on Vercel. Custom events may need a paid Vercel plan: check when deploying.
 
@@ -55,6 +55,7 @@
 
 ## Known problems
 
+- Hero 3D infinity (D-036): eases off by itself on slow devices; still worth a look on a budget Android.
 - See BUGS.md. The repo is public but the font licence (ITF, D-015) forbids redistributing the font files.
 - Initial JS is ~235 KB gzip vs the PRD's 180 KB. Loading some GSAP plugins on demand would cut it, but means editing the protected registration in `lib/gsap.ts`: ask first (D-027).
 - This machine reports `prefers-reduced-motion` → always tier "reduced" here; test motion with `?tier=full` (B-004).
@@ -64,7 +65,8 @@
 
 ## Waiting on organisers (blocks some tasks, not the build)
 
-- Q1 registration close time · Q2 finale time · Q3 fee · Q4 problem statements · Q7 partner logos · Q9 domain · Q10 Unstop link · Q11 socials · Q12 chatbot API key/budget — PRD.md §9.
+- Q4 problem statement text (add at release, never earlier: the repo may be public) · Q7 logo permission · Q9 domain · Q10 Unstop link · Q12 chatbot API key/budget — PRD.md §9.
+- Answered 27 Dec 2026: see the end of PRD.md §9. New submission details stay off the site until after 1 Jan. Say nothing about food.
 
 ## Gotchas for the next session
 
