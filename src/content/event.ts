@@ -14,12 +14,13 @@ export const event = {
   format: "Online qualifier + on-campus Grand Finale",
   coreIdea: "Find a task worth automating, and build a solution that actually delivers.",
   description:
-    "Nirmaan is the flagship hackathon of SPARC. It brings together developers, problem-solvers and builders to tackle real-world problems through AI and workflow automation, starting with an online qualifier and ending in an on-campus finale.",
+    "Nirmaan is the flagship hackathon of the Smart Process Automation and Research Club, under the Department of Computer Engineering. It brings together developers, problem-solvers and builders to tackle real-world problems through AI and workflow automation, starting with an online qualifier and ending in an on-campus finale.",
   organiser: {
     short: "SPARC",
     full: "Smart Process Automation and Research Club",
     department: "Department of Computer Engineering",
-    institute: "MPSTME, NMIMS, Mumbai",
+    institute: "Mukesh Patel School of Technology Management & Engineering, Mumbai",
+    logo: { src: "/logos/sparc.svg", width: 1064, height: 724 },
   },
   coOrganiser: "SheBuilds",
   team: { min: 1, max: 3, soloAllowed: true, crossCollege: true },

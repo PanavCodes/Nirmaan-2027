@@ -8,11 +8,11 @@
 export const copy = {
   // [CONTENT §9]
   hero: {
-    eyebrow: "SPARC × SheBuilds present",
+    eyebrow: "Smart Process Automation and Research Club × SheBuilds present",
     title: "NIRMAAN '27",
     titleWord: "NIRMAAN",
     titleYear: "'27",
-    sub: "A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at MPSTME, Mumbai.",
+    sub: "A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at Mukesh Patel School of Technology Management & Engineering, Mumbai.",
     ctaRegister: "Register",
     ctaBot: "Ask NirmaanBot",
     countdownLabel: "Problem statements release in", // user, 22 Dec 2026 (D-032)
@@ -62,10 +62,10 @@ export const copy = {
   },
   footer: {
     organisedBy:
-      "Nirmaan '27 is organised by SPARC, Department of Computer Engineering, MPSTME, NMIMS Mumbai, with SheBuilds.",
+      "Nirmaan '27 is organised by the Smart Process Automation and Research Club, Department of Computer Engineering, Mukesh Patel School of Technology Management & Engineering, Mumbai, with SheBuilds.",
     queriesLabel: "Queries:",
-    builtBy: "Built by SPARC with ⚙", // [DESIGN §5.13]
-    titleBlock: "PROJECT: NIRMAAN '27 · SHEET 01/01 · DRAWN BY: SPARC", // [REFERENCES §3]
+    builtBy: "Built by the Smart Process Automation and Research Club with ⚙", // [DESIGN §5.13]
+    titleBlock: "PROJECT: NIRMAAN '27 · SHEET 01/01", // [REFERENCES §3]
     backToTop: "Back to top",
     wordmark: "NIRMAAN",
     instagram: "Instagram",
@@ -125,7 +125,7 @@ export const copy = {
     conditionTrue: "true → Register",
     conditionFalse: "false → Ask NirmaanBot",
   },
-  partners: { title: "Integrations", coOrganiserLabel: "Co-organiser", partnerLabel: "Partner" },
+  partners: { title: "Integrations", organiserLabel: "Organiser", coOrganiserLabel: "Co-organiser", partnerLabel: "Partner" },
   venue: {
     title: "Grand Finale",
     openMaps: "Open in Google Maps",
@@ -155,7 +155,7 @@ export const copy = {
     prizePoolSuffix: "PRIZE POOL",
     teamsPrefix: "SOLO OR TEAMS OF",
     crossCollege: "CROSS-COLLEGE TEAMS",
-    finale: "FINALE AT MPSTME MUMBAI",
+    finale: "FINALE AT MUKESH PATEL SCHOOL OF TECHNOLOGY MANAGEMENT & ENGINEERING, MUMBAI",
     separator: "✦",
   },
   a11y: {

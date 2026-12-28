@@ -7,7 +7,7 @@ const { copy, dates, event, links, prizes } = content;
 /** Search/share strings, composed only from content values (never hand-written facts). */
 export const seo = {
   title: `${event.name} · ${event.type}`,
-  description: `${copy.hero.sub} ${formatINR(prizes.totalINR)} prize pool. ${copy.venue.title}: ${formatDateIN(dates.finale)}.`,
+  description: `${event.type} at ${event.venue.name}, ${event.venue.city}. ${formatINR(prizes.totalINR)} prize pool. ${copy.venue.title}: ${formatDateIN(dates.finale)}.`,
   imageAlt: `${event.name}: ${event.tagline} ${event.type}, ${formatDateIN(dates.round1Start)} to ${formatDateIN(dates.finale)}.`,
 };
 

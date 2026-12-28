@@ -4,18 +4,39 @@ import { content } from "@/content";
 import { StaggerIn } from "@/components/motion/stagger-in";
 import { Section } from "@/components/ui/section";
 
-const { copy, partners } = content;
+const { copy, event, partners } = content;
 
 /**
  * Partners as an "integrations" grid (DESIGN §5.9). Logos keep their own
  * colours, so they sit on a white tile (one of them has a white background); without a logo file the name is typeset.
  * Hover or focus splits the tile: the logo moves left and who they are slides in
- * from the right; touch screens always show both. Transform/opacity only.
+ * from the right; touch screens always show both. Transform/opacity only. The
+ * organiser comes first, across the full width, on dark: its logo is white.
  */
 export function PartnersSection() {
   return (
     <Section id="partners" surface="ink" node="partners" title={copy.partners.title}>
       <StaggerIn className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3" each={0.06}>
+        <li
+          data-organiser
+          className="surface-ink-2 flex flex-col items-center justify-center gap-6 rounded-node border border-paper/10 px-6 py-8 text-center md:col-span-2 md:flex-row md:gap-10 md:text-left lg:col-span-3"
+        >
+          <Image
+            src={event.organiser.logo.src}
+            width={event.organiser.logo.width}
+            height={event.organiser.logo.height}
+            alt={event.organiser.short}
+            unoptimized
+            className="h-auto w-48 shrink-0 md:w-56"
+          />
+          <div>
+            <p className="font-mono text-mono-s uppercase text-link">{copy.partners.organiserLabel}</p>
+            <p className="mt-2 font-display text-h3 font-semibold text-balance">{event.organiser.full}</p>
+            <p className="mt-2 font-body text-body text-muted text-pretty">
+              {event.organiser.department}, {event.organiser.institute}
+            </p>
+          </div>
+        </li>
         {partners.map((p) => {
           const lead = p.role === "co-organiser";
           return (

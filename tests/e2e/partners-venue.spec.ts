@@ -15,6 +15,16 @@ test("partners: every logo file loads, others are typeset", async ({ page }) => 
   }
 });
 
+test("organiser: the logo loads in the section and the footer, on dark", async ({ page }) => {
+  await page.goto("/?tier=reduced");
+  for (const place of ["#partners [data-organiser]", "[data-footer]"]) {
+    const logo = page.locator(place).getByRole("img", { name: content.event.organiser.short });
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator("[data-organiser]")).toContainText(content.event.organiser.full);
+});
+
 test("partners: hover and keyboard focus show who they are and what they do", async ({ page, isMobile }) => {
   test.skip(isMobile, "hover");
   await page.goto("/?tier=reduced");

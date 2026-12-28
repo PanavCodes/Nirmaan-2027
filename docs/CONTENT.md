@@ -13,13 +13,13 @@
 | Devanagari | निर्माण (meaning: construction / creation) |
 | Tagline | Build beyond boundaries. |
 | Type | National-level AI & Workflow Automation Hackathon |
-| Organiser | SPARC — Smart Process Automation and Research Club, Department of Computer Engineering, MPSTME, NMIMS, Mumbai |
+| Organiser | Smart Process Automation and Research Club (SPARC), Department of Computer Engineering, Mukesh Patel School of Technology Management & Engineering, Mumbai. Always the full names on the site (organisers, 28 Dec 2026) |
 | Co-organiser | SheBuilds |
 | Partners | SheBuilds (co-organiser) · Notion (Documentation Partner) · I-Foc, Dr. Rashel, Zepto (Talent Partners) · Unstop |
 | Format | Online qualifier + on-campus Grand Finale |
 | Theme | AI / Workflow Automation |
 | Core idea (quote) | "Find a task worth automating, and build a solution that actually delivers." |
-| Description | Nirmaan is the flagship hackathon of SPARC. It brings together developers, problem-solvers and builders to tackle real-world problems through AI and workflow automation, starting with an online qualifier and ending in an on-campus finale. |
+| Description | Nirmaan is the flagship hackathon of the Smart Process Automation and Research Club, under the Department of Computer Engineering. It brings together developers, problem-solvers and builders to tackle real-world problems through AI and workflow automation, starting with an online qualifier and ending in an on-campus finale. |
 
 ## 2. Dates (all IST, `Asia/Kolkata`)
 
@@ -43,7 +43,7 @@
 - Shortlisted teams announced on 24 Jan 2027, notified by email and phone.
 
 **Round 2 — Grand Finale (Offline)** (30 Jan 2027)
-- Shortlisted teams present their solutions to the jury at MPSTME, Vile Parle, Mumbai 400056.
+- Shortlisted teams present their solutions to the jury at Mukesh Patel School of Technology Management & Engineering, Vile Parle, Mumbai 400056.
 - Each team gets 10 minutes to present, then 5 minutes of Q&A.
 - Every team member must attend in person, or the team is disqualified.
 - Bring (mandatory): laptop and charger, college ID, government ID.
@@ -76,7 +76,7 @@ Poster summary line (fix typo "prices" → "prizes"): "Cash prizes, in-kind priz
 
 ## 6. Venue
 
-Mukesh Patel School of Technology Management & Engineering (MPSTME), SVKM's NMIMS, Vile Parle (West), Mumbai 400056.
+Mukesh Patel School of Technology Management & Engineering, Vile Parle (West), Mumbai 400056.
 Google Maps search link: `https://www.google.com/maps/search/?api=1&query=MPSTME+NMIMS+Vile+Parle+Mumbai`
 
 ## 7. Links
@@ -97,10 +97,10 @@ Google Maps search link: `https://www.google.com/maps/search/?api=1&query=MPSTME
 ## 9. Copy blocks
 
 **Hero**
-- Eyebrow: `SPARC × SheBuilds present`
+- Eyebrow: `Smart Process Automation and Research Club × SheBuilds present`
 - Title: `NIRMAAN '27` (intro from `निर्माण`)
 - Tagline: `Build beyond boundaries.`
-- Sub: `A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at MPSTME, Mumbai.`
+- Sub: `A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at Mukesh Patel School of Technology Management & Engineering, Mumbai.`
 - CTAs: `Register ▶` · `Ask NirmaanBot`
 - Countdown label: `Registrations close in`
 - Chips: `₹20,000 prize pool` · `Teams of 1–3` · `Open to all colleges`
@@ -115,12 +115,12 @@ Google Maps search link: `https://www.google.com/maps/search/?api=1&query=MPSTME
 
 **Final CTA**: "Don't just imagine solutions. Build them. Automate them. Make an impact." · Button `▶ Run workflow` · Small: `One hackathon. Endless possibilities.`
 
-**Footer**: `Nirmaan '27 is organised by SPARC, Department of Computer Engineering, MPSTME, NMIMS Mumbai, with SheBuilds.` · `Queries: sparc.mpstme@outlook.com`
+**Footer**: `Nirmaan '27 is organised by the Smart Process Automation and Research Club, Department of Computer Engineering, Mukesh Patel School of Technology Management & Engineering, Mumbai, with SheBuilds.` · `Queries: sparc.mpstme@outlook.com`
 
 ## 10. FAQ (draft — answers only from facts above)
 
 **The Hackathon**
-1. *What is Nirmaan '27?* — A national-level AI & workflow automation hackathon by SPARC, MPSTME NMIMS Mumbai, co-organised with SheBuilds. Online qualifier, then an on-campus finale.
+1. *What is Nirmaan '27?* — A national-level AI & workflow automation hackathon by the Smart Process Automation and Research Club, Department of Computer Engineering, Mukesh Patel School of Technology Management & Engineering, Mumbai, co-organised with SheBuilds. Online qualifier, then an on-campus finale.
 2. *What kind of projects should we build?* — Find a task worth automating and build a solution that actually delivers. Problem statements across automation domains are released when Round 1 opens.
 3. *Do I need AI/ML experience?* — No. All skill levels are welcome.
 4. *Is there a registration fee?* — Yes, ₹300 per team, paid on Unstop.
@@ -129,7 +129,7 @@ Google Maps search link: `https://www.google.com/maps/search/?api=1&query=MPSTME
 5. *What do we submit in Round 1?* — A presentation in the format shared by the organisers, plus a video demonstrating your prototype.
 6. *When is Round 1?* — 1 Jan 2027, 12:00 PM to 23 Jan 2027, 11:59 PM IST.
 7. *When are results out?* — 24 Jan 2027. Shortlisted teams are notified by email and phone.
-8. *What happens at the finale?* — Shortlisted teams present to the jury in person at MPSTME, Mumbai, on 30 Jan 2027, 8:00 AM to 6:00 PM IST. Each team gets 10 minutes to present, then 5 minutes of Q&A. Every team member must attend.
+8. *What happens at the finale?* — Shortlisted teams present to the jury in person at Mukesh Patel School of Technology Management & Engineering, Mumbai, on 30 Jan 2027, 8:00 AM to 6:00 PM IST. Each team gets 10 minutes to present, then 5 minutes of Q&A. Every team member must attend.
    - *What should we bring to the finale?* — Your laptop and charger, college ID and a valid government ID. All of these are mandatory.
 
 **Teams & Eligibility**
@@ -140,7 +140,7 @@ Google Maps search link: `https://www.google.com/maps/search/?api=1&query=MPSTME
 11. *Who can participate?* — UG and PG students from any college in India, across engineering, management, arts/commerce/sciences, law and medical streams.
 
 **Logistics**
-12. *Where is the finale?* — MPSTME, NMIMS, Vile Parle (W), Mumbai 400056.
+12. *Where is the finale?* — Mukesh Patel School of Technology Management & Engineering, Vile Parle (W), Mumbai 400056.
 13. *When do winners get prizes?* — Within 14 days after the event.
 14. *Is travel/stay provided?* — No, travel and stay are not provided.
 15. *How do I get updates?* — Join the WhatsApp community or our Discord, and watch your email/phone.

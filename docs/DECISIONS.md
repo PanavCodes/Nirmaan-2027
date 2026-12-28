@@ -251,6 +251,13 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+### D-037 · 28 Dec 2026 · Full organiser and school names; SPARC logo as a vector
+**Why:** the organisers asked for the full names instead of SPARC and MPSTME, and for their logo on the site.
+**Decision:** visible copy uses the full names; `organiser.short` stays for the logo's alt text and NirmaanBot. `public/logos/sparc.svg` was traced from the logo in the Unstop banner, at the organisers' request, with "AND RESEARCH CLUB" in the tagline. It is white, so it always sits on dark: first in the partners section and in the footer.
+**Revisit if:** the organisers have the original vector file: replace the SVG.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

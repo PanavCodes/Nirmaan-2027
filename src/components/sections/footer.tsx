@@ -1,9 +1,10 @@
 import { ArrowUp } from "lucide-react";
+import Image from "next/image";
 import { content } from "@/content";
 import { WordmarkReveal } from "@/components/motion/wordmark-reveal";
 import { Container } from "@/components/ui/container";
 
-const { copy, links } = content;
+const { copy, event, links } = content;
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkCls = "text-link underline-offset-4 hover:underline";
@@ -22,6 +23,14 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 md:grid-cols-[2fr_1fr]">
           <div className="space-y-4 font-body text-body">
+            <Image
+              src={event.organiser.logo.src}
+              width={event.organiser.logo.width}
+              height={event.organiser.logo.height}
+              alt={event.organiser.short}
+              unoptimized
+              className="h-auto w-32"
+            />
             <p className="max-w-xl text-pretty">{copy.footer.organisedBy}</p>
             <p className="text-muted">
               {copy.footer.queriesLabel}{" "}
@@ -39,7 +48,7 @@ export function Footer() {
             </li>
             <li>
               <a href={links.register} {...ext} className={linkCls} data-register="footer">
-                {content.event.registrationPlatform}
+                {event.registrationPlatform}
                 <span className="sr-only"> {copy.a11y.newTab}</span>
               </a>
             </li>

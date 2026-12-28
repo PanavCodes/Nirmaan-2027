@@ -1,6 +1,6 @@
 # Nirmaan '27
 
-Official website for **Nirmaan '27**, a national-level AI & Workflow Automation hackathon organised by **SPARC (Smart Process Automation & Research Club), MPSTME, NMIMS Mumbai**, in collaboration with **SheBuilds**.
+Official website for **Nirmaan '27**, a national-level AI & Workflow Automation hackathon organised by the **Smart Process Automation and Research Club (SPARC), Department of Computer Engineering, Mukesh Patel School of Technology Management & Engineering, Mumbai**, in collaboration with **SheBuilds**.
 
 > [!IMPORTANT]
 > Keep this repository **private** — see `docs/DECISIONS.md` (D-015) regarding the self-hosted ITF font licence.

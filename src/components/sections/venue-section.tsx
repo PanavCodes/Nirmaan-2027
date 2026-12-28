@@ -67,7 +67,7 @@ export function VenueSection() {
           <address className="mt-6 flex gap-3 font-body text-body-l not-italic">
             <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0 text-link" strokeWidth={1.5} />
             <span>
-              {v.name} ({v.shortName}), {v.institution}
+              {v.name}
               <br />
               {v.area}, {v.city} {v.pincode}
             </span>

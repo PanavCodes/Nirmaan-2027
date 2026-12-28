@@ -173,3 +173,10 @@ Split lines break on resize. Use `autoSplit: true` with the `onSplit` callback r
 **Fix:** `resize()` in `hero-canvas.tsx` stops when the size is the same.
 **Guard:** e2e `hero-canvas.spec.ts` "a tap adds a bright node…", repeated 6 times without a failure.
 **Model:** Claude Opus 5.6
+
+### B-019 · 28 Dec 2026 · deploy · status: fixed
+**Symptom:** right after a deploy the live page showed "This page couldn't load", and kept doing so in that browser.
+**Cause:** for a few seconds new files answer 404. `public/_headers` marked everything under `/_next/static/` as `immutable` for a year, 404s included, so the browser kept the 404.
+**Fix:** 5 minutes instead of a year, and a `deploymentId` per Cloudflare release, which gives every file a new address.
+**Guard:** never put `immutable` on a path rule in `_headers`.
+**Model:** Claude Opus 5.6

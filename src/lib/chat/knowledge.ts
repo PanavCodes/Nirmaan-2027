@@ -27,7 +27,7 @@ export function buildKnowledge(now: Date) {
       format: event.format,
       description: event.description,
       coreIdea: event.coreIdea,
-      organiser: event.organiser,
+      organiser: { ...event.organiser, logo: undefined },
       coOrganiser: event.coOrganiser,
       partners: partners.map(({ name, title }) => ({ name, ...(title && { title }) })),
     },

@@ -44,7 +44,7 @@ export const rounds = [
     start: dates.finale,
     summary: "Present to the jury in person. Attendance required.",
     details: [
-      "Shortlisted teams present their solutions to the jury at MPSTME, Vile Parle, Mumbai 400056.",
+      "Shortlisted teams present their solutions to the jury at Mukesh Patel School of Technology Management & Engineering, Vile Parle, Mumbai 400056.",
       "Each team gets 10 minutes to present, then 5 minutes of Q&A.",
       "Every team member must attend in person, or the team is disqualified.",
       "Bring your laptop and charger, college ID and government ID.",

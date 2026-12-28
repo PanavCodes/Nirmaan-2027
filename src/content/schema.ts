@@ -145,6 +145,8 @@ export const Event = z.object({
     full: z.string(),
     department: z.string(),
     institute: z.string(),
+    /** White artwork: always on a dark tile. */
+    logo: z.object({ src: z.string().startsWith("/logos/"), width: z.number(), height: z.number() }),
   }),
   coOrganiser: z.string(),
   team: z.object({

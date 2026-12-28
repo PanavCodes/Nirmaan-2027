@@ -8,7 +8,7 @@ export const faq = [
     id: "what-is-nirmaan",
     category: "hackathon",
     q: "What is Nirmaan '27?",
-    a: "A national-level AI & workflow automation hackathon by SPARC, MPSTME NMIMS Mumbai, co-organised with SheBuilds. Online qualifier, then an on-campus finale.",
+    a: "A national-level AI & workflow automation hackathon by the Smart Process Automation and Research Club, Department of Computer Engineering, Mukesh Patel School of Technology Management & Engineering, Mumbai, co-organised with SheBuilds. Online qualifier, then an on-campus finale.",
   },
   {
     id: "what-to-build",
@@ -51,7 +51,7 @@ export const faq = [
     id: "finale",
     category: "rounds",
     q: "What happens at the finale?",
-    a: "Shortlisted teams present to the jury in person at MPSTME, Mumbai, on 30 Jan 2027, 8:00 AM to 6:00 PM IST. Each team gets 10 minutes to present, then 5 minutes of Q&A. Every team member must attend.",
+    a: "Shortlisted teams present to the jury in person at Mukesh Patel School of Technology Management & Engineering, Mumbai, on 30 Jan 2027, 8:00 AM to 6:00 PM IST. Each team gets 10 minutes to present, then 5 minutes of Q&A. Every team member must attend.",
   },
   {
     id: "finale-bring",
@@ -95,7 +95,7 @@ export const faq = [
     id: "finale-venue",
     category: "logistics",
     q: "Where is the finale?",
-    a: "MPSTME, NMIMS, Vile Parle (W), Mumbai 400056.",
+    a: "Mukesh Patel School of Technology Management & Engineering, Vile Parle (W), Mumbai 400056.",
   },
   {
     id: "prize-timeline",
