@@ -24,7 +24,7 @@ function UnitRow({ units, digits, className, style }: { units: string[]; digits:
 }
 
 /**
- * Countdown to the problem statement release (D-032, DESIGN §5.2). Decorative
+ * The hero countdown (D-032, D-039, DESIGN §5.2). Decorative
  * for assistive tech — the static sentence beside it carries the information —
  * so screen readers aren't fed a ticking number. Server/hydration render
  * placeholder dashes of the same size (no layout shift, no Date.now() in SSR);

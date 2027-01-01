@@ -18,6 +18,12 @@ test.describe("homepage cards", () => {
     await expect(page.locator("#problems [data-locked-cards]")).toHaveCount(0);
   });
 
+  test("the hero button leads to them", async ({ page }) => {
+    await page.goto("/?tier=reduced");
+    await page.locator("[data-hero-problems]").click();
+    await expect(page.locator("#problems-title")).toBeInViewport();
+  });
+
   test("a card opens its page in a new tab", async ({ page, context }) => {
     await page.goto("/?tier=reduced");
     const opened = context.waitForEvent("page");
@@ -62,6 +68,8 @@ for (const ps of items) {
       const links = page.getByRole("navigation", { name: content.copy.problemPage.contents }).getByRole("link");
       const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
       expect(hrefs.length).toBe(9);
+      const ids = await page.locator("[id]").evaluateAll((els) => els.map((e) => e.id));
+      expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
       for (const h of hrefs) await expect(page.locator(h)).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();

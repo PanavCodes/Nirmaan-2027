@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { content } from "@/content";
 
-const release = new Date(content.dates.problemStatementsRelease.at).getTime();
+const target = new Date(content.dates.round1End.at).getTime();
 const deadline = new Date(content.dates.registrationClose.at).getTime();
 const clock = "[data-countdown] [data-dot-clock]";
 
@@ -21,27 +21,25 @@ const pixels = (page: Page) =>
     return { drawn, accent };
   });
 
-// The timer is gone after the release, so these tests run as if it were two days before.
-test.beforeEach(({ page }) => page.clock.setSystemTime(release - 2 * 86_400_000));
+// The timer is gone after the deadline, so these tests run as if it were two weeks before.
+test.beforeEach(({ page }) => page.clock.setSystemTime(target - 14 * 86_400_000));
 
-test("counts down to the problem statement release from content", async ({ page }) => {
-  // 1 day, 11h 59m 30s before 1 Jan 2027 12:00 IST.
+test("counts down to the end of submissions from content", async ({ page }) => {
+  // 1 day, 11h 59m 30s before 23 Jan 2027 23:59 IST.
   // Frozen clock: a slow load under parallel runs can't drift the seconds.
-  await page.clock.setFixedTime(release - ((24 + 11) * 3600 + 59 * 60 + 30) * 1000);
+  await page.clock.setFixedTime(target - ((24 + 11) * 3600 + 59 * 60 + 30) * 1000);
   await page.goto("/?tier=reduced");
   await expect(page.locator('[data-countdown="running"]')).toContainText(content.copy.hero.countdownLabel);
   await expect(page.locator(clock)).toHaveAttribute("data-value", "01:11:59:30");
   await expect.poll(async () => (await pixels(page)).drawn).toBeGreaterThan(500);
 });
 
-test("the timer goes away at the release; registration stays open", async ({ page }) => {
-  await page.clock.install({ time: release - 60_000 });
+test("the timer goes away when submissions close", async ({ page }) => {
+  await page.clock.install({ time: target - 60_000 });
   await page.goto("/?tier=reduced");
   await expect(page.locator('[data-countdown="running"]')).toBeVisible();
   await page.clock.fastForward(65_000);
   await expect(page.locator("[data-countdown]")).toHaveCount(0);
-  await expect(page.locator('[data-register="hero"]')).toBeVisible();
-  await expect(page.locator("[data-registration-closed]")).toHaveCount(0);
 });
 
 test("switches to closed state and the timeline CTA at the registration deadline", async ({ page }) => {
@@ -142,10 +140,10 @@ test("server HTML has placeholders, never a computed time", async ({ request }) 
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("shows the release date sentence, hides the empty timer", async ({ page }) => {
+  test("shows the deadline sentence, hides the empty timer", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("[data-countdown]")).toBeHidden();
-    await expect(page.locator("[data-countdown-fallback]")).toContainText("1 Jan 2027, 12:00 PM");
+    await expect(page.locator("[data-countdown-fallback]")).toContainText("23 Jan 2027, 11:59 PM");
     await expect(page.locator("[data-countdown-fallback]")).toContainText("IST");
   });
 });

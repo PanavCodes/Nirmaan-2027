@@ -15,7 +15,8 @@ export const copy = {
     sub: "A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at Mukesh Patel School of Technology Management & Engineering, Mumbai.",
     ctaRegister: "Register",
     ctaBot: "Ask NirmaanBot",
-    countdownLabel: "Problem statements release in", // user, 22 Dec 2026 (D-032)
+    countdownLabel: "Submissions close in", // since the release, 1 Jan 2027 (D-039)
+    ctaProblems: "View problem statements",
     closedLabel: "Registrations closed",
     closedCta: "View timeline",
     countdownUnits: { days: "Days", hours: "Hrs", minutes: "Min", seconds: "Sec" }, // [DESIGN §5.2]
@@ -180,7 +181,7 @@ export const copy = {
   nodeRanIn: "ran in",
   meta: {
     deadlineLabel: "Registration closes",
-    releaseLabel: "Problem statements release",
+    submissionsLabel: "Submissions close",
     feeLabel: "registration fee",
     teamsLabel: "Teams of",
     soloAllowed: "Solo allowed",

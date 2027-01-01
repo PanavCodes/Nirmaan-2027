@@ -266,6 +266,12 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+### D-039 · 1 Jan 2027 · After the release, the countdown runs to the end of submissions
+**Why:** the timer vanished at 12:00 PM on 1 Jan, and the hero had no way to the statements. The user asked for both, and for the outdated submission text to be fixed.
+**Decision:** the hero counts to `dates.round1End` and has a "View problem statements" button. The FAQ and Round 1 list what the briefs ask for. Replaces the target in D-032.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

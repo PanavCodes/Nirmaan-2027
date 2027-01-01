@@ -16,7 +16,7 @@ export function ProblemHeroSection({ ps, total }: { ps: ProblemStatementT; total
   return (
     <section
       id="top"
-      aria-labelledby="problem-title"
+      aria-labelledby="top-title"
       data-section="top"
       className="surface-ink blueprint-grid relative flex min-h-svh items-center overflow-x-clip pb-16 pt-24"
     >
@@ -29,7 +29,7 @@ export function ProblemHeroSection({ ps, total }: { ps: ProblemStatementT; total
           <DotClock text={`PS${number}`} />
         </div>
 
-        <h1 id="problem-title" className="mt-8 font-display text-display-l font-semibold text-balance">
+        <h1 id="top-title" className="mt-8 font-display text-display-l font-semibold text-balance">
           {ps.title}
         </h1>
         <p className="mt-4 max-w-3xl font-display text-h3 font-medium text-balance">{ps.subtitle}</p>

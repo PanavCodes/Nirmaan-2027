@@ -9,7 +9,7 @@ import { formatMoment } from "@/lib/time";
 
 const { copy, links, dates } = content;
 
-/** Hero (DESIGN §5.2). The countdown runs to the problem statement release (D-032). */
+/** Hero (DESIGN §5.2). The countdown runs to the end of submissions (D-039). */
 export function HeroSection() {
   return (
     <section
@@ -43,6 +43,9 @@ export function HeroSection() {
             }
             after={<ButtonLink href="#timeline">{copy.hero.closedCta}</ButtonLink>}
           />
+          <ButtonLink href="#problems" variant="ghost" data-hero-problems="">
+            {copy.hero.ctaProblems}
+          </ButtonLink>
           <ButtonLink href="#faq" variant="ghost" data-open-bot="">
             {copy.hero.ctaBot}
           </ButtonLink>
@@ -50,14 +53,14 @@ export function HeroSection() {
 
         <Countdown
           className="mt-10"
-          target={dates.problemStatementsRelease.at}
+          target={dates.round1End.at}
           label={copy.hero.countdownLabel}
           units={copy.hero.countdownUnits}
         />
         {/* The date as text: what screen readers and no-JS visitors get. */}
         <p className="mt-4 font-mono text-mono-s uppercase text-muted" data-countdown-fallback>
-          {copy.meta.releaseLabel}: {formatMoment(dates.problemStatementsRelease)}
-          <Unconfirmed show={dates.problemStatementsRelease.unconfirmed} />
+          {copy.meta.submissionsLabel}: {formatMoment(dates.round1End)}
+          <Unconfirmed show={dates.round1End.unconfirmed} />
         </p>
         <DeadlineSwitch
           target={dates.registrationClose.at}

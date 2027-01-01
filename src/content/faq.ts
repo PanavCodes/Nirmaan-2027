@@ -14,7 +14,7 @@ export const faq = [
     id: "what-to-build",
     category: "hackathon",
     q: "What kind of projects should we build?",
-    a: "Find a task worth automating and build a solution that actually delivers. Problem statements across automation domains are released when Round 1 opens.",
+    a: "Find a task worth automating and build a solution that actually delivers. Pick one of the four problem statements on this site. Each has its full brief, a PDF and sample data.",
   },
   {
     id: "ai-experience",
@@ -33,7 +33,7 @@ export const faq = [
     id: "round-1-submission",
     category: "rounds",
     q: "What do we submit in Round 1?",
-    a: "A presentation in the format shared by the organisers, plus a video demonstrating your prototype.",
+    a: "Three things, on Unstop: a presentation of 6 to 8 slides in the Nirmaan '27 template, a demo video of up to 3 minutes, and a GitHub repository with commit history.",
   },
   {
     id: "round-1-dates",

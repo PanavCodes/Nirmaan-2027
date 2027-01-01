@@ -37,8 +37,7 @@
 ## 3. Rounds
 
 **Round 1 — Online Qualifier** (1 Jan 12:00 PM → 23 Jan 11:59 PM IST)
-- Registered teams submit a presentation using the format shared by the organisers.
-- Teams must also demonstrate a prototype through video.
+- Registered teams submit, on Unstop: a presentation of 6 to 8 slides in the Nirmaan '27 template, a demo video of up to 3 minutes, and a GitHub repository with commit history (from the briefs, 1 Jan 2027).
 - Submissions are assessed by the organising and evaluation panel.
 - Shortlisted teams announced on 24 Jan 2027, notified by email and phone.
 
@@ -130,12 +129,12 @@ Files: `public/briefs/` (PDF) and `public/data/` (ZIP). Left out of page and PDF
 
 **The Hackathon**
 1. *What is Nirmaan '27?* — A national-level AI & workflow automation hackathon by the Smart Process Automation and Research Club, Department of Computer Engineering, Mukesh Patel School of Technology Management & Engineering, Mumbai, co-organised with SheBuilds. Online qualifier, then an on-campus finale.
-2. *What kind of projects should we build?* — Find a task worth automating and build a solution that actually delivers. Problem statements across automation domains are released when Round 1 opens.
+2. *What kind of projects should we build?* — Find a task worth automating and build a solution that actually delivers. Pick one of the four problem statements on this site. Each has its full brief, a PDF and sample data.
 3. *Do I need AI/ML experience?* — No. All skill levels are welcome.
 4. *Is there a registration fee?* — Yes, ₹300 per team, paid on Unstop.
 
 **Rounds & Judging**
-5. *What do we submit in Round 1?* — A presentation in the format shared by the organisers, plus a video demonstrating your prototype.
+5. *What do we submit in Round 1?* — Three things, on Unstop: a presentation of 6 to 8 slides in the Nirmaan '27 template, a demo video of up to 3 minutes, and a GitHub repository with commit history.
 6. *When is Round 1?* — 1 Jan 2027, 12:00 PM to 23 Jan 2027, 11:59 PM IST.
 7. *When are results out?* — 24 Jan 2027. Shortlisted teams are notified by email and phone.
 8. *What happens at the finale?* — Shortlisted teams present to the jury in person at Mukesh Patel School of Technology Management & Engineering, Mumbai, on 30 Jan 2027, 8:00 AM to 6:00 PM IST. Each team gets 10 minutes to present, then 5 minutes of Q&A. Every team member must attend.
