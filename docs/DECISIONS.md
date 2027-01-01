@@ -272,6 +272,12 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+### D-040 · 1 Jan 2027 · Cloudflare Web Analytics counts visits
+**Why:** the user asked for a visitor count. Vercel Analytics (F15) only works on Vercel, and the site is served by a Cloudflare Worker.
+**Decision:** the Cloudflare snippet is in the root layout, only when `WORKERS_CI=1`. No package and no cookies. Numbers are in the Cloudflare dashboard, not on the site.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

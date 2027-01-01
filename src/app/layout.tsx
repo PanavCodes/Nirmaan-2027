@@ -69,6 +69,9 @@ export const viewport: Viewport = { themeColor: brand.ink };
 // Then the preloader gate, which reads the tier (DESIGN §4.6).
 const headScript = `document.documentElement.classList.replace("no-js","js");${tierScript()}${bootScript()}`;
 
+// Public by design: it is in every page's HTML and can only send visits, not read them.
+const cloudflareAnalyticsToken = "6f7466b8d70b4a1e8b0840999fad0753";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the head script changes this class before React hydrates.
@@ -85,6 +88,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RegisterClicks />
         {/* The script exists only on Vercel; elsewhere it would be a 404. */}
         {process.env.VERCEL && <Analytics />}
+        {/* Visitor count on the live Worker only, so local runs and tests aren't counted (D-040). */}
+        {process.env.WORKERS_CI === "1" && (
+          <script
+            type="module"
+            defer // what a module does anyway; the lint rule wants it spelled out
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })}
+          />
+        )}
       </body>
     </html>
   );
