@@ -48,10 +48,25 @@ export const copy = {
     unlockingPrefix: "Unlocking", // [DESIGN §5.5] — date/time come from content
     nudge: "Want a nudge? Join the WhatsApp community.", // [DESIGN §5.5]
     lockedSlots: 5, // [DESIGN §5.5] "4–6 node cards" — decorative only
-    askBot: "Ask NirmaanBot about", // [DESIGN §5.5]
-    deliverablesTitle: "Expected deliverables",
-    close: "Close",
     open: "Read the full statement", // [DESIGN §5.5]
+    releasedIntro: "Four problems from four companies. Pick one.",
+    by: "Problem statement by",
+  },
+  // Problem statement pages (/problems/ps-01 …)
+  problemPage: {
+    eyebrow: "Problem statement",
+    of: "of",
+    submit: "Submit on Unstop",
+    pdf: "Download PDF",
+    data: "Sample data",
+    closes: "Submissions close",
+    contents: "On this page",
+    facts: "At a glance",
+    submitTitle: "Built it? Submit it.",
+    submitBody: "Upload your presentation, demo video and GitHub link on Unstop. Deadlines are firm, with no extensions.",
+    others: "The other problem statements",
+    back: "All problem statements",
+    scrollTable: "Table, scrolls sideways",
   },
   finalCta: {
     line: "Don't just imagine solutions. Build them. Automate them. Make an impact.",

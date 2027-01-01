@@ -1,0 +1,1295 @@
+{
+ "id": "PS-01",
+ "lede": "Teams build a system that keeps every team in a product launch informed of what it owes, what it is waiting on and where the launch is stuck, so that hand-offs, not reminders, drive the work.",
+ "facts": [
+  {
+   "label": "Problem statement ID",
+   "value": "NRM27-PS01"
+  },
+  {
+   "label": "Title",
+   "value": "LaunchSync: a cross-team coordination system for new product development"
+  },
+  {
+   "label": "Organisation",
+   "value": "Dr. Rashel"
+  },
+  {
+   "label": "Theme",
+   "value": "Workflow automation and AI for operations"
+  },
+  {
+   "label": "Category",
+   "value": "Software"
+  },
+  {
+   "label": "Team size",
+   "value": "1 to 3 members"
+  },
+  {
+   "label": "Online round",
+   "value": "1 to 23 January 2027 (brief released 1 January, 12 PM)"
+  },
+  {
+   "label": "Offline final",
+   "value": "30 January 2027, Mukesh Patel School of Technology Management & Engineering, NMIMS, Mumbai"
+  },
+  {
+   "label": "Difficulty",
+   "value": "Intermediate to advanced"
+  }
+ ],
+ "sections": [
+  {
+   "id": "background",
+   "title": "Background",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Dr. Rashel launches each new product through about 16 dependent stages owned by six groups, and a single launch takes six months or more."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The main stages, in rough order (some run in parallel):"
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Product briefing (Marketing)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Benchmarking (Marketing, NPD)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Manufacturer selection (NPD, Procurement)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Sampling and quality checks (NPD, QC, manufacturer)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Primary packaging: bottles, tubes, jars (Procurement, vendors)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Secondary packaging: mono boxes, inner and outer cartons (Procurement, Design, vendors)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Printing (Design, vendors)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Labelling (Design, regulatory)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Final production (NPD, manufacturer)"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The teams involved are Marketing, NPD (New Product Development), Design, Procurement, Finance and outside vendors. Most stages cannot start until another team approves the one before, and several need an input from a third team (artwork, a quotation, a payment approval)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "title": "Problem",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Launches slip at the hand-offs between teams, not inside them, and today nothing makes those hand-offs visible."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The launch is tracked in a shared Excel sheet, phone calls and WhatsApp groups. As a result:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No shared picture:",
+          "b": true
+         },
+         {
+          "t": " no one can see at a glance which stage a product is at, who owns it or why it is stuck."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Late hand-offs:",
+          "b": true
+         },
+         {
+          "t": " a team finishing its stage does not warn the next team, so the next team starts preparing only after the hand-off, and days are lost in between."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Unseen events:",
+          "b": true
+         },
+         {
+          "t": " a rejected sample, a vendor’s revised lead time or a pending approval sits in one person’s inbox, and the sheet still shows the old plan."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Manual chasing:",
+          "b": true
+         },
+         {
+          "t": " teams spend their time following up with each other for approvals and inputs."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No learning:",
+          "b": true
+         },
+         {
+          "t": " the company cannot tell which stages, teams or vendors cause delays launch after launch."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Every week lost is a week a competitor can use to reach the shelf first."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "objective-and-expected-solution",
+   "title": "Objective and expected solution",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Build a coordination system in which each stage knows what it depends on and who depends on it, and uses that to tell the right person what to do before a delay happens."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "A strong solution will:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Model the launch as a "
+         },
+         {
+          "t": "dependency graph",
+          "b": true
+         },
+         {
+          "t": " of stages, owners, inputs and deadlines, not as rows in a sheet."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Turn every change of state (approved, rejected, delayed, nearly done) into a "
+         },
+         {
+          "t": "targeted message",
+          "b": true
+         },
+         {
+          "t": " to the people it affects, and only them."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Forecast",
+          "b": true
+         },
+         {
+          "t": " the launch date from the graph, and show which stages sit on the critical path."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Surface bottlenecks",
+          "b": true
+         },
+         {
+          "t": ", both live and from past launches."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Be simple enough for non-technical teams to use every day, on a laptop or a phone."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The expected outcome is a working prototype, demonstrated on the reference scenario below, that a team at Dr. Rashel could pilot on a real launch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "users-and-roles",
+   "title": "Users and roles",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Five kinds of user, each with different rights."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Role",
+      "Who",
+      "Can do"
+     ],
+     "rows": [
+      [
+       [
+        {
+         "t": "Stage owner"
+        }
+       ],
+       [
+        {
+         "t": "A member of Marketing, NPD, Design, Procurement or Finance"
+        }
+       ],
+       [
+        {
+         "t": "Update their own stages, add dated remarks, send and answer hand-off requests"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Team head"
+        }
+       ],
+       [
+        {
+         "t": "The head of each team"
+        }
+       ],
+       [
+        {
+         "t": "Everything a stage owner can, for the whole team; receives escalations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Admin"
+        }
+       ],
+       [
+        {
+         "t": "Launch or project manager"
+        }
+       ],
+       [
+        {
+         "t": "Edit any stage, set up products, stages, dependencies and rules"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Vendor"
+        }
+       ],
+       [
+        {
+         "t": "Outside supplier"
+        }
+       ],
+       [
+        {
+         "t": "Update the status of their own orders through a link or form, with no account"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Viewer"
+        }
+       ],
+       [
+        {
+         "t": "Anyone in the company"
+        }
+       ],
+       [
+        {
+         "t": "See every launch, read-only"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "functional-requirements",
+   "title": "Functional requirements",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Requirements 1 to 9 are mandatory; the bonus features break ties."
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Pipeline view:",
+          "b": true
+         },
+         {
+          "t": " every product with its current stage, owner, status and due date, readable at a glance on a laptop or a phone."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Role-based access:",
+          "b": true
+         },
+         {
+          "t": " owners update only their own stages with dated remarks; team heads and admins have wider rights; everyone can view everything."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Dependency engine:",
+          "b": true
+         },
+         {
+          "t": " a stage opens only when the stages it depends on are approved. Stages run in parallel where their dependencies allow. A rejection reopens only the affected stages and logs the reason."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Hand-off requests:",
+          "b": true
+         },
+         {
+          "t": " when a stage is 2 to 3 days from completion, its owner can send a request to the team that owns the next stage, or that must supply an input for it (artwork, a quotation, a finance approval)."
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "The request states what is needed, by when and for which stage."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "The receiving team accepts it, marks it in progress or flags a conflict."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "An unanswered request escalates like any overdue item."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "The system suggests these requests automatically for stages close to finishing."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Alerts and escalation:",
+          "b": true
+         },
+         {
+          "t": " a reminder before a due date, an alert when a stage is overdue, and an escalation to the team head after a threshold the team defines. Each owner gets a daily digest of what is pending on them."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Launch forecasting:",
+          "b": true
+         },
+         {
+          "t": " the expected launch date recalculates whenever a stage slips, and the critical path is highlighted."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "h",
+        "text": "Bottleneck identification:"
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "Live: how many products wait at each stage and on each team, and for how long against plan."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "Over time: average time per stage against plan, the stages that slip most, the vendors that miss lead times most, and the most common rejection reasons."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "Waiting time (on an approval, input or vendor) is shown apart from working time."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "The single biggest current bottleneck is flagged, with the team or vendor responsible."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Vendor registry:",
+          "b": true
+         },
+         {
+          "t": " quotations, minimum order quantity (MOQ), lead time and payment terms in one place, linked to the stages they affect."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "AI capability (at least one):",
+          "b": true
+         },
+         {
+          "t": " for example, finding dependencies between work as it might vary from product to product, reading vendor emails and QC reports to update stage status and lead times; drafting hand-off requests and vendor enquiries; or explaining in plain words why a launch date moved."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bonus"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Vendors update their order status through a link or form, with no account."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Version and approval history for artwork and sample files."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Delay prediction from past lead times."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Personalised enquiries sent to several vendors at once, with their replies logged."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "non-functional-requirements-and-constraints",
+   "title": "Non-functional requirements and constraints",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The system must hold up under real use, not only in a demo."
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Privacy:",
+          "b": true
+         },
+         {
+          "t": " vendor pricing visible only to Procurement and Finance."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Reliability:",
+          "b": true
+         },
+         {
+          "t": " no duplicate alerts; failed deliveries (a bounced email, an unreachable approver) are retried or escalated, never lost silently."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Audit trail:",
+          "b": true
+         },
+         {
+          "t": " every status change, remark and hand-off request is logged with who, what and when."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Usability:",
+          "b": true
+         },
+         {
+          "t": " a non-technical team member can update a stage within 5 minutes of first use."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Migration:",
+          "b": true
+         },
+         {
+          "t": " existing launch data can be imported from an Excel tracker."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Notification channels:",
+          "b": true
+         },
+         {
+          "t": " at least one real channel (email, WhatsApp, Slack or Teams) delivers alerts during the demo."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reference-scenario",
+   "title": "Reference scenario",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Every team’s demo video must replay this Monday morning, using the sample data provided."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Five launches are in progress. The "
+      },
+      {
+       "t": "Vitamin C Face Serum",
+       "i": true
+      },
+      {
+       "t": " is at Primary Packaging. Over the weekend:"
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "QC rejected the bottle sample. Nobody updated the tracker."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "The bottle vendor pushed its lead time back by 10 days, in an email only Procurement saw."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Design’s artwork approval for the serum has been pending for 4 days because the approver is on leave."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Procurement’s bottle re-sampling is now 2 days from completion, and Primary Packaging cannot start without Design’s updated label artwork."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Across the five launches, Design has three artwork approvals pending."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Show, in order:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "what each team sees when it opens the system;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "which alerts and escalations go out, and to whom;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the hand-off request from Procurement to Design, and Design’s response;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the serum’s new expected launch date and its critical path;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Design flagged as the current bottleneck, with the evidence."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-tools-and-ai-policy",
+   "title": "Data, tools and AI policy",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Teams get sample data on 1 January and may use any stack, but must be able to explain every part of what they submit."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Data provided on 1 January"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "The full list of stages, their owners and reference dependencies."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "5 launches in progress, set up for the reference scenario."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "10 to 15 completed launches with planned and actual dates per stage, vendors and rejection reasons, for bottleneck analysis."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A vendor list with sample quotations, MOQs, lead times and payment terms."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "All data is anonymised sample data."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tools"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Any stack is allowed: code, low-code or no-code (for example n8n, Make, Zapier, Notion, or Google Sheets with Apps Script). Working automation matters more than the tool behind it."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "AI policy"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may use AI tools to help you design and build."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may not submit a system you cannot explain. Every team member will be questioned on it at the final."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "List the AI tools you used, and what for, in your presentation."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deliverables-and-final-round",
+   "title": "Deliverables and final round",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Submissions close on 23 January at 11:59 PM; shortlisted teams present and defend their system on 30 January."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Online submission (by 23 January, 11:59 PM)"
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A presentation of 6 to 8 slides in the Nirmaan ‘27 template, covering:"
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "the problem and your approach;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "architecture diagram;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "data model (main entities and fields);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "core logic: the rules, scores or formulas behind each decision;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "automation map (trigger, condition, action, recipient for each automation);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "guardrails and failure handling;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "two design decisions, each with the alternative you rejected;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "AI tools used and what for."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A demo video of up to 3 minutes replaying the reference scenario."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A GitHub repository with commit history. Exported workflows (n8n or Make JSON, Zapier screenshots, Apps Script code) go in the repository."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Offline final (30 January)"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Each finalist presents their system, followed by a 5-minute Q&A on the architecture. Every team member may be asked."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -88,7 +88,49 @@ export const ProblemStatement = z.object({
   statement: z.string(),
   deliverables: z.array(z.string()),
   tags: z.array(z.string()),
+  /** What the title stands for, shown under it. */
+  subtitle: z.string(),
+  /** Address of its page: /problems/<slug>. */
+  slug: z.string().regex(/^ps-\d{2}$/),
+  company: z.object({
+    name: z.string(),
+    logo: z.object({ src: z.string().startsWith("/logos/"), width: z.number(), height: z.number() }),
+  }),
+  files: z.object({
+    pdf: z.string().startsWith("/briefs/"),
+    data: z.string().startsWith("/data/"),
+    dataSize: z.string(),
+  }),
 });
+
+/** A full brief (src/content/briefs/*.json), converted word for word from the organisers' document. */
+const BriefRun = z.object({
+  t: z.string(),
+  b: z.boolean().optional(),
+  i: z.boolean().optional(),
+  c: z.boolean().optional(), // code
+});
+export type BriefRunT = z.infer<typeof BriefRun>;
+export type BriefBlockT =
+  | { type: "h"; text: string }
+  | { type: "p"; runs: BriefRunT[] }
+  | { type: "ul" | "ol"; items: BriefBlockT[][] }
+  | { type: "table"; head: string[]; rows: BriefRunT[][][] };
+const BriefBlock: z.ZodType<BriefBlockT> = z.lazy(() =>
+  z.union([
+    z.object({ type: z.literal("h"), text: z.string() }),
+    z.object({ type: z.literal("p"), runs: z.array(BriefRun) }),
+    z.object({ type: z.enum(["ul", "ol"]), items: z.array(z.array(BriefBlock)) }),
+    z.object({ type: z.literal("table"), head: z.array(z.string()), rows: z.array(z.array(z.array(BriefRun))) }),
+  ]),
+);
+export const Brief = z.object({
+  id: z.string().regex(/^PS-\d{2}$/),
+  lede: z.string(),
+  facts: z.array(z.object({ label: z.string(), value: z.string() })),
+  sections: z.array(z.object({ id: z.string(), title: z.string(), blocks: z.array(BriefBlock) })),
+});
+export type BriefT = z.infer<typeof Brief>;
 
 export const ProblemSet = z.object({
   release: Moment,

@@ -36,8 +36,9 @@ export const totalRows = (text: string) => {
   const lines = text.split("\n").length;
   return lines * DOT_ROWS + (lines - 1) * LINE_GAP;
 };
-/** "DD:HH:MM:SS" as DD:HH over MM:SS. Same length, so both share one layout. */
+/** "DD:HH:MM:SS" as DD:HH over MM:SS. Same length, so both share one layout. Other text stays on one line. */
 export const stack = (text: string) => {
+  if (text.split(":").length !== 4) return text;
   const second = text.indexOf(":", text.indexOf(":") + 1);
   return `${text.slice(0, second)}\n${text.slice(second + 1)}`;
 };

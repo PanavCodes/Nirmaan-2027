@@ -258,6 +258,14 @@ Append new decisions at the bottom. Never edit an old one — supersede it with 
 **Made by:** Claude Opus 5.6, at the user's request
 
 ---
+### D-038 · 1 Jan 2027 · Each problem statement has its own page
+**Why:** the briefs are 1,500 to 2,000 words with tables. The side panel (DESIGN §5.5) showed one paragraph and had no place for the PDF or the sample data. The user asked for a new page with the hero's infinity, the timer's digits for the number, and the company's logo.
+**Decision:** `/problems/ps-01` to `ps-04`, static, built only after the release time (D-023 still holds). Homepage cards link there in a new tab; the panel and its dev fixture are gone. The number is `DotClock` with "P" and "S" added. Briefs are typed JSON outside `content`, so the homepage and NirmaanBot don't carry them. `ProblemStatement` gained `slug`, `subtitle`, `company` and `files`. The boot overlay plays on the homepage only.
+**Trade-off:** the pages have no chat button. Files in `public/` are public as soon as they are pushed, whatever the clock says.
+**Limit:** Cloudflare refuses files over 25 MB; the biggest ZIP is 10 MB.
+**Made by:** Claude Opus 5.6, at the user's request
+
+---
 <!-- Template for new entries
 ### D-0XX · DD Mon YYYY · <decision>
 **Why:**

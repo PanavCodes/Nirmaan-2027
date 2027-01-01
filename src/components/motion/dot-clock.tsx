@@ -13,6 +13,7 @@ const PHONE = "(width < 40rem)"; // same as max-sm: below
  * something moves. Full: digits morph. Lite: digits switch, dots still react.
  * Reduced: nothing moves, dots near the pointer only change colour.
  * Phones get two lines (DD:HH over MM:SS), so the digits can be bigger.
+ * Also draws the number on the problem statement pages ("PS01").
  * Decorative: the sentence next to it carries the information.
  */
 export function DotClock({ text }: { text: string }) {
@@ -81,7 +82,7 @@ export function DotClock({ text }: { text: string }) {
       .catch(() => undefined)
       .then(() => {
         if (gone) return;
-        masks = makeMasks("0123456789:–", css.fontFamily);
+        masks = makeMasks("0123456789:–PS", css.fontFamily);
         build();
       });
 

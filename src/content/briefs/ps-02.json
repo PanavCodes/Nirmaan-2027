@@ -1,0 +1,1238 @@
+{
+ "id": "PS-02",
+ "lede": "Teams build a system that turns every enquiry into a tracked lead with a clear next step, so that no buyer is lost because a call went unlogged or a follow-up was forgotten.",
+ "facts": [
+  {
+   "label": "Problem statement ID",
+   "value": "NRM27-PS02"
+  },
+  {
+   "label": "Title",
+   "value": "FollowThrough: an AI-assisted lead-to-cash engine for B2B equipment sales"
+  },
+  {
+   "label": "Organisation",
+   "value": "IFOC (Thermaflow)"
+  },
+  {
+   "label": "Theme",
+   "value": "Sales automation and AI for revenue operations"
+  },
+  {
+   "label": "Category",
+   "value": "Software"
+  },
+  {
+   "label": "Team size",
+   "value": "1 to 3 members"
+  },
+  {
+   "label": "Online round",
+   "value": "1 to 23 January 2027 (brief released 1 January, 12 PM)"
+  },
+  {
+   "label": "Offline final",
+   "value": "30 January 2027, Mukesh Patel School of Technology Management & Engineering, NMIMS, Mumbai"
+  },
+  {
+   "label": "Difficulty",
+   "value": "Intermediate to advanced"
+  }
+ ],
+ "sections": [
+  {
+   "id": "background",
+   "title": "Background",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "IFOC sells steam bath generators and related equipment under its Thermaflow brand to hotels, spas, gyms, builders and home buyers across India."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Most enquiries arrive organically, from the Thermaflow website and B2B portals (IndiaMART, ExportersIndia, TradeIndia); referrals bring the rest. A typical sale runs:"
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Enquiry (website, portal, call or referral)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "First call to understand the requirement (room size, usage, budget)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Quotation"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Follow-ups by call and WhatsApp, often over several weeks"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Order and advance payment"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Installation"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Balance payment, usually due a set time after installation"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The sales team is a mix of experienced staff, new employees and interns. Leads are tracked in Excel sheets and a basic CRM that is updated by hand."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "title": "Problem",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Deals are lost between conversations, not in them: what was said on a call, and what should happen next, lives in one person’s memory."
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Scattered enquiries:",
+          "b": true
+         },
+         {
+          "t": " leads land in separate portal dashboards, the website inbox and personal phones, and the same buyer often appears twice."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Unlogged calls:",
+          "b": true
+         },
+         {
+          "t": " the CRM records only “call attempted”. The requirement, the objection and the promised next step are not written down."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Guesswork follow-ups:",
+          "b": true
+         },
+         {
+          "t": " new staff and interns do not know when to follow up, by which channel, or what to say, and wait for a senior to tell them."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Uneven messages:",
+          "b": true
+         },
+         {
+          "t": " follow-up messages vary in tone and English, and the same wording goes to a first-time home buyer and a large hotel client."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Forgotten money:",
+          "b": true
+         },
+         {
+          "t": " balance payments due after installation depend on someone remembering to ask."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No learning:",
+          "b": true
+         },
+         {
+          "t": " the company cannot tell which source, rep or follow-up pattern actually converts."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "objective-and-expected-solution",
+   "title": "Objective and expected solution",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Build a system in which every lead always has an owner, a score and a next step, and the system prompts the right person to take that step on time."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "A strong solution will:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Bring every enquiry into "
+         },
+         {
+          "t": "one deduplicated pipeline",
+          "b": true
+         },
+         {
+          "t": ", whatever its source."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Turn each call into a "
+         },
+         {
+          "t": "structured record",
+          "b": true
+         },
+         {
+          "t": " (requirement, objections, agreed next step) with little typing."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Score",
+          "b": true
+         },
+         {
+          "t": " each lead with a transparent rubric and suggest the next follow-up date, channel and message."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Draft messages",
+          "b": true
+         },
+         {
+          "t": " a rep can send after one review, in the right tone for each customer."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Track "
+         },
+         {
+          "t": "won deals through to the final payment",
+          "b": true
+         },
+         {
+          "t": "."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Be simple enough for an intern to use from day one, on a laptop or a phone."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The expected outcome is a working prototype, demonstrated on the reference scenario below, that IFOC’s sales team could pilot on live leads."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "users-and-roles",
+   "title": "Users and roles",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Four kinds of "
+      },
+      {
+       "t": "user",
+       "i": true
+      },
+      {
+       "t": ", each with different rights."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Role",
+      "Who",
+      "Can do"
+     ],
+     "rows": [
+      [
+       [
+        {
+         "t": "Sales rep"
+        }
+       ],
+       [
+        {
+         "t": "Sales staff, new employees and interns"
+        }
+       ],
+       [
+        {
+         "t": "Work their own leads: log calls, update stages, send approved messages"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Sales manager"
+        }
+       ],
+       [
+        {
+         "t": "Head of sales"
+        }
+       ],
+       [
+        {
+         "t": "See and reassign every lead, set scoring and follow-up rules, receive escalations"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Accounts"
+        }
+       ],
+       [
+        {
+         "t": "Accounts team"
+        }
+       ],
+       [
+        {
+         "t": "See won deals and their payment milestones only"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Admin"
+        }
+       ],
+       [
+        {
+         "t": "Owner or general manager"
+        }
+       ],
+       [
+        {
+         "t": "Everything, plus products, templates and user setup"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "functional-requirements",
+   "title": "Functional requirements",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Requirements 1 to 9 are mandatory; the bonus features break ties."
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Unified lead inbox:",
+          "b": true
+         },
+         {
+          "t": " enquiries from the website, IndiaMART, ExportersIndia and TradeIndia (sample exports provided) and manual entries land in one list. Duplicates (same phone or email) are merged, keeping every source."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Lead timeline:",
+          "b": true
+         },
+         {
+          "t": " every call, message, quotation and remark sits on one timeline per lead, with who did it and when."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Call capture:",
+          "b": true
+         },
+         {
+          "t": " a rep logs a call in under 2 minutes by typing rough notes, speaking a voice note or uploading a transcript. The system turns it into a structured record: requirement, budget, timeline, objections and agreed next step."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Lead scoring:",
+          "b": true
+         },
+         {
+          "t": " each lead gets a score from a rubric the manager can edit (for example requirement clarity, budget fit, timeline, responsiveness), labelled hot, warm or cold. The reasons behind the score are always shown."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Follow-up engine:",
+          "b": true
+         },
+         {
+          "t": " after every interaction the system suggests the next follow-up date and channel (call, WhatsApp or email) from the stage and score."
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "Each rep gets a daily list of follow-ups due, ordered by priority."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "Overdue follow-ups escalate to the sales manager."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "When a rep is absent, their due follow-ups can be reassigned in one step."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Message drafting:",
+          "b": true
+         },
+         {
+          "t": " the system drafts follow-up messages from the lead’s history and the product catalogue, casual for WhatsApp or formal for email. A rep reviews and edits before anything is sent. Tone rules apply per customer type (for example, no blunt mention of payment to large institutional clients)."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Non-response sequence:",
+          "b": true
+         },
+         {
+          "t": " after a set number of unanswered attempts (default 10, editable), the system sends a polite closing message and closes the lead. A reply from the customer reopens it automatically."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Payment follow-up:",
+          "b": true
+         },
+         {
+          "t": " for each won deal the system tracks the advance and the balance against their milestones (for example, balance due 7 days after installation), and reminds the rep and Accounts before each due date."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Pipeline dashboard:",
+          "b": true
+         },
+         {
+          "t": " leads by stage, conversion rate and time to close by source and by rep, and the follow-ups missed this week."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bonus"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "AI calling: the system dials a shortlist of leads in turn and hands a call to a human rep the moment the customer shows interest."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "WhatsApp Business integration for two-way messaging."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Messages and call notes in Hindi or Hinglish as well as English."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Cost per lead and per won deal by source, from portal costs provided."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "non-functional-requirements-and-constraints",
+   "title": "Non-functional requirements and constraints",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The system must hold up under real use, not only in a demo."
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Human approval:",
+          "b": true
+         },
+         {
+          "t": " no message reaches a customer without a rep’s approval, except the closing message in requirement 7, which the manager can switch on or off."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No over-messaging:",
+          "b": true
+         },
+         {
+          "t": " a customer never gets the same message twice, nor any message after opting out or after their lead is closed."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Privacy:",
+          "b": true
+         },
+         {
+          "t": " customer phone numbers and emails are visible only to the assigned rep, the manager and the admin."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Audit trail:",
+          "b": true
+         },
+         {
+          "t": " every stage change, message and reassignment is logged with who, what and when."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Migration:",
+          "b": true
+         },
+         {
+          "t": " existing leads can be imported from an Excel sheet."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Notification channels:",
+          "b": true
+         },
+         {
+          "t": " at least one real channel (email, WhatsApp, SMS or Telegram) delivers reminders during the demo."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reference-scenario",
+   "title": "Reference scenario",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Every team’s demo video must replay this Monday morning, using the sample data provided."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "It is 10 AM. The pipeline holds 40 open leads. Since Friday evening:"
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Six new enquiries arrived: three from IndiaMART, two from the website and one from TradeIndia. One of the IndiaMART enquiries is from a buyer already in the pipeline under a different name."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "On Friday, intern Riya called "
+         },
+         {
+          "t": "Sea Breeze Resort",
+          "i": true
+         },
+         {
+          "t": ". The buyer wants a steam bath generator for a six-person steam room, asked for a quotation and will decide within two weeks. Riya logged only “call done”. Her call transcript is in the sample data."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Hotel Orchid Crest",
+          "i": true
+         },
+         {
+          "t": " had its unit installed last Monday. Its balance of 40% is due 7 days after installation, and nobody has reminded the client."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A gym owner’s lead has reached its tenth unanswered call and WhatsApp message."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Senior rep Imran is on leave today. Eight of his leads have follow-ups due."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Show, in order:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the unified inbox, with the duplicate enquiry merged;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Riya’s call turned into a structured record, a score with its reasons, a next follow-up date, and a drafted quotation message;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "each rep’s follow-up list for today, and Imran’s leads reassigned;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the payment reminder for Hotel Orchid Crest, in a tone suited to a large client;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the closing message sent to the gym owner and the lead closed;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the manager’s dashboard after the morning’s work."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-tools-and-ai-policy",
+   "title": "Data, tools and AI policy",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Teams get sample data on 1 January and may use any stack, but must be able to explain every part of what they submit."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Data provided on 1 January"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "150 to 200 open leads as exported from the website, IndiaMART, ExportersIndia and TradeIndia, each in its own format, with some duplicates."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "6 months of closed leads with source, stages, dates, rep and outcome (won or lost), for scoring and the dashboard."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "10 call transcripts in English, Hindi and Hinglish, including Riya’s call with Sea Breeze Resort."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "The Thermaflow product catalogue with models, specifications and price bands."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "The message templates the sales team uses today."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "All data is anonymised sample data."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tools"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Any stack is allowed: code, low-code or no-code (for example n8n, Make, Zapier, Notion, or Google Sheets with Apps Script). Working automation matters more than the tool behind it."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "AI policy"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may use AI tools to help you design and build."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may not submit a system you cannot explain. Every team member will be questioned on it at the final."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "List the AI tools you used, and what for, in your presentation."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deliverables-and-final-round",
+   "title": "Deliverables and final round",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Submissions close on 23 January at 11:59 PM; shortlisted teams present and defend their system on 30 January."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Online submission (by 23 January, 11:59 PM)"
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A presentation of 6 to 8 slides in the Nirmaan ‘27 template, covering:"
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "the problem and your approach;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "architecture diagram;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "data model (main entities and fields);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "core logic: the rules, scores or formulas behind each decision;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "automation map (trigger, condition, action, recipient for each automation);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "guardrails and failure handling;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "two design decisions, each with the alternative you rejected;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "AI tools used and what for."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A demo video of up to 3 minutes replaying the reference scenario."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A GitHub repository with commit history. Exported workflows (n8n or Make JSON, Zapier screenshots, Apps Script code) go in the repository."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

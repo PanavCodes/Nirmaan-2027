@@ -79,7 +79,7 @@ test("nothing sticks out sideways at in-between widths", async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     // Not innerWidth: on a phone that grows along with the overflow and hides it.
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
-    const cards = await page.locator("[data-locked-card]").evaluateAll((els) => els.map((el) => (el as HTMLElement).offsetLeft + (el as HTMLElement).offsetWidth - (el.parentElement?.offsetWidth ?? 0)));
+    const cards = await page.locator("[data-ps-card]").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().right - (el.parentElement?.getBoundingClientRect().right ?? 0)));
     expect(Math.max(...cards), `problem cards at ${width}px`).toBeLessThanOrEqual(1);
   }
 });

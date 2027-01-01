@@ -1,0 +1,1323 @@
+{
+ "id": "PS-04",
+ "lede": "Teams build an agent that turns one marketing brief into on-brand posts for every channel, checks each one against brand rules in code, publishes on schedule, and stops for a human whenever something is missing or wrong.",
+ "facts": [
+  {
+   "label": "Problem statement ID",
+   "value": "NRM27-PS04"
+  },
+  {
+   "label": "Title",
+   "value": "Campaign Autopilot: one brief to an on-brand launch on every channel"
+  },
+  {
+   "label": "Organisation",
+   "value": "Supervity"
+  },
+  {
+   "label": "Theme",
+   "value": "Marketing, content and publishing automation"
+  },
+  {
+   "label": "Category",
+   "value": "Software"
+  },
+  {
+   "label": "Team size",
+   "value": "1 to 3 members"
+  },
+  {
+   "label": "Online round",
+   "value": "1 to 23 January 2027 (brief released 1 January, 12 PM)"
+  },
+  {
+   "label": "Offline final",
+   "value": "30 January 2027, Mukesh Patel School of Technology Management & Engineering, NMIMS, Mumbai"
+  },
+  {
+   "label": "Difficulty",
+   "value": "Intermediate to advanced"
+  }
+ ],
+ "sections": [
+  {
+   "id": "background",
+   "title": "Background",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Aarushi is Growth Marketing Lead at a fast-growing technology company. Her team is preparing a major product launch, and its campaign runs across tools that do not talk to each other."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "She drafts the core message in Google Docs, cuts it down to fit X’s character limit, rewrites it in LinkedIn’s professional tone, turns it into a WordPress blog post and adapts it again for the newsletter. Every launch repeats this by hand."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "As campaigns and channels multiply, the copies drift apart: a price changes in one post but not another, a link breaks, a claim slips in that legal never approved. Campaigns go out late, and some mistakes are found only after they are public."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "A typical launch in the sample data"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Metric",
+      "What it means",
+      "Sample value"
+     ],
+     "rows": [
+      [
+       [
+        {
+         "t": "Channels per launch"
+        }
+       ],
+       [
+        {
+         "t": "LinkedIn, X, blog and newsletter"
+        }
+       ],
+       [
+        {
+         "t": "4"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Pieces per launch"
+        }
+       ],
+       [
+        {
+         "t": "Posts, threads, articles and emails across all channels"
+        }
+       ],
+       [
+        {
+         "t": "12"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Manual adaptation time"
+        }
+       ],
+       [
+        {
+         "t": "Time to rewrite one piece for one channel by hand"
+        }
+       ],
+       [
+        {
+         "t": "40 minutes"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Review rounds"
+        }
+       ],
+       [
+        {
+         "t": "Times a piece goes back and forth before approval"
+        }
+       ],
+       [
+        {
+         "t": "2"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Late catches"
+        }
+       ],
+       [
+        {
+         "t": "Pieces found with a brand or fact error after publishing"
+        }
+       ],
+       [
+        {
+         "t": "1 in 8"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "X limit"
+        }
+       ],
+       [
+        {
+         "t": "Characters per post"
+        }
+       ],
+       [
+        {
+         "t": "280"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "These numbers set the baseline your agent must beat. All values are synthetic."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "title": "Problem",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Today one brief becomes a dozen hand-made copies, and nothing checks them against the brief or the brand before they go out."
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Manual rework:",
+          "b": true
+         },
+         {
+          "t": " every channel is rewritten from scratch, so a launch takes days of copy work."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Drift:",
+          "b": true
+         },
+         {
+          "t": " prices, dates, product names and links differ between channels."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Late catches:",
+          "b": true
+         },
+         {
+          "t": " missing details, dead links and unapproved claims are found after publishing."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No visibility:",
+          "b": true
+         },
+         {
+          "t": " nobody can see in one place what is drafted, approved, scheduled, published or failed."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "objective-and-expected-solution",
+   "title": "Objective and expected solution",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Build an agent that reads a campaign brief, writes content for each channel, checks every piece against the brief and the brand rules, and publishes on schedule, sending anything unclear to a human first."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "A strong solution will:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Turn each brief into a "
+         },
+         {
+          "t": "campaign record",
+          "b": true
+         },
+         {
+          "t": ": product, audience, key message, offer, price, dates, links and call to action."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Adapt",
+          "b": true
+         },
+         {
+          "t": " the message to each channel’s tone, format and limits."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Run a "
+         },
+         {
+          "t": "brand-rule checker in code",
+          "b": true
+         },
+         {
+          "t": " that names the exact rule and words that fail."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Act through a fixed set of "
+         },
+         {
+          "t": "actions",
+          "b": true
+         },
+         {
+          "t": ", each logged with its trigger and reason."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Stop for a human",
+          "b": true
+         },
+         {
+          "t": " when a fact is missing, conflicting or unapproved, before anything is published."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The expected outcome is a working prototype that catches the problems planted in the sample briefs and cuts time per campaign against the manual baseline."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "users-and-roles",
+   "title": "Users and roles",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Four kinds of user. The audience is simulated through the engagement data."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Role",
+      "Who",
+      "Can do"
+     ],
+     "rows": [
+      [
+       [
+        {
+         "t": "Marketing lead"
+        }
+       ],
+       [
+        {
+         "t": "Owns the campaign"
+        }
+       ],
+       [
+        {
+         "t": "Submit briefs; set brand rules and channel settings; approve high-risk content"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Content reviewer"
+        }
+       ],
+       [
+        {
+         "t": "Brand or legal reviewer"
+        }
+       ],
+       [
+        {
+         "t": "See flagged items; approve, edit or reject them"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Channel owner"
+        }
+       ],
+       [
+        {
+         "t": "Runs one channel"
+        }
+       ],
+       [
+        {
+         "t": "See that channel’s queue, schedule and publish status"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Admin"
+        }
+       ],
+       [
+        {
+         "t": "Tech or ops team"
+        }
+       ],
+       [
+        {
+         "t": "Set up channels, users, rules and connections"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "functional-requirements",
+   "title": "Functional requirements",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Requirements 1 to 9 are mandatory; the bonus features break ties."
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Brief intake:",
+          "b": true
+         },
+         {
+          "t": " read the provided briefs (Markdown, Word and Notion export) and extract a campaign record. Show the line of the brief each fact came from."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Gaps and conflicts:",
+          "b": true
+         },
+         {
+          "t": " before writing anything, detect missing required fields (launch date, price, link, call to action), facts that contradict each other, and links marked dead in the link list. Send each to flag_for_human() with the reason."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Channel adaptation:",
+          "b": true
+         },
+         {
+          "t": " produce content for four channels, following channel_rules.json:"
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "LinkedIn post, up to 3,000 characters, professional tone;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "X post or thread, each post up to 280 characters;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "blog article of 600 to 900 words with headings and a meta description of up to 155 characters;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "newsletter email with a subject of up to 60 characters and a preview line of up to 90."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Brand-rule checker:",
+          "b": true
+         },
+         {
+          "t": " code that checks every piece against the brand guide (banned phrases, claims not on the approved list, required disclaimers, hashtag and emoji limits) and returns pass or fail with the rule and the exact words."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Fact lock:",
+          "b": true
+         },
+         {
+          "t": " every price, date, product name and link in every piece must match the campaign record. A mismatch blocks publishing."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Action API:",
+          "b": true
+         },
+         {
+          "t": " every step acts through six actions, built as functions or webhook endpoints: create_draft(), check_draft(), schedule_post(), publish_now(), notify_team() and flag_for_human(). Each call is logged."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Publishing:",
+          "b": true
+         },
+         {
+          "t": " schedule and publish through the provided mock publishing API, which enforces rate limits and fails some calls on purpose. Retry with backoff, and report the final status of every piece."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Human approval queue:",
+          "b": true
+         },
+         {
+          "t": " flagged briefs and pieces land in a queue where the reviewer approves, edits or rejects them. If no one acts in time, the piece is held, never published."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Dashboard:",
+          "b": true
+         },
+         {
+          "t": " campaigns, pieces per channel with their check results, the schedule, publish status, failures and retries, the action log, and time per campaign against the manual baseline."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bonus"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "The best time to post on each channel, learned from the engagement history."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Two variants of a post with a predicted winner, based on past engagement."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A Hindi version of a post that passes the same checks."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Repurposing a webinar transcript into a campaign."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guardrails-and-constraints",
+   "title": "Guardrails and constraints",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "These rules must be enforced in code, not left to the reviewer."
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Nothing unchecked goes out:",
+          "b": true
+         },
+         {
+          "t": " a piece publishes only after it passes the brand-rule checker and the fact lock."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Flagged means held:",
+          "b": true
+         },
+         {
+          "t": " anything sent to flag_for_human() never publishes on its own, even after a timeout."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No invented claims:",
+          "b": true
+         },
+         {
+          "t": " only claims on the approved list; no made-up numbers, awards, customer names or quotes."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Facts from the brief only:",
+          "b": true
+         },
+         {
+          "t": " prices, dates, names and links come from the campaign record, never from the model."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Rate limits:",
+          "b": true
+         },
+         {
+          "t": " stay within each channel’s limit, retry a failed call at most 3 times with backoff, then notify the team."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Traceability:",
+          "b": true
+         },
+         {
+          "t": " every action logs its trigger, its input and its reason."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Notification channels:",
+          "b": true
+         },
+         {
+          "t": " at least one real channel (email, WhatsApp, Slack or Telegram) carries notify_team() or flag_for_human() during the demo."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reference-scenario",
+   "title": "Reference scenario",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Every team’s demo video must replay this launch, using the sample data provided."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Orbitly, a fictional software company, launches Relay 2.0, its meeting-notes assistant, on 15 January. Brief B03 arrives on Monday morning:"
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "The price conflicts:",
+          "b": true
+         },
+         {
+          "t": " the summary gives the early-bird price as ₹499 a month, the pricing table as ₹599."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "The sign-up link is dead:",
+          "b": true
+         },
+         {
+          "t": " it is marked 404 in the link list."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "An unapproved claim:",
+          "b": true
+         },
+         {
+          "t": " the key message calls Relay “India’s #1 AI note-taker”, which is not on the approved list."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Too long for X:",
+          "b": true
+         },
+         {
+          "t": " the first X draft runs to 312 characters."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Publishing fails:",
+          "b": true
+         },
+         {
+          "t": " the mock API rejects the LinkedIn schedule call twice before accepting it."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Show, in order:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the campaign record for B03, with the source line of each fact;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the price conflict and dead link flagged before any content is written, and the reviewer’s decision;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the four channel pieces, each with its check results;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the checker blocking the unapproved claim, and the approved wording used instead;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the X post brought within the limit, as a shorter post or a thread;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the LinkedIn retries and the final scheduled status, with a notification on a real channel;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the dashboard for B03, with time taken against the manual baseline."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-tools-and-ai-policy",
+   "title": "Data, tools and AI policy",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Teams get sample data on 1 January and may use any stack, but must be able to explain every part of what they submit."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Data provided on 1 January"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "briefs/: 8 campaign briefs in Markdown, Word and Notion export, some with planted gaps, conflicts and bad links"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "brand_guide.md: voice, tone, banned phrases, required disclaimers, hashtag and emoji rules"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "approved_claims.csv: the only claims that may appear, with their exact wording"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "channel_rules.json: format, length and tone rules for LinkedIn, X, blog and newsletter"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "links.csv: every URL in the briefs, with its status (live or dead)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "past_posts.csv: 200 past posts with channel, date, time and engagement"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "mock_api/: a mock publishing API with its spec, rate limits and deliberate failures"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A time sheet: manual minutes per piece per channel, and review time per round"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "All data is synthetic, modelled on real launch campaigns."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tools"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Any stack is allowed: code, low-code or no-code (for example n8n, Make, Zapier, Notion, or Google Sheets with Apps Script). The brand-rule checker, the fact lock and the guardrails must be your own logic, not a single prompt to a language model. A language model may write the content."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "AI policy"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may use AI tools to help you design and build."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may not submit a system you cannot explain. Every team member will be questioned on it at the final."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "List the AI tools you used, and what for, in your presentation."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deliverables-and-final-round",
+   "title": "Deliverables and final round",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Submissions close on 23 January at 11:59 PM; shortlisted teams present and defend their system on 30 January."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Online submission (by 23 January, 11:59 PM)"
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A presentation of 6 to 8 slides in the Nirmaan ‘27 template, covering:"
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "the problem and your approach;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "architecture diagram;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "data model (main entities and fields);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "core logic: the rules, scores or formulas behind each decision;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "automation map (trigger, condition, action, recipient for each automation);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "guardrails and failure handling;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "two design decisions, each with the alternative you rejected;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "AI tools used and what for."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A demo video of up to 3 minutes replaying the reference scenario."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A GitHub repository with commit history. Exported workflows (n8n or Make JSON, Zapier screenshots, Apps Script code) go in the repository."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Judges will rerun your pipeline on the sample briefs at the final."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

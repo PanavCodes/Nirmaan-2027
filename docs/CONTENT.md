@@ -92,7 +92,16 @@ Google Maps search link: `https://www.google.com/maps/search/?api=1&query=MPSTME
 
 ## 8. Problem statements
 
-**TBA.** Do not write placeholders that look like real statements. Schema in `ARCHITECTURE.md` (`ProblemStatement`). Until filled, the section uses the locked state and the bot says: "Problem statements haven't been released yet — they drop when Round 1 opens. Join the WhatsApp community to get notified."
+Released 1 Jan 2027, 12:00 PM IST. Order and numbers as given by the organisers (1 Jan 2027). Full text: `src/content/briefs/*.json`, converted word for word from their documents.
+
+| ID | Title | Company | Page |
+|---|---|---|---|
+| PS-01 | LaunchSync | Dr. Rashel | `/problems/ps-01` |
+| PS-02 | FollowThrough | IFOC (Thermaflow) | `/problems/ps-02` |
+| PS-03 | Ghost Stock | Zepto | `/problems/ps-03` |
+| PS-04 | Campaign Autopilot | Supervity | `/problems/ps-04` |
+
+Files: `public/briefs/` (PDF) and `public/data/` (ZIP). Left out of page and PDF: the evaluation weights (organisers, 27 Dec: don't publish judging criteria; Dr. Rashel's still needed sign-off) and the "Organiser notes" in PS-01. One sentence in PS-01 requirement 9 was cut off in the document ("or t") and ends after "moved".
 
 ## 9. Copy blocks
 

@@ -1,7 +1,7 @@
 /**
  * Preloader gate (DESIGN §4.6). The head script decides pre-paint whether the
  * boot overlay plays (`html[data-boot="1"]`): once per session, never on the
- * reduced tier, never on a deep link (the visitor is heading somewhere).
+ * reduced tier, never on a deep link or another page (the visitor is heading somewhere).
  * The preloader island sets "done" when the hero is being revealed.
  */
 export const BOOT_KEY = "nirmaanBooted";
@@ -9,7 +9,7 @@ export const BOOTED_EVENT = "nirmaan:booted";
 
 /** Pre-paint script body; must run after the tier script (reads data-tier). */
 export function bootScript(): string {
-  return `try{var d=document.documentElement;if(d.dataset.tier!=="reduced"&&!location.hash&&!sessionStorage.getItem(${JSON.stringify(BOOT_KEY)}))d.dataset.boot="1"}catch(e){}`;
+  return `try{var d=document.documentElement;if(d.dataset.tier!=="reduced"&&!location.hash&&location.pathname==="/"&&!sessionStorage.getItem(${JSON.stringify(BOOT_KEY)}))d.dataset.boot="1"}catch(e){}`;
 }
 
 const BOOT_MAX_MS = 2500; // never hold the hero longer than this

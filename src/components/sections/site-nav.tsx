@@ -10,9 +10,11 @@ const { copy, links } = content;
 /**
  * Nav (DESIGN §5.1). Server shell + islands: NavBehaviour (solid-after-80px,
  * hide/show, progress wire), NavLinks (active underline), MobileMenu (overlay).
- * No-JS: solid bar and the <details> menu fallback.
+ * No-JS: solid bar and the <details> menu fallback. `home` is "/" on other pages,
+ * where the section links lead back to the homepage.
  */
-export function SiteNav() {
+export function SiteNav({ home = "" }: { home?: "" | "/" }) {
+  const navLinks = copy.nav.links.map((l) => ({ ...l, href: `${home}${l.href}` }));
   return (
     <header
       data-site-nav
@@ -26,7 +28,7 @@ export function SiteNav() {
       </a>
       <nav className="mx-auto flex h-16 w-full max-w-site items-center justify-between gap-4 px-gutter-mobile md:px-gutter">
         <a
-          href="#top"
+          href={home || "#top"}
           aria-label={copy.nav.home}
           className="whitespace-nowrap font-display text-body-l font-semibold tracking-tight md:text-h3"
         >
@@ -34,19 +36,22 @@ export function SiteNav() {
           <span className="text-accent"> {copy.hero.titleYear}</span>
         </a>
 
-        <NavLinks links={copy.nav.links} />
+        <NavLinks links={navLinks} />
 
         <div className="flex items-center gap-2">
-          <span className="hidden lg:inline-flex">
-            <ButtonLink href="#faq" variant="ghost" size="sm" data-open-bot="">
-              {copy.hero.ctaBot}
-            </ButtonLink>
-          </span>
+          {/* The chat itself is only on the homepage. */}
+          {!home && (
+            <span className="hidden lg:inline-flex">
+              <ButtonLink href="#faq" variant="ghost" size="sm" data-open-bot="">
+                {copy.hero.ctaBot}
+              </ButtonLink>
+            </span>
+          )}
           <ButtonLink href={links.register} external size="sm" data-register="nav">
             {copy.nav.register}
           </ButtonLink>
 
-          <MobileMenu links={copy.nav.links} menuLabel={copy.nav.menu} closeLabel={copy.nav.close} />
+          <MobileMenu links={navLinks} menuLabel={copy.nav.menu} closeLabel={copy.nav.close} />
           <details className="group relative md:hidden js:hidden" data-mobile-menu>
             <summary
               aria-label={copy.nav.menu}
@@ -55,7 +60,7 @@ export function SiteNav() {
               <Menu aria-hidden="true" className="size-5" strokeWidth={1.5} />
             </summary>
             <ul className="absolute right-0 top-14 w-56 rounded-card border border-paper/15 bg-ink-2 p-2 shadow-2xl">
-              {copy.nav.links.map((l, i) => (
+              {navLinks.map((l, i) => (
                 <li key={l.href}>
                   <a
                     href={l.href}

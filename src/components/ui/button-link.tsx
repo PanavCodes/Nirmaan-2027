@@ -35,6 +35,8 @@ export function ButtonLink({
   variant?: Variant;
   size?: Size;
   external?: boolean;
+  /** Save the file instead of opening it ("" keeps its own name). */
+  download?: string;
   className?: string;
   children: ReactNode;
 } & { [key: `data-${string}`]: string | undefined }) {

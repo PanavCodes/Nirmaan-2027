@@ -22,7 +22,7 @@ export function NavLinks({ links }: { links: readonly NavLink[] }) {
   useGSAP(
     () => {
       const triggers = links.flatMap((l) => {
-        const section = document.querySelector(l.href);
+        const section = l.href.startsWith("#") ? document.querySelector(l.href) : null; // "/#…" on other pages
         if (!section) return [];
         return ScrollTrigger.create({
           trigger: section,

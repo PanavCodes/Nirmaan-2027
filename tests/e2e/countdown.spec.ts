@@ -3,7 +3,7 @@ import { content } from "@/content";
 
 const release = new Date(content.dates.problemStatementsRelease.at).getTime();
 const deadline = new Date(content.dates.registrationClose.at).getTime();
-const clock = "[data-dot-clock]";
+const clock = "[data-countdown] [data-dot-clock]";
 
 /** Counts canvas pixels: all drawn ones, and those in the accent colour. */
 const pixels = (page: Page) =>
@@ -20,6 +20,9 @@ const pixels = (page: Page) =>
     }
     return { drawn, accent };
   });
+
+// The timer is gone after the release, so these tests run as if it were two days before.
+test.beforeEach(({ page }) => page.clock.setSystemTime(release - 2 * 86_400_000));
 
 test("counts down to the problem statement release from content", async ({ page }) => {
   // 1 day, 11h 59m 30s before 1 Jan 2027 12:00 IST.

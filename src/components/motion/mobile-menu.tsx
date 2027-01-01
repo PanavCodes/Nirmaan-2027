@@ -114,6 +114,7 @@ export function MobileMenu({
             <a
               href={l.href}
               onClick={(e) => {
+                if (!l.href.startsWith("#")) return; // another page: a normal link
                 e.preventDefault();
                 pendingHash.current = l.href;
                 setOpen(false);

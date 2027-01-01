@@ -1,0 +1,1449 @@
+{
+ "id": "PS-03",
+ "lede": "Teams build a system that predicts which “in-stock” items are actually missing from the shelf, rescues orders at risk within seconds, and learns from every failure so it does not repeat.",
+ "facts": [
+  {
+   "label": "Problem statement ID",
+   "value": "NRM27-PS03"
+  },
+  {
+   "label": "Title",
+   "value": "Ghost Stock: autonomous order rescue for quick commerce"
+  },
+  {
+   "label": "Organisation",
+   "value": "Zepto"
+  },
+  {
+   "label": "Theme",
+   "value": "Inventory, fulfilment and decision automation"
+  },
+  {
+   "label": "Category",
+   "value": "Software"
+  },
+  {
+   "label": "Team size",
+   "value": "1 to 3 members"
+  },
+  {
+   "label": "Online round",
+   "value": "1 to 23 January 2027 (brief released 1 January, 12 PM)"
+  },
+  {
+   "label": "Offline final",
+   "value": "30 January 2027, Mukesh Patel School of Technology Management & Engineering, NMIMS, Mumbai"
+  },
+  {
+   "label": "Difficulty",
+   "value": "Intermediate to advanced"
+  }
+ ],
+ "sections": [
+  {
+   "id": "background",
+   "title": "Background",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Zepto delivers groceries and essentials in about 10 minutes from dark stores: small warehouses, closed to walk-in customers, each serving a radius of about 3 km."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The app promises delivery based on what the system believes is on the shelf. On about 6% of orders, a picker reaches the shelf and the item is not there. The order is then cancelled, delayed or split across stores."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "In a split, an item at Store X and an item at Store Y (2.5 km apart) must both reach the customer without breaking the promise, and the extra rider trip eats the order’s margin."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The gap between system stock and shelf stock has ordinary causes: counts that are days old, restocks logged late, damaged units never written off, and fast-selling items that run out between stock updates."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "A typical store in the sample data"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Metric",
+      "What it means",
+      "Sample value"
+     ],
+     "rows": [
+      [
+       [
+        {
+         "t": "Orders per day"
+        }
+       ],
+       [
+        {
+         "t": "Orders one store delivers in a day"
+        }
+       ],
+       [
+        {
+         "t": "2,000"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Units per order"
+        }
+       ],
+       [
+        {
+         "t": "Items in an average order"
+        }
+       ],
+       [
+        {
+         "t": "5"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Average order value (AOV)"
+        }
+       ],
+       [
+        {
+         "t": "Average basket value per order"
+        }
+       ],
+       [
+        {
+         "t": "₹500"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Picking time"
+        }
+       ],
+       [
+        {
+         "t": "Time to collect an order’s items from the shelves"
+        }
+       ],
+       [
+        {
+         "t": "90 seconds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Packing time"
+        }
+       ],
+       [
+        {
+         "t": "Time to bag and seal a picked order"
+        }
+       ],
+       [
+        {
+         "t": "30 seconds"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Inbound IPP"
+        }
+       ],
+       [
+        {
+         "t": "Items received and put away per person per hour"
+        }
+       ],
+       [
+        {
+         "t": "250"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Outbound IPP"
+        }
+       ],
+       [
+        {
+         "t": "Items picked and packed per person per hour"
+        }
+       ],
+       [
+        {
+         "t": "150"
+        }
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "These numbers set the limits for every rescue. A split adds a second pick and pack at another store, a cycle count takes staff away from picking, and a cancelled order loses about one AOV of revenue. All values are synthetic."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "title": "Problem",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Today a missing item is discovered at the shelf, after the customer has been promised 10 minutes, and the same items fail again the next day."
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No trust signal:",
+          "b": true
+         },
+         {
+          "t": " the app treats every unit in the system as real, whatever its history."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Late rescue:",
+          "b": true
+         },
+         {
+          "t": " when a pick fails, someone decides by hand whether to split, substitute or cancel, while the clock runs."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Costly splits:",
+          "b": true
+         },
+         {
+          "t": " a second rider trip is used even when a cheaper option would keep the promise."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No learning:",
+          "b": true
+         },
+         {
+          "t": " the items and stores that fail most are not traced to a cause, so they are not fixed."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "objective-and-expected-solution",
+   "title": "Objective and expected solution",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Build an automated system that predicts which “in-stock” items are likely missing, acts on its own when an order is at risk or a pick fails, and learns from each failure."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "A strong solution will:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Give every item at every store a "
+         },
+         {
+          "t": "stock-trust score",
+          "b": true
+         },
+         {
+          "t": ": the chance it is really on the shelf at order time."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Rescue",
+          "b": true
+         },
+         {
+          "t": " at-risk orders in seconds by choosing the cheapest plan that keeps the promise."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Act through a fixed set of "
+         },
+         {
+          "t": "actions",
+          "b": true
+         },
+         {
+          "t": ", each logged with its trigger and reason."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Enforce "
+         },
+         {
+          "t": "guardrails in code",
+          "b": true
+         },
+         {
+          "t": ", so the system cannot overspend or offer a poor substitute."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Find the root causes",
+          "b": true
+         },
+         {
+          "t": " of chronic ghost stock."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The expected outcome is a working prototype that beats a baseline of “nearest store, ignore trust” when replayed on the 30 days of sample orders."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "users-and-roles",
+   "title": "Users and roles",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Four kinds of user. Customers and pickers are simulated through the order and pick data."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Role",
+      "Who",
+      "Can do"
+     ],
+     "rows": [
+      [
+       [
+        {
+         "t": "Store manager"
+        }
+       ],
+       [
+        {
+         "t": "Runs one dark store"
+        }
+       ],
+       [
+        {
+         "t": "See their store’s orders, rescues and flagged items; approve or reject flagged decisions; complete cycle counts"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "City ops lead"
+        }
+       ],
+       [
+        {
+         "t": "Oversees all stores in the zone"
+        }
+       ],
+       [
+        {
+         "t": "See everything; approve high-cost decisions; set thresholds and the cost sheet"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Customer"
+        }
+       ],
+       [
+        {
+         "t": "Simulated"
+        }
+       ],
+       [
+        {
+         "t": "Receive warnings, substitute offers and new delivery times; accept or decline"
+        }
+       ]
+      ],
+      [
+       [
+        {
+         "t": "Admin"
+        }
+       ],
+       [
+        {
+         "t": "Tech or ops team"
+        }
+       ],
+       [
+        {
+         "t": "Set up stores, users and rules"
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "functional-requirements",
+   "title": "Functional requirements",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Requirements 1 to 9 are mandatory; the bonus features break ties."
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Data intake and replay:",
+          "b": true
+         },
+         {
+          "t": " load the provided files and replay orders and pick events in time order, sped up if you like. Judges will rerun your pipeline on the sample data at the final."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Stock-trust score:",
+          "b": true
+         },
+         {
+          "t": " for each item at each store, estimate the chance it is really on the shelf at order time. A rule-based score is enough; useful signals are time since the last count or restock, recent pick failures, sales speed against system stock, and category. Show the top reasons behind every score."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Order-rescue engine:",
+          "b": true
+         },
+         {
+          "t": " when an order arrives or a pick fails, compare at least four options and pick the best:"
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "fulfil from a single store;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "split across two stores;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "substitute an item;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "re-promise a longer delivery time."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Estimate each option’s delivery time as picking time + packing time + rider wait + travel time, using the store’s metrics. Keep the 10-minute promise where possible and minimise total cost from the cost sheet. Record the options compared and the reason for the choice."
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Triggers:",
+          "b": true
+         },
+         {
+          "t": " run these five automatically."
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "T1, order placed with an item below the trust threshold:",
+             "b": true
+            },
+            {
+             "t": " re-route it pre-emptively, or warn the customer."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "T2, pick failed:",
+             "b": true
+            },
+            {
+             "t": " run the rescue within 60 seconds."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "T3, an item fails 3 or more picks in 24 hours:",
+             "b": true
+            },
+            {
+             "t": " lower its trust, mark it low-stock in the app and schedule a cycle count in a slot where inbound and outbound IPP show spare staff capacity, so counting does not slow picking at peak."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "T4, split detected:",
+             "b": true
+            },
+            {
+             "t": " choose the cheapest option that keeps the promise."
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "T5, weekly:",
+             "b": true
+            },
+            {
+             "t": " group the root causes (late restock, fast movers, damage) and write a short report."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Action API:",
+          "b": true
+         },
+         {
+          "t": " every decision acts through six actions, built as functions or webhook endpoints: mark_low_trust(), schedule_cycle_count(), reroute_order(), offer_substitute(), notify_customer() and flag_for_human(). Each call is logged."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Human approval queue:",
+          "b": true
+         },
+         {
+          "t": " anything sent to flag_for_human() lands in a queue for the store manager or city ops lead to approve or reject. If no one acts within a set time, a safe default applies."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Dashboard:",
+          "b": true
+         },
+         {
+          "t": " the live order feed, decisions with reasons, flagged items, the action log, SLA hit rate, cancellation rate and cost per order against the baseline, and each store’s operating metrics (orders per day, units per order, AOV, picking and packing time, inbound and outbound IPP)."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Root-cause report:",
+          "b": true
+         },
+         {
+          "t": " the items and stores with chronic ghost stock, their likely causes, and revenue lost to each."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "AI capability (at least one):",
+          "b": true
+         },
+         {
+          "t": " for example, a machine-learning trust model, plain-words explanations of each rescue decision, a substitute recommender, or an AI-written weekly report."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Bonus"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A machine-learning trust model that beats your rule-based score on the replay, with its calibration shown."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Items ranked by revenue lost to ghost stock."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "An estimate of the long-term effect on customers who had an order cancelled."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A map view of stores and live orders."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guardrails-and-constraints",
+   "title": "Guardrails and constraints",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "These rules must be enforced in code, not left to the operator."
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "One split at most",
+          "b": true
+         },
+         {
+          "t": " per order."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Cost cap:",
+          "b": true
+         },
+         {
+          "t": " a split that costs more than ₹X goes to flag_for_human() instead of running on its own."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Fair substitutes:",
+          "b": true
+         },
+         {
+          "t": " a substitute must be in the same category and priced within +10% of the original."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Traceability:",
+          "b": true
+         },
+         {
+          "t": " every action logs its trigger and reason."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "No spam:",
+          "b": true
+         },
+         {
+          "t": " a customer gets at most one message per event on an order."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Speed:",
+          "b": true
+         },
+         {
+          "t": " a failed pick is rescued within 60 seconds."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Notification channels:",
+          "b": true
+         },
+         {
+          "t": " at least one real channel (email, WhatsApp, SMS, Slack or Telegram) carries notify_customer() or flag_for_human() during the demo."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reference-scenario",
+   "title": "Reference scenario",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Every team’s demo video must replay this Friday evening, using the sample data provided."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "It is 7:30 PM at Store X, with Store Y 2.5 km away. Between 7:30 and 8:30 PM:"
+      }
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Order 1042",
+          "b": true
+         },
+         {
+          "t": " holds a 1 L pack of milk and a 100 g dark chocolate. The system shows 4 chocolates at X, but that item failed 3 picks in the last 24 hours and was last counted 9 days ago. Y has it, with a recent count."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Order 1043:",
+          "b": true
+         },
+         {
+          "t": " the picker at X marks a 5 kg pack of atta “not found”, though the system shows 12."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "It is the "
+         },
+         {
+          "t": "third atta failure",
+          "b": true
+         },
+         {
+          "t": " at X in 24 hours."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Order 1047",
+          "b": true
+         },
+         {
+          "t": " can be saved only by a split that costs more than the ₹X cap."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "Order 1050:",
+          "b": true
+         },
+         {
+          "t": " the only substitute available is priced 20% above the original."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Show, in order:"
+      }
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the trust scores for order 1042’s items, with their reasons, and what T1 does;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the rescue of order 1043 within 60 seconds: options compared, choice and reason;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the T3 actions on the atta (lower trust, low-stock in the app, cycle count scheduled);"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "order 1047 sent to the approval queue, and the ops lead’s decision;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the guardrail blocking the substitute for order 1050, and the fallback chosen;"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "the dashboard at 8:30 PM against the baseline."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-tools-and-ai-policy",
+   "title": "Data, tools and AI policy",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Teams get sample data on 1 January and may use any stack, but must be able to explain every part of what they submit."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Data provided on 1 January"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "stores.csv: store ID, latitude, longitude"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "store_ops.csv: per store and day, orders per day, units per order, AOV, average picking and packing time, inbound IPP, outbound IPP, staff on shift by hour"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "skus.csv: item ID, category, price, perishable or not"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "inventory_snapshots.csv: store, item, time, system quantity"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "cycle_counts.csv: store, item, time, physical quantity (sparse)"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "restocks.csv: store, item, time, quantity"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "orders.csv: order ID, time, customer location, items, units, order value"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "pick_events.csv: order, item, store, picked (yes or no), picking time and packing time in seconds, picker ID"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "travel_times.csv: riding time from each store to each delivery zone, in minutes"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A cost sheet: rider trip cost, split penalty, substitution discount, cancellation cost, and staff cost per hour"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "The files cover 30 days of orders for building and testing. Some items and stores have planted problems, such as chronic ghost stock, for teams to find."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "All data is synthetic, modelled on real quick-commerce patterns."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tools"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Any stack is allowed: code, low-code or no-code (for example n8n, Make, Zapier, Notion, or Google Sheets with Apps Script). The trust score, rescue logic and guardrails must be your own logic, not a single prompt to a language model."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "AI policy"
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may use AI tools to help you design and build."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "You may not submit a system you cannot explain. Every team member will be questioned on it at the final."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "List the AI tools you used, and what for, in your presentation."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deliverables-and-final-round",
+   "title": "Deliverables and final round",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "t": "Submissions close on 23 January at 11:59 PM; shortlisted teams present and defend their system on 30 January."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Online submission (by 23 January, 11:59 PM)"
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A presentation of 6 to 8 slides in the Nirmaan ‘27 template, covering:"
+         }
+        ]
+       },
+       {
+        "type": "ul",
+        "items": [
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "the problem and your approach;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "architecture diagram;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "data model (main entities and fields);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "core logic: the rules, scores or formulas behind each decision;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "automation map (trigger, condition, action, recipient for each automation);"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "guardrails and failure handling;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "two design decisions, each with the alternative you rejected;"
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "type": "p",
+           "runs": [
+            {
+             "t": "AI tools used and what for."
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A demo video of up to 3 minutes replaying the reference scenario."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "type": "p",
+        "runs": [
+         {
+          "t": "A GitHub repository with commit history. Exported workflows (n8n or Make JSON, Zapier screenshots, Apps Script code) go in the repository."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
